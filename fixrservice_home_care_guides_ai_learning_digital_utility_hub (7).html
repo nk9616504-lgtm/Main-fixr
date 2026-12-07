@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixrService — Home Care Guides, AI Learning &amp; Digital Utility Hub</title>
+    <meta name="description" content="FixrService is an independent Indian editorial hub offering practical home appliance care guides, AI &amp; career tutorials, free student courses, and browser-based digital tools.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://fixrservice.in/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FixrService — Home Care Guides, AI Learning &amp; Digital Hub">
+    <meta property="og:description" content="Practical home maintenance tutorials, AI &amp; spoken English guides, and free digital tools for Indian households and students.">
+    <meta property="og:url" content="https://fixrservice.in/">
+    <meta property="og:image" content="https://fixrservice.in/og-fixrservice.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FixrService — Home Care Guides, AI Learning &amp; Digital Hub">
+    <meta name="twitter:description" content="Practical home maintenance tutorials, AI &amp; spoken English guides, and free digital tools for Indian households and students.">
+    <meta name="twitter:image" content="https://fixrservice.in/og-fixrservice.png">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2364261268133710" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    
+        @keyframes fsKuralMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .fs-kural-track {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            will-change: transform;
+            animation: fsKuralMarquee 32s linear infinite;
+        }
+        .fs-kural-viewport:hover .fs-kural-track {
+            animation-play-state: paused;
+        }
+    </style>
+    <!-- Travelpayouts Drive Verification -->
+    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+      (function () {
+          var script = document.createElement("script");
+          script.async = 1;
+          script.setAttribute("data-cmp-ab","2");
+          script.src = 'https://tp-em.com/NjEzMjE0.js?t=613214';
+          document.head.appendChild(script);
+      })();
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <a href="https://fixrservice.in/" class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center text-sm shadow-sm">FS</span>
+                <div>
+                    <span class="text-lg font-extrabold tracking-tight text-slate-900 block leading-none">FixrService</span>
+                    <span class="text-[11px] font-semibold text-emerald-700">Travel • Home Care • AI Hub</span>
+                </div>
+            </a>
+            <nav class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-slate-600">
+                <a href="#travel-search" class="text-sky-700 font-bold hover:text-sky-600 transition">✈️ Travel</a>
+                <a href="#home-care" class="hover:text-emerald-700 transition">Home Care</a>
+                <a href="#ai-career" class="hover:text-emerald-700 transition">AI &amp; Career</a>
+                <a href="#our-apps" class="hover:text-emerald-700 transition">Our Apps</a>
+                <a href="#books-shelf" class="hover:text-emerald-700 transition">Books</a>
+                <a href="#about" class="hover:text-emerald-700 transition">About</a>
+                <a href="#contact" class="hover:text-emerald-700 transition">Contact</a>
+                <a href="#privacy" class="hover:text-emerald-700 transition">Privacy Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Daily Auto-Rotating Thirukkural Ticker (Top, Centered below Category Bar) -->
+    <div class="bg-gradient-to-r from-amber-50/90 via-white to-amber-50/90 border-b border-amber-200/70">
+        <div class="max-w-5xl mx-auto px-4 py-2.5">
+            <div class="bg-white border border-amber-200 rounded-2xl shadow-sm px-3.5 py-2 flex flex-col sm:flex-row items-center gap-2.5">
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-900 border border-amber-300/70 text-[11px] font-extrabold px-2.5 py-1 rounded-full">
+                        📜 திருக்குறள் <span id="fsKuralNumBadge">#1 / 1330</span>
+                    </span>
+                    <button type="button" onclick="stepFsDailyKural(-1)" title="Previous Kural" class="w-6 h-6 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold flex items-center justify-center">‹</button>
+                    <button type="button" onclick="stepFsDailyKural(1)" title="Next Kural" class="w-6 h-6 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold flex items-center justify-center">›</button>
+                </div>
+                <div class="fs-kural-viewport overflow-hidden flex-1 w-full">
+                    <div id="fsKuralTrack" class="fs-kural-track text-xs sm:text-[13px] font-semibold text-slate-800">
+                        <span class="px-4">அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு. — பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டிருக்கின்றன; அதுபோல உலகம் ஆதிபகவனை அடிப்படையாகக் கொண்டிருக்கிறது.</span>
+                        <span class="px-4" aria-hidden="true">அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு. — பொருள்: எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டிருக்கின்றன; அதுபோல உலகம் ஆதிபகவனை அடிப்படையாகக் கொண்டிருக்கிறது.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+
+
+        <!-- 3-in-1 Travel Search Hub (Flights • Hotels • Bus) -->
+        <section id="travel-search" class="bg-gradient-to-br from-slate-900 via-sky-950 to-emerald-950 text-white rounded-3xl p-5 sm:p-7 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="inline-block bg-sky-500/20 text-sky-200 border border-sky-400/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">1-Click Travel Deals</span>
+                    <h2 class="text-xl sm:text-2xl font-black mt-1">✈️ Flights, 🏨 Hotels &amp; 🚌 Bus Booking</h2>
+                </div>
+                <div class="flex gap-1.5 text-xs font-extrabold">
+                    <button type="button" id="fsTrTabFlights" onclick="fsSwitchTravelTab('flights')" class="bg-sky-500 text-slate-950 px-3 py-2 rounded-xl shadow transition">✈️ Flights</button>
+                    <button type="button" id="fsTrTabHotels" onclick="fsSwitchTravelTab('hotels')" class="bg-white/10 text-white hover:bg-white/20 px-3 py-2 rounded-xl transition">🏨 Hotels</button>
+                    <button type="button" id="fsTrTabBus" onclick="fsSwitchTravelTab('bus')" class="bg-white/10 text-white hover:bg-white/20 px-3 py-2 rounded-xl transition">🚌 Bus</button>
+                </div>
+            </div>
+
+            <!-- Flights Form -->
+            <div id="fsTrFormFlights" class="bg-white text-slate-900 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs shadow">
+                <div><label class="block font-bold text-slate-500 mb-1">From City</label><input type="text" id="fsTrFlightFrom" value="Chennai (MAA)" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div><label class="block font-bold text-slate-500 mb-1">To City</label><input type="text" id="fsTrFlightTo" value="Mumbai (BOM)" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div><label class="block font-bold text-slate-500 mb-1">Departure Date</label><input type="date" id="fsTrFlightDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div class="flex items-end"><button type="button" onclick="fsSearchFlights()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-black py-2.5 rounded-xl shadow transition">🔍 Search Flights →</button></div>
+            </div>
+
+            <!-- Hotels Form -->
+            <div id="fsTrFormHotels" class="hidden bg-white text-slate-900 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs shadow">
+                <div class="sm:col-span-2"><label class="block font-bold text-slate-500 mb-1">Destination / City</label><input type="text" id="fsTrHotelCity" value="Ooty, Tamil Nadu" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div><label class="block font-bold text-slate-500 mb-1">Check-in Date</label><input type="date" id="fsTrHotelDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div class="flex items-end"><button type="button" onclick="fsSearchHotels()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-2.5 rounded-xl shadow transition">🏨 Find Hotels →</button></div>
+            </div>
+
+            <!-- Bus Form -->
+            <div id="fsTrFormBus" class="hidden bg-white text-slate-900 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs shadow">
+                <div><label class="block font-bold text-slate-500 mb-1">From City</label><input type="text" id="fsTrBusFrom" value="Chennai" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div><label class="block font-bold text-slate-500 mb-1">To City</label><input type="text" id="fsTrBusTo" value="Madurai" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div><label class="block font-bold text-slate-500 mb-1">Journey Date</label><input type="date" id="fsTrBusDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
+                <div class="flex items-end"><button type="button" onclick="fsSearchBus()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl shadow transition">🚌 Search Buses →</button></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+                <span>Compare best fares on Aviasales, Booking.com &amp; redBus.</span>
+                <div class="flex flex-wrap gap-3 font-bold text-sky-300">
+                    <a href="https://www.aviasales.com/" target="_blank" rel="nofollow sponsored noopener" class="hover:underline">✈️ Compare Flights</a>
+                    <a href="https://www.booking.com/" target="_blank" rel="nofollow sponsored noopener" class="hover:underline">🏨 Browse Hotels</a>
+                    <a href="https://www.redbus.in/" target="_blank" rel="nofollow sponsored noopener" class="hover:underline">🚌 Book Bus</a>
+                    <a href="https://klook.tpo.lu/prW3uME1" target="_blank" rel="nofollow sponsored noopener" class="bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-extrabold hover:bg-amber-300">🎡 Parks &amp; Tours (Klook)</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-emerald-900 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-lg">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full">
+                FixrService Editorial &amp; Digital Ecosystem • India
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold mt-4 leading-tight">
+                Practical Home Appliance Guides, AI Tutorials &amp; Free Career Resources
+            </h1>
+            <p class="text-sm sm:text-base text-slate-200 mt-3 max-w-3xl leading-relaxed">
+                Welcome to <strong>FixrService</strong>. We publish clear, research-backed guides to help Indian families maintain home appliances safely, save on electricity bills, and help students build modern AI, coding, and communication skills at zero cost.
+            </p>
+            <div class="flex flex-wrap gap-3 mt-6 text-xs sm:text-sm font-bold">
+                <a href="#home-care" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2.5 rounded-xl transition">Read Home Care Guides</a>
+                <a href="#ai-career" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-5 py-2.5 rounded-xl transition">Read AI &amp; Career Guides</a>
+            </div>
+        </section>
+
+        <!-- Our Live Apps Ecosystem -->
+        <section id="our-apps" class="space-y-4">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Explore Our Free Web Platforms</h2>
+                <p class="text-sm text-slate-600 mt-1">Direct access to our specialized service, AI learning, and media creation web apps.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <a href="https://home.fixrservice.in/" class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-emerald-500 shadow-sm transition flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Home Services</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2.5">Home Fixr</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Local technician booking, appliance diagnosis checklists, transparent repair estimates, and verified service tracking.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-emerald-700">Visit home.fixrservice.in →</span>
+                </a>
+
+                <a href="https://audio.fixrservice.in/" class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-indigo-500 shadow-sm transition flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">AI Tools &amp; Academy</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2.5">YugaMugesh AI Studio</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">60+ browser-based audio, PDF, and productivity tools plus 8 free student courses with instant completion certificates.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-indigo-700">Visit audio.fixrservice.in →</span>
+                </a>
+
+                <a href="https://yugacut.fixrservice.in/" class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-amber-500 shadow-sm transition flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Video Creator</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2.5">YugaCut Studio</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Lightweight browser video trimming, Shorts/Reels framing, audio mixing, and clean export workflows for creators.</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-700">Visit yugacut.fixrservice.in →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 1: HOME CARE & APPLIANCE GUIDES -->
+        <section id="home-care" class="space-y-6">
+            <div class="border-b border-slate-200 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Home Maintenance Series</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Home Care &amp; Appliance Maintenance Guides</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">1. How to Maintain Split &amp; Window ACs for Lower Electricity Bills</h3>
+                    <p>In warm coastal and urban climates across India, air conditioners account for a large portion of monthly household electricity bills. Simple preventive maintenance every three months keeps cooling strong while reducing compressor strain by up to 15%.</p>
+                    <p>Start by switching off the main isolator and removing the indoor unit's washable dust filters every two to three weeks during peak summer. Rinse the mesh gently under running water, let it dry completely in shade, and reinstall it before turning the unit back on. Blocked filters restrict airflow, causing ice buildup on evaporator coils and forcing the outdoor compressor to run longer cycles.</p>
+                    <p>Second, keep the outdoor condenser unit clear of dry leaves, plastic bags, and direct wall obstructions so hot air exhausts freely. Setting your thermostat to <strong>24°C–25°C</strong> instead of 18°C paired with a ceiling fan circulates cool air evenly while cutting unnecessary power consumption. Schedule a professional foam-jet coil wash and drain-line flush once a year before summer begins to prevent water leakage inside the room.</p>
+                </article>
+
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">2. RO Water Purifier Filter Schedule &amp; TDS Check Guide</h3>
+                    <p>Safe drinking water depends on timely replacement of sediment, carbon, and RO membrane cartridges rather than waiting until water flow stops completely. Different regions receive municipal or borewell water with widely varying Total Dissolved Solids (TDS), which directly affects filter lifespan.</p>
+                    <p>As a practical baseline, replace the external <strong>spun sediment pre-filter</strong> every 3 to 4 months if your supply is muddy or high in rust particles. The internal <strong>sediment and activated carbon filters</strong> typically last 6 to 12 months, removing chlorine, odor, and organic impurities before water reaches the delicate RO membrane. An RO membrane generally performs well for 18 to 24 months under normal household usage.</p>
+                    <p>Whenever a technician services your purifier, request a live reading with a calibrated digital TDS meter. Ideal drinking water TDS usually falls between 50 and 150 ppm—never let a purifier strip minerals below 30 ppm or allow raw borewell water above 500 ppm to bypass filtration.</p>
+                </article>
+
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">3. Home Electrical Safety: MCBs, Earthing &amp; Inverter Care</h3>
+                    <p>Many domestic appliance failures and short-circuit hazards happen because warning signs in the distribution board go unnoticed. A healthy home electrical panel uses properly rated <strong>Miniature Circuit Breakers (MCBs)</strong> for individual circuits and a <strong>Residual Current Circuit Breaker (RCCB / ELCB)</strong> to trip power immediately during earth leakage.</p>
+                    <p>Press the small "Test" button on your RCCB once every three months to verify that the mechanical trip shuts off power instantly. If you feel a mild electric tingle on the metal body of your washing machine, refrigerator, or computer cabinet, call a licensed electrician immediately to inspect your home earthing pit and three-pin socket polarity.</p>
+                    <p>For homes using tubular inverter batteries, check distilled water levels every 45 to 60 days and keep the float indicators between the green and red marks. Never top up an inverter battery with tap water or RO reject water, as minerals corrode lead plates and shorten battery life.</p>
+                </article>
+
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">4. Refrigerator &amp; Washing Machine Care: 7 Daily Habits</h3>
+                    <p>Major kitchen and laundry appliances last 8 to 12 years easily when operated within their design limits. Place your refrigerator at least 4 to 6 inches away from the back wall so heat from the rear coils dissipates properly, and check the magnetic door rubber gasket regularly using a sheet of paper—if the paper slides out effortlessly, clean or replace the gasket to stop cool air leaks.</p>
+                    <p>Never load hot cooked food directly into the fridge, as the sudden heat spikes internal humidity and makes the compressor overwork. For automatic washing machines, avoid overloading the drum beyond 80% capacity and use low-foam HE detergent formulated for front-load or top-load drums.</p>
+                    <p>Clean the washing machine's coin trap and lint filter every 20 washes, and leave the door slightly ajar for 30 minutes after a cycle finishes so trapped moisture evaporates instead of causing odor or mold.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 2: AI, DIGITAL SKILLS & CAREER GUIDES -->
+        <section id="ai-career" class="space-y-6">
+            <div class="border-b border-slate-200 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Student &amp; Creator Series</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mt-1">AI Learning, Digital Media &amp; Career Guides</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">5. AI Prompt Engineering for Students: Role + Task + Format</h3>
+                    <p>Generative AI tools can summarize complex study chapters, draft professional job emails, and help practice interview answers—provided you give structured instructions. Rather than writing short vague prompts, follow the three-step <strong>Role + Task + Format</strong> method.</p>
+                    <p>First, assign an expert role (for example, <em>"Act as a friendly physics tutor"</em> or <em>"Act as an HR interviewer"</em>). Second, state the exact task and target audience (<em>"Explain Newton's laws to a 10th-grade student with two daily examples"</em>). Third, specify the format (<em>"Present the answer in 5 crisp bullet points followed by 3 practice questions"</em>).</p>
+                    <p>Students should always verify dates, formulas, and official exam rules against primary textbooks or government portals, and never type personal passwords, Aadhaar details, or bank OTPs into any public AI prompt.</p>
+                </article>
+
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">6. Browser-Based Audio, Video &amp; PDF Workflows Without Uploads</h3>
+                    <p>Creators and students regularly need to trim voiceovers, convert audio formats, merge multiple mark sheets into one PDF, or remove a known password from personal bank e-statements before printing. Client-side web technologies such as HTML5 Web Audio API, PDF.js, and PDF-lib process files directly inside your device's browser memory.</p>
+                    <p>Because nothing is uploaded to a remote server, sensitive documents stay private and conversions finish in seconds. For short-form video creators, keeping background music around 15%–20% volume underneath clear narration and adding readable captions ensures high engagement even when viewers watch on mute.</p>
+                </article>
+
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">7. Spoken English &amp; HR Interview Guide for Fresh Graduates</h3>
+                    <p>Strong workplace communication does not require memorizing complicated dictionary words. Recruiters look for clarity, honesty, and structured thinking. Practice speaking aloud for 10 minutes each day using short, direct sentences.</p>
+                    <p>When asked <em>"Tell me about yourself,"</em> organize a 60-second answer into three parts: your current education and city, two practical skills or projects you built, and why you are excited to grow in the company's role. Back up strengths with one real example, describe weaknesses alongside the steps you are taking to improve them, and always ask one thoughtful question about the team's 30-day goals at the end.</p>
+                </article>
+
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">8. Cyber Safety &amp; UPI Fraud Prevention for Households</h3>
+                    <p>Understanding basic digital hygiene protects your family's savings online. Legitimate employers never ask candidates to pay registration fees, laptop deposits, or training charges before issuing a job offer. Likewise, receiving money via UPI never requires entering your UPI PIN or scanning a QR code—entering a PIN always authorizes money leaving your account.</p>
+                    <p>Never install unknown <code>.apk</code> files shared via messaging apps, ignore urgent KYC update links sent over SMS, and turn on Two-Factor Authentication (2FA) across email and banking apps. If anyone falls victim to online financial fraud in India, call the National Cyber Crime Helpline <strong>1930</strong> immediately and report the incident at <strong>cybercrime.gov.in</strong>.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 3: QUICK REFERENCE TABLE & FAQS (ADDED FOR ADSENSE DEPTH) -->
+        <section id="maintenance-table" class="space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Quick Reference Chart</span>
+                    <h2 class="text-xl font-extrabold text-slate-900 mt-1">Home Appliance Preventive Maintenance Schedule (India)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Follow this simple calendar to avoid sudden breakdowns and extend appliance life.</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50 text-slate-800">
+                                <th class="py-2.5 px-3 font-extrabold">Appliance</th>
+                                <th class="py-2.5 px-3 font-extrabold">Key Check</th>
+                                <th class="py-2.5 px-3 font-extrabold">Recommended Interval</th>
+                                <th class="py-2.5 px-3 font-extrabold">Main Benefit</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold">Split / Window AC</td>
+                                <td class="py-2.5 px-3">Wash indoor dust filter; annual coil wash</td>
+                                <td class="py-2.5 px-3">Every 3 weeks / Yearly</td>
+                                <td class="py-2.5 px-3">Up to 15% lower power bill &amp; faster cooling</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold">RO Water Purifier</td>
+                                <td class="py-2.5 px-3">Spun pre-filter &amp; TDS meter test</td>
+                                <td class="py-2.5 px-3">Every 3–6 months</td>
+                                <td class="py-2.5 px-3">Safe drinking water (50–150 ppm TDS)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold">Home Electrical Board</td>
+                                <td class="py-2.5 px-3">Press RCCB / ELCB Test button</td>
+                                <td class="py-2.5 px-3">Every 3 months</td>
+                                <td class="py-2.5 px-3">Instant shock &amp; short-circuit protection</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold">Inverter Battery</td>
+                                <td class="py-2.5 px-3">Distilled water level check</td>
+                                <td class="py-2.5 px-3">Every 45–60 days</td>
+                                <td class="py-2.5 px-3">Prevents plate corrosion &amp; longer backup</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold">Washing Machine</td>
+                                <td class="py-2.5 px-3">Clean coin trap &amp; lint filter</td>
+                                <td class="py-2.5 px-3">Every 20 washes</td>
+                                <td class="py-2.5 px-3">Prevents drain pump blockages &amp; odor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 text-sm text-slate-700 leading-relaxed">
+                <h2 class="text-xl font-extrabold text-slate-900">Frequently Asked Questions (FAQ)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                        <h3 class="font-extrabold text-slate-900">Are the guides and tools on FixrService free?</h3>
+                        <p class="text-slate-600">Yes. All home care articles, browser audio/PDF tools, and student courses across our platforms are 100% free to read and use.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                        <h3 class="font-extrabold text-slate-900">Do your web tools upload my personal PDFs or audio?</h3>
+                        <p class="text-slate-600">No. Our companion tools on YugaMugesh AI and YugaCut Studio run directly inside your browser so your files stay private on your device.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                        <h3 class="font-extrabold text-slate-900">How can I verify a student course certificate?</h3>
+                        <p class="text-slate-600">Every certificate issued by YugaMugesh AI Academy carries a unique verification code (such as YM-ACAD-2026-XXXXXX) verifiable on audio.fixrservice.in.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                        <h3 class="font-extrabold text-slate-900">How do I report an issue or suggest a new guide?</h3>
+                        <p class="text-slate-600">Email our editorial &amp; support team anytime at <a href="mailto:support@fixrservice.in" class="text-emerald-700 font-bold underline">support@fixrservice.in</a> and we will respond promptly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PUBLISHED KINDLE & PAPERBACK BOOKSHELF -->
+        <section id="books-shelf" class="space-y-5">
+            <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Author Publications • Amazon Kindle &amp; Paperback</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Published Books by Yugamugesh N</h2>
+                </div>
+                <span class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">Available on Amazon</span>
+            </div>
+
+            <div id="fsCustomBooksGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-700 leading-relaxed"></div>
+            <div id="fsNoBooksPlaceholder" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-xs sm:text-sm text-slate-600 flex flex-wrap items-center justify-between gap-3">
+                <span>📚 Author bookshelf showcase — click <strong>Author Admin</strong> in the footer to publish your book covers and direct Amazon links here.</span>
+            </div>
+            <p class="text-[11px] text-slate-500">Disclosure: As an Amazon Associate, FixrService earns from qualifying purchases at no extra cost to readers.</p>
+        </section>
+
+        <!-- About, Contact & Privacy Policy -->
+        <section id="about" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h2 class="text-xl font-extrabold text-slate-900">About FixrService</h2>
+                <p><strong>FixrService</strong> was founded by <strong>Murugesan</strong> in Tamil Nadu, India, with a simple goal: making trustworthy home maintenance knowledge, free browser utilities, and accessible AI &amp; career education available to everyone without paywalls.</p>
+                <p>Our editorial guides are written in plain, practical language so homeowners can troubleshoot minor issues safely and students can build real-world digital literacy using free tools.</p>
+            </div>
+
+            <div id="contact" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h2 class="text-xl font-extrabold text-slate-900">Contact &amp; Support</h2>
+                <p>Have a question about a home care guide, a correction to suggest, or feedback on our free web apps and student academy?</p>
+                <ul class="space-y-1.5 text-slate-700">
+                    <li><strong>Publisher:</strong> Murugesan (FixrService / YugaMugesh)</li>
+                    <li><strong>Email:</strong> <a href="mailto:support@fixrservice.in" class="text-emerald-700 font-bold underline">support@fixrservice.in</a></li>
+                    <li><strong>Location:</strong> Tamil Nadu, India</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="privacy" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <h2 class="text-lg font-extrabold text-slate-900">Privacy Policy, Cookies &amp; Terms of Use</h2>
+            <p><strong>1. Information &amp; Browser Processing:</strong> FixrService respects user privacy. Our informational articles do not require account sign-up, and our companion browser tools process media and documents locally on your device.</p>
+            <p><strong>2. Google AdSense &amp; Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to FixrService and/or other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" class="text-emerald-700 underline">Google Ads Settings</a>.</p>
+            <p><strong>3. Educational &amp; Safety Disclaimer:</strong> All appliance maintenance checklists and career tutorials on FixrService are provided for general educational purposes. For high-voltage electrical repairs, refrigerant handling, or legal/financial matters, always consult a certified professional.</p>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white mt-12">
+        <div class="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+            <span>© 2026 FixrService • Founded by Murugesan, India</span>
+            <div class="flex flex-wrap gap-4">
+                <a href="https://home.fixrservice.in/" class="hover:text-slate-800">Home Fixr</a>
+                <a href="https://audio.fixrservice.in/" class="hover:text-slate-800">YugaMugesh AI</a>
+                <a href="https://yugacut.fixrservice.in/" class="hover:text-slate-800">YugaCut Studio</a>
+                <a href="#privacy" class="hover:text-slate-800">Privacy Policy</a>
+                <button type="button" onclick="openFsBookAdmin()" class="hover:text-slate-800 font-semibold">Author Admin</button>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Author Admin Book Manager Modal (Password Protected + Change Password) -->
+    <div id="fsBookAdminModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200 text-xs">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-slate-900">🔐 Author Book Manager</h3>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="fsAdmTopLogoutBtn" onclick="lockFsBookAdmin()" class="hidden bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2.5 py-1 rounded-lg hover:bg-rose-100 text-[11px]">🔒 Logout</button>
+                    <button type="button" onclick="closeFsBookAdmin()" class="text-slate-500 hover:text-slate-900 font-bold text-base px-1">✕</button>
+                </div>
+            </div>
+            <!-- Login Gate (Always asks for password on every device) -->
+            <div id="fsAdmLoginBox" class="hidden space-y-3">
+                <p class="text-slate-600 font-semibold">Enter your Author Admin Password to manage books:</p>
+                <input type="password" id="fsAdmLoginPass" onkeydown="if(event.key==='Enter') unlockFsAdminModal()" placeholder="Enter Admin Password..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900" />
+                <button type="button" onclick="unlockFsAdminModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-2.5 rounded-xl transition">🔓 Unlock Author Admin</button>
+            </div>
+
+            <!-- Step C: Unlocked Book Manager + Change Password -->
+            <div id="fsAdmContentBox" class="hidden space-y-3">
+                <p class="text-slate-500">Add a Kindle or Paperback book with cover image &amp; Amazon link to display in your Bookshelf:</p>
+                <div class="space-y-2.5">
+                    <input type="text" id="fsAdmBookTitle" placeholder="Book Title (e.g., Breaking Free)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900" />
+                    <input type="text" id="fsAdmBookTag" placeholder="Category / Language (e.g., Tamil • Kindle eBook)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900" />
+                    <textarea id="fsAdmBookDesc" rows="2" placeholder="Short book description..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900"></textarea>
+                    <input type="url" id="fsAdmBookLink" placeholder="https://www.amazon.in/dp/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900" />
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Upload Book Cover Image (Optional):</label>
+                        <input type="file" id="fsAdmBookImg" accept="image/*" class="w-full text-slate-600" />
+                    </div>
+                    <button type="button" onclick="saveFsCustomBook()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl transition">✅ Save &amp; Show in Bookshelf</button>
+                </div>
+                <div id="fsAdmSavedList" class="space-y-1.5 max-h-32 overflow-y-auto pt-2 border-t border-slate-200"></div>
+
+                <!-- Change Password Section -->
+                <div class="pt-2 border-t border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="document.getElementById('fsAdmChangePassWrap').classList.toggle('hidden')" class="text-indigo-700 font-bold hover:underline">🔑 Change Password</button>
+                        <button type="button" onclick="lockFsBookAdmin()" class="bg-rose-50 text-rose-700 border border-rose-200 font-bold px-3 py-1 rounded-lg hover:bg-rose-100">🔒 Lock / Logout</button>
+                    </div>
+                    <div id="fsAdmChangePassWrap" class="hidden space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <input type="password" id="fsAdmOldPass" placeholder="Current password" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-900" />
+                        <input type="password" id="fsAdmUpdatePass" placeholder="New password (min 4 chars)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-900" />
+                        <button type="button" onclick="changeFsAdminPassword()" class="w-full bg-indigo-600 text-white font-bold py-1.5 rounded-lg">Update Password</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        const KEY = "fs_author_books_v1";
+        const PASS_KEY = "fs_author_pass_hash_v1";
+        const DEFAULT_PASS_HASH = "f4cf5559e04332b6255d4e005c6e4d2486a98d88edcbdf1f09493244253dcd4b";
+        let isUnlocked = false;
+
+        async function sha256Hex(txt) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+        function getBooks() {
+            try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+            catch (_) { return []; }
+        }
+        function setBooks(arr) {
+            try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (_) {}
+        }
+        function esc(s) {
+            return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+        }
+        function showAdminView(view) {
+            ["fsAdmSetupBox", "fsAdmLoginBox", "fsAdmContentBox"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle("hidden", id !== view);
+            });
+            const topBtn = document.getElementById("fsAdmTopLogoutBtn");
+            if (topBtn) topBtn.classList.toggle("hidden", view !== "fsAdmContentBox");
+        }
+        function renderCustomBooks() {
+            const list = getBooks();
+            const grid = document.getElementById("fsCustomBooksGrid");
+            const ph = document.getElementById("fsNoBooksPlaceholder");
+            const admList = document.getElementById("fsAdmSavedList");
+            if (ph) ph.classList.toggle("hidden", list.length > 0);
+            if (grid) {
+                if (!list.length) {
+                    grid.classList.add("hidden");
+                    grid.innerHTML = "";
+                } else {
+                    grid.classList.remove("hidden");
+                    grid.innerHTML = list.map(b => `
+                        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+                            <div class="space-y-2.5">
+                                ${b.img ? `<img src="${b.img}" alt="${esc(b.title)}" class="w-full h-48 object-contain rounded-xl bg-slate-50 border border-slate-100" />` : ""}
+                                <span class="inline-block text-[11px] font-bold bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-full">${esc(b.tag || "Amazon Kindle")}</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">${esc(b.title)}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600">${esc(b.desc)}</p>
+                            </div>
+                            <a href="${esc(b.link)}" target="_blank" rel="nofollow sponsored noopener" class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition">View Book on Amazon →</a>
+                        </article>
+                    `).join("");
+                }
+            }
+            if (admList) {
+                admList.innerHTML = list.length
+                    ? list.map((b, i) => `<div class="flex items-center justify-between bg-slate-50 p-2 rounded-lg"><span class="font-bold text-slate-800 truncate">${esc(b.title)}</span><button type="button" onclick="deleteFsCustomBook(${i})" class="text-rose-600 font-bold px-2">Delete</button></div>`).join("")
+                    : `<span class="text-slate-400">No custom books added yet.</span>`;
+            }
+        }
+        window.openFsBookAdmin = function () {
+            renderCustomBooks();
+            if (isUnlocked) showAdminView("fsAdmContentBox");
+            else showAdminView("fsAdmLoginBox");
+            const m = document.getElementById("fsBookAdminModal");
+            if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
+        };
+        window.closeFsBookAdmin = function () {
+            isUnlocked = false;
+            const lp = document.getElementById("fsAdmLoginPass");
+            if (lp) lp.value = "";
+            const m = document.getElementById("fsBookAdminModal");
+            if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+        };
+        window.lockFsBookAdmin = function () {
+            isUnlocked = false;
+            showAdminView("fsAdmLoginBox");
+        };
+        window.unlockFsAdminModal = async function () {
+            const entered = (document.getElementById("fsAdmLoginPass")?.value || "").trim();
+            if (!entered) return alert("Please enter your password.");
+            const saved = localStorage.getItem(PASS_KEY) || DEFAULT_PASS_HASH;
+            if ((await sha256Hex(entered)) !== saved) return alert("Wrong password! Please try again.");
+            isUnlocked = true;
+            document.getElementById("fsAdmLoginPass").value = "";
+            showAdminView("fsAdmContentBox");
+        };
+        window.changeFsAdminPassword = async function () {
+            const oldP = (document.getElementById("fsAdmOldPass")?.value || "").trim();
+            const newP = (document.getElementById("fsAdmUpdatePass")?.value || "").trim();
+            const saved = localStorage.getItem(PASS_KEY) || DEFAULT_PASS_HASH;
+            if ((await sha256Hex(oldP)) !== saved) return alert("Current password is incorrect.");
+            if (newP.length < 4) return alert("New password must be at least 4 characters.");
+            localStorage.setItem(PASS_KEY, await sha256Hex(newP));
+            document.getElementById("fsAdmOldPass").value = "";
+            document.getElementById("fsAdmUpdatePass").value = "";
+            document.getElementById("fsAdmChangePassWrap")?.classList.add("hidden");
+            alert("✅ Password updated!");
+        };
+        window.deleteFsCustomBook = function (idx) {
+            const arr = getBooks();
+            arr.splice(idx, 1);
+            setBooks(arr);
+            renderCustomBooks();
+        };
+        window.saveFsCustomBook = function () {
+            const title = (document.getElementById("fsAdmBookTitle")?.value || "").trim();
+            const tag = (document.getElementById("fsAdmBookTag")?.value || "").trim();
+            const desc = (document.getElementById("fsAdmBookDesc")?.value || "").trim();
+            const link = (document.getElementById("fsAdmBookLink")?.value || "").trim();
+            const file = document.getElementById("fsAdmBookImg")?.files?.[0];
+            if (!title || !link) return alert("Please enter both Book Title and Amazon Link.");
+            const finish = (imgData) => {
+                const arr = getBooks();
+                arr.unshift({ title, tag, desc, link, img: imgData || "" });
+                setBooks(arr);
+                ["fsAdmBookTitle", "fsAdmBookTag", "fsAdmBookDesc", "fsAdmBookLink", "fsAdmBookImg"].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = "";
+                });
+                renderCustomBooks();
+                closeFsBookAdmin();
+            };
+            if (!file) return finish("");
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxW = 420;
+                    const scale = Math.min(1, maxW / img.width);
+                    const c = document.createElement("canvas");
+                    c.width = Math.round(img.width * scale);
+                    c.height = Math.round(img.height * scale);
+                    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+                    finish(c.toDataURL("image/jpeg", 0.82));
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        };
+        document.addEventListener("DOMContentLoaded", renderCustomBooks);
+        if (document.readyState !== "loading") renderCustomBooks();
+    })();
+    </script>
+
+    <script>
+    (function () {
+        const KURAL_CACHE_KEY = "fs_daily_kural_cache_v1";
+        const FALLBACK_KURALS = [
+            { num: 1, l1: "அகர முதல எழுத்தெல்லாம் ஆதி", l2: "பகவன் முதற்றே உலகு.", ta: "எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டிருக்கின்றன; அதுபோல உலகம் ஆதிபகவனை அடிப்படையாகக் கொண்டிருக்கிறது.", en: "As the letter A is the first of all letters, so the eternal God is first in the world." },
+            { num: 80, l1: "அன்பின் வழியது உயிர்நிலை அஃதிலார்க்கு", l2: "என்புதோல் போர்த்த உடம்பு.", ta: "அன்பு உள்ள உடம்பே உயிருள்ள உடம்பு; அன்பில்லாதது வெறும் எலும்பும் தோலும் போர்த்தியது மட்டுமே.", en: "That body alone has life which is the seat of love; without love it is only bone clad with skin." },
+            { num: 391, l1: "கற்க கசடறக் கற்பவை கற்றபின்", l2: "நிற்க அதற்குத் தக.", ta: "கற்க வேண்டியவற்றைக் குற்றமறக் கற்று, கற்றபடி வாழ்க்கையில் நடக்க வேண்டும்.", en: "Learn thoroughly whatever is worthy of being learned; and having learned it, live accordingly." },
+            { num: 467, l1: "எண்ணித் துணிக கருமம் துணிந்தபின்", l2: "எண்ணுவம் என்பது இழுக்கு.", ta: "ஒரு செயலைத் தொடங்கும் முன் நன்கு ஆலோசித்துத் துணிய வேண்டும்; தொடங்கிய பின் யோசிப்பது குற்றம்.", en: "Think well before you act; to think after deciding is a serious mistake." },
+            { num: 616, l1: "முயற்சி திருவினை ஆக்கும் முயற்றின்மை", l2: "இன்மை புகுத்தி விடும்.", ta: "விடாமுயற்சி ஒருவருக்குச் செல்வத்தையும் வெற்றியையும் தரும்; முயற்சி இல்லாமை வறுமையைத் தரும்.", en: "Effort brings forth prosperity; lack of effort leads only to poverty." },
+            { num: 786, l1: "முகநக நட்பது நட்பன்று நெஞ்சத்து", l2: "அகநக நட்பது நட்பு.", ta: "முகம் மட்டும் மலரப் பழகுவது நட்பல்ல; உள்ளம் மகிழப் பழகுவதே உண்மையான நட்பு.", en: "True friendship is not mere smiling of the face, but the genuine joy of the heart." }
+        ];
+
+        function getTodayKuralNumber() {
+            const now = new Date();
+            const start = new Date(2026, 0, 1);
+            const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const diffDays = Math.floor((todayLocal - start) / 86400000);
+            return ((diffDays % 1330) + 1330) % 1330 + 1;
+        }
+
+        let activeNum = getTodayKuralNumber();
+
+        function escHtml(s) {
+            return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+        }
+
+        function renderKuralTicker(item) {
+            const badge = document.getElementById("fsKuralNumBadge");
+            const track = document.getElementById("fsKuralTrack");
+            if (badge) badge.textContent = `#${item.num} / 1330`;
+            if (!track) return;
+            const text = `📜 குறள் #${item.num}: "${item.l1} ${item.l2}"  •  பொருள்: ${item.ta}  •  Meaning: ${item.en}   `;
+            const span = `<span class="px-6">${escHtml(text)}</span>`;
+            track.innerHTML = span + span.replace('class="px-6"', 'class="px-6" aria-hidden="true"');
+        }
+
+        async function loadKuralByNumber(num) {
+            activeNum = ((num - 1 + 1330) % 1330) + 1;
+            const todayKey = new Date().toISOString().slice(0, 10) + "_" + activeNum;
+            try {
+                const cached = JSON.parse(localStorage.getItem(KURAL_CACHE_KEY) || "null");
+                if (cached && cached.key === todayKey && cached.item) {
+                    return renderKuralTicker(cached.item);
+                }
+            } catch (_) {}
+
+            // 1. Primary: Lightweight Vercel Thirukkural API (1..1330)
+            try {
+                const res = await fetch(`https://api-thirukkural.vercel.app/api?num=${activeNum}`);
+                if (res.ok) {
+                    const d = await res.json();
+                    if (d && d.line1) {
+                        const item = { num: d.number || activeNum, l1: d.line1, l2: d.line2, ta: d.tam_exp || "", en: d.eng_exp || d.eng || "" };
+                        try { localStorage.setItem(KURAL_CACHE_KEY, JSON.stringify({ key: todayKey, item })); } catch (_) {}
+                        return renderKuralTicker(item);
+                    }
+                }
+            } catch (_) {}
+
+            // 2. Secondary: jsDelivr GitHub CDN full 1330 dataset
+            try {
+                const res2 = await fetch("https://cdn.jsdelivr.net/gh/tk120404/thirukkural@master/thirukkural.json");
+                if (res2.ok) {
+                    const data2 = await res2.json();
+                    const found = (data2.kural || []).find(k => Number(k.Number) === activeNum);
+                    if (found) {
+                        const item = { num: found.Number, l1: found.Line1, l2: found.Line2, ta: found.mv || found.mk || found.sp || "", en: found.explanation || found.Translation || "" };
+                        try { localStorage.setItem(KURAL_CACHE_KEY, JSON.stringify({ key: todayKey, item })); } catch (_) {}
+                        return renderKuralTicker(item);
+                    }
+                }
+            } catch (_) {}
+
+            // 3. Offline Fallback
+            const fb = FALLBACK_KURALS[activeNum % FALLBACK_KURALS.length];
+            renderKuralTicker({ ...fb, num: fb.num });
+        }
+
+        window.stepFsDailyKural = function (delta) {
+            loadKuralByNumber(activeNum + delta);
+        };
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", () => loadKuralByNumber(activeNum));
+        } else {
+            loadKuralByNumber(activeNum);
+        }
+    })();
+    </script>
+
+    <script id="fsMainTravelScript">
+    (function () {
+        const today = new Date().toISOString().slice(0, 10);
+        ["fsTrFlightDate", "fsTrHotelDate", "fsTrBusDate"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = today;
+        });
+        window.fsSwitchTravelTab = function (tab) {
+            const map = { flights: "fsTrFormFlights", hotels: "fsTrFormHotels", bus: "fsTrFormBus" };
+            const btns = { flights: "fsTrTabFlights", hotels: "fsTrTabHotels", bus: "fsTrTabBus" };
+            Object.keys(map).forEach(k => {
+                document.getElementById(map[k])?.classList.toggle("hidden", k !== tab);
+                const b = document.getElementById(btns[k]);
+                if (b) {
+                    b.className = (k === tab)
+                        ? "bg-sky-500 text-slate-950 px-3 py-2 rounded-xl shadow transition"
+                        : "bg-white/10 text-white hover:bg-white/20 px-3 py-2 rounded-xl transition";
+                }
+            });
+        };
+        window.fsSearchFlights = function () {
+            const f = encodeURIComponent(document.getElementById("fsTrFlightFrom")?.value || "Chennai");
+            const t = encodeURIComponent(document.getElementById("fsTrFlightTo")?.value || "Mumbai");
+            window.open(`https://www.aviasales.com/?from=${f}&to=${t}`, "_blank", "noopener");
+        };
+        window.fsSearchHotels = function () {
+            const c = encodeURIComponent(document.getElementById("fsTrHotelCity")?.value || "Ooty");
+            window.open(`https://www.booking.com/searchresults.html?ss=${c}`, "_blank", "noopener");
+        };
+        window.fsSearchBus = function () {
+            const f = encodeURIComponent(document.getElementById("fsTrBusFrom")?.value || "Chennai");
+            const t = encodeURIComponent(document.getElementById("fsTrBusTo")?.value || "Madurai");
+            window.open(`https://www.redbus.in/bus-tickets/${f.toLowerCase()}-to-${t.toLowerCase()}`, "_blank", "noopener");
+        };
+    })();
+    </script>
+</body>
