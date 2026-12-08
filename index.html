@@ -393,7 +393,10 @@
                 <div><label class="block font-bold text-slate-500 mb-1">From Airport / City</label><input type="text" id="fsTrFlightFrom" list="fsAirportList" value="Chennai (MAA)" onfocus="this.select()" placeholder="Type city or code..." class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
                 <div><label class="block font-bold text-slate-500 mb-1">To Airport / City</label><input type="text" id="fsTrFlightTo" list="fsAirportList" value="Mumbai (BOM)" onfocus="this.select()" placeholder="Type city or code..." class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
                 <div><label class="block font-bold text-slate-500 mb-1">Departure Date</label><input type="date" id="fsTrFlightDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" /></div>
-                <div class="flex items-end"><button type="button" onclick="fsSearchFlights()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-black py-2.5 rounded-xl shadow transition">🔍 Search Flights →</button></div>
+                <div class="flex items-end gap-1.5">
+                    <button type="button" onclick="fsSearchFlights()" class="flex-1 bg-orange-500 hover:bg-orange-400 text-white font-black py-2.5 px-2 rounded-xl shadow transition">✈️ Cleartrip (INR) →</button>
+                    <button type="button" onclick="fsSearchTripCom()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-black py-2.5 px-2 rounded-xl shadow transition">🌍 Trip.com →</button>
+                </div>
                 <datalist id="fsAirportList">
                     <option value="Chennai (MAA)">
                     <option value="Madurai (IXM)">
@@ -948,6 +951,9 @@
         };
         window.fsSearchFlights = function () {
             window.open("https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.cleartrip.com%2F", "_blank", "noopener");
+        };
+        window.fsSearchTripCom = function () {
+            window.open("https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.trip.com%2F", "_blank", "noopener");
         };
         window.fsSearchHotels = function () {
             window.open("https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.makemytrip.com%2Fhotels", "_blank", "noopener");
