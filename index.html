@@ -6,6 +6,10 @@
     <title>FixrService — Home Care Guides, AI Learning &amp; Digital Utility Hub</title>
     <meta name="description" content="FixrService is an independent Indian editorial hub offering practical home appliance care guides, AI &amp; career tutorials, free student courses, and browser-based digital tools.">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="fixr-icon-192.png">
+    <link rel="apple-touch-icon" href="fixr-icon-192.png">
     <link rel="canonical" href="https://fixrservice.in/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="FixrService — Home Care Guides, AI Learning &amp; Digital Hub">
@@ -936,5 +940,12 @@
         s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';
         document.getElementsByTagName('body')[0].appendChild(s);
       }());
+    </script>
+    <script id="fsPwaSwScript">
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+    }
     </script>
 </body>
