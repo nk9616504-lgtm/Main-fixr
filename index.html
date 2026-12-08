@@ -947,24 +947,7 @@
             });
         };
         window.fsSearchFlights = function () {
-            const parseIata = (val, fallback) => {
-                const m = String(val || "").match(/\(([A-Z]{3})\)/i);
-                if (m) return m[1].toUpperCase();
-                const clean = String(val || "").trim().toUpperCase();
-                return /^[A-Z]{3}$/.test(clean) ? clean : fallback;
-            };
-            const fCode = parseIata(document.getElementById("fsTrFlightFrom")?.value, "MAA");
-            const tCode = parseIata(document.getElementById("fsTrFlightTo")?.value, "BOM");
-            const dVal = document.getElementById("fsTrFlightDate")?.value || "";
-            let ddmm = "";
-            if (/^\d{4}-\d{2}-\d{2}$/.test(dVal)) {
-                const parts = dVal.split("-");
-                ddmm = parts[2] + parts[1];
-            }
-            const url = ddmm
-                ? `https://www.aviasales.in/search/${fCode}${ddmm}${tCode}1?currency=inr&locale=en_IN`
-                : `https://www.aviasales.in/?currency=inr&locale=en_IN`;
-            window.open(url, "_blank", "noopener");
+            window.open("https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.cleartrip.com%2F", "_blank", "noopener");
         };
         window.fsSearchHotels = function () {
             const c = encodeURIComponent(document.getElementById("fsTrHotelCity")?.value || "Ooty");
