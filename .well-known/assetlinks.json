@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.fixrservice.twa",
+      "sha256_cert_fingerprints": [
+        "D9:11:FD:D0:D8:CF:14:E1:E9:A1:7D:E4:7D:A5:81:77:D8:4D:F0:87:26:08:7E:2C:3F:F2:89:2F:9C:2E:3B:4B"
+      ]
+    }
+  }
+]
