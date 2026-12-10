@@ -139,6 +139,15 @@
         if (idToken) opts.headers["Authorization"] = "Bearer " + idToken;
         if (body) opts.body = JSON.stringify(body);
         const r = await fetch(FS_BASE + path, opts);
+        if (r.status === 401) {
+          idToken = "";
+          localStorage.removeItem("yg_adm_token");
+          document.getElementById("dashBox").style.display = "none";
+          document.getElementById("btnLogout").style.display = "none";
+          document.getElementById("loginBox").style.display = "block";
+          toast("Session expired — please sign in again");
+          throw new Error("HTTP 401");
+        }
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       }
@@ -281,7 +290,7 @@
             div.className = "item";
             div.innerHTML =
               '<div><strong>' + (f.email?.stringValue || uid) + '</strong></div>' +
-              '<div class="muted">SubID: ' + uid + '</div>' +
+              '<div class="muted">SubID: ' + uid + (f.referredBy?.stringValue ? ' &bull; Ref: <strong>' + f.referredBy.stringValue + '</strong>' : '') + '</div>' +
               '<div class="row" style="margin-top:8px;">' +
               '<input type="number" step="1" value="' + conf + '" style="width:110px;" data-conf="' + uid + '" />' +
               '<input type="number" step="1" value="' + pend + '" style="width:110px;" data-pend="' + uid + '" />' +
@@ -312,21 +321,43 @@
           docs.forEach((doc) => {
             const f = doc.fields || {};
             const rid = doc.name.split("/").pop();
+            const uid = f.uid?.stringValue || "";
+            const upi = f.upi?.stringValue || "";
+            const amt = numVal(f.amount);
             const status = f.status?.stringValue || "pending";
+            const upiLink = "upi://pay?pa=" + encodeURIComponent(upi) + "&pn=YugaCashback&am=" + encodeURIComponent(amt) + "&cu=INR";
             const div = document.createElement("div");
             div.className = "item";
             div.innerHTML =
-              '<div class="row"><strong>' + (f.upi?.stringValue || "") + ' — ₹' + numVal(f.amount) + '</strong><span class="badge">' + status + '</span></div>' +
+              '<div class="row"><strong>' + upi + ' — ₹' + amt + '</strong><span class="badge">' + status + '</span></div>' +
               '<div class="muted">' + (f.email?.stringValue || "") + '</div>' +
-              (status !== "paid" ? '<button class="btn-sm btn-green" style="margin-top:6px;" data-paid="' + rid + '">Mark Paid</button>' : '');
+              (status !== "paid"
+                ? '<div class="row" style="margin-top:8px;justify-content:flex-start;gap:8px;flex-wrap:wrap;">' +
+                  '<a class="btn-sm" style="background:#3b49df;color:#fff;text-decoration:none;display:inline-block;" href="' + upiLink + '">Pay ₹' + amt + ' via UPI App</a>' +
+                  '<button class="btn-sm btn-green" data-paid="' + rid + '">Mark Paid &amp; Zero ₹</button>' +
+                  '</div>'
+                : '');
             const pb = div.querySelector("[data-paid]");
             if (pb) {
               pb.addEventListener("click", async () => {
-                await fsReq("/withdraw_requests/" + rid + "?updateMask.fieldPaths=status", "PATCH", {
-                  fields: { status: { stringValue: "paid" } }
-                });
-                toast("Marked as Paid!");
-                loadPayouts();
+                pb.disabled = true;
+                pb.textContent = "Updating...";
+                try {
+                  await fsReq("/withdraw_requests/" + rid + "?updateMask.fieldPaths=status", "PATCH", {
+                    fields: { status: { stringValue: "paid" } }
+                  });
+                  if (uid) {
+                    await fsReq("/users/" + uid + "?updateMask.fieldPaths=confirmed", "PATCH", {
+                      fields: { confirmed: { doubleValue: 0.0 } }
+                    });
+                  }
+                  toast("Paid! Customer balance set to ₹0");
+                  loadPayouts();
+                } catch (err) {
+                  toast("Update failed");
+                  pb.disabled = false;
+                  pb.textContent = "Mark Paid & Zero ₹";
+                }
               });
             }
             wrap.appendChild(div);
