@@ -40,7 +40,7 @@
     <h2 style="font-size:1rem;margin-bottom:6px;">Admin Sign In (Firebase)</h2>
     <p class="muted" style="margin-bottom:10px;">Sign in with your yuga-cashback Firebase account.</p>
     <label>Email</label>
-    <input id="admEmail" type="email" placeholder="admin@fixrservice.in" />
+    <input id="admEmail" type="email" placeholder="veeraadspromotions@gmail.com" />
     <label>Password</label>
     <input id="admPass" type="password" placeholder="Password" />
     <button id="btnLogin" class="btn">Sign In to Admin</button>
@@ -120,6 +120,7 @@
       const API_KEY = "AIzaSyAxbBcvpypbL8_Y3HcVEuDFtsbLHmKtlbk";
       const PROJ_ID = "yuga-cashback";
       const FS_BASE = "https://firestore.googleapis.com/v1/projects/" + PROJ_ID + "/databases/(default)/documents";
+      const ADMIN_EMAIL = "veeraadspromotions@gmail.com";
 
       let idToken = localStorage.getItem("yg_adm_token") || "";
 
@@ -152,9 +153,10 @@
       if (idToken) showDash();
 
       document.getElementById("btnLogin").addEventListener("click", async () => {
-        const email = document.getElementById("admEmail").value.trim();
+        const email = document.getElementById("admEmail").value.trim().toLowerCase();
         const pass = document.getElementById("admPass").value.trim();
         if (!email || !pass) return toast("Enter email & password");
+        if (email !== ADMIN_EMAIL) return toast("Access Denied: Admin Only!");
         try {
           const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_KEY, {
             method: "POST",
@@ -163,6 +165,7 @@
           });
           const d = await r.json();
           if (!r.ok) return toast(d.error ? d.error.message : "Login failed");
+          if ((d.email || "").toLowerCase() !== ADMIN_EMAIL) return toast("Access Denied: Admin Only!");
           idToken = d.idToken;
           localStorage.setItem("yg_adm_token", idToken);
           toast("Signed in!");
