@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YugaCashback — Admin Panel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f3f6fb; color: #0f172a; padding: 14px; max-width: 680px; margin: 0 auto; }
+    .hdr { background: linear-gradient(135deg, #3b49df, #5b6af5); color: #fff; padding: 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .hdr h1 { font-size: 1.1rem; font-weight: 800; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tab { flex: 1; padding: 10px 6px; border: 1px solid #cbd5e1; background: #fff; border-radius: 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .tab.active { background: #3b49df; color: #fff; border-color: #3b49df; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: #475569; margin: 8px 0 4px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #3b49df; color: #fff; font-weight: 800; font-size: 0.92rem; cursor: pointer; margin-top: 12px; }
+    .btn-sm { padding: 6px 10px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-out { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-top: 10px; background: #f8fafc; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #dcfce7; color: #15803d; }
+    .muted { font-size: 0.78rem; color: #64748b; word-break: break-all; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; display: none; z-index: 99; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>YugaCashback Admin</h1>
+      <div style="font-size:0.75rem;opacity:0.85;">Live Cuelinks, Users &amp; UPI Payouts</div>
+    </div>
+    <button id="btnLogout" class="btn-out" style="display:none;">Logout</button>
+  </div>
+
+  <div id="loginBox" class="card">
+    <h2 style="font-size:1rem;margin-bottom:6px;">Admin Sign In (Firebase)</h2>
+    <p class="muted" style="margin-bottom:10px;">Sign in with your yuga-cashback Firebase account.</p>
+    <label>Email</label>
+    <input id="admEmail" type="email" placeholder="admin@fixrservice.in" />
+    <label>Password</label>
+    <input id="admPass" type="password" placeholder="Password" />
+    <button id="btnLogin" class="btn">Sign In to Admin</button>
+  </div>
+
+  <div id="dashBox" style="display:none;">
+    <div class="tabs">
+      <button class="tab active" data-tab="deals">Deals (Cuelinks)</button>
+      <button class="tab" data-tab="users">Users &amp; Wallet</button>
+      <button class="tab" data-tab="payouts">UPI Payouts</button>
+    </div>
+
+    <!-- TAB 1: DEALS -->
+    <div id="tab-deals" class="card">
+      <h2 style="font-size:0.98rem;margin-bottom:4px;">Add New Deal (Zero JSON Error)</h2>
+      <label>Brand Name</label>
+      <input id="dName" placeholder="e.g. BigRock India" />
+      <label>Category</label>
+      <input id="dCat" placeholder="e.g. Domains &amp; Hosting" />
+      <label>Cashback Badge Text</label>
+      <input id="dCb" placeholder="e.g. Up to 15% Cashback" />
+      <label>Short Description</label>
+      <input id="dDesc" placeholder="e.g. Affordable .in/.com domains" />
+      <label>Cuelinks Affiliate URL (Paste full clnk.in / linksredirect URL)</label>
+      <input id="dUrl" placeholder="https://clnk.in/..." />
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1;">
+          <label>Icon</label>
+          <select id="dIcon">
+            <option value="language">Globe (Hosting)</option>
+            <option value="smartphone">Phone (Mobiles)</option>
+            <option value="shopping_bag">Bag (Fashion)</option>
+            <option value="cloud_done">Cloud (SaaS)</option>
+            <option value="mic">Mic (Creator Gear)</option>
+            <option value="local_offer">Offer Tag</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <label>Color</label>
+          <select id="dColor">
+            <option value="#2563EB">Blue</option>
+            <option value="#059669">Emerald</option>
+            <option value="#7C3AED">Purple</option>
+            <option value="#D97706">Amber</option>
+            <option value="#0284C7">Sky</option>
+          </select>
+        </div>
+      </div>
+      <button id="btnAddDeal" class="btn">Save Deal to Live App</button>
+      <div id="dealsList" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- TAB 2: USERS -->
+    <div id="tab-users" class="card" style="display:none;">
+      <div class="row">
+        <h2 style="font-size:0.98rem;">Users &amp; Cashback Balances</h2>
+        <button id="btnReloadUsers" class="btn-sm" style="background:#e2e8f0;">Refresh</button>
+      </div>
+      <div id="usersList"></div>
+    </div>
+
+    <!-- TAB 3: PAYOUTS -->
+    <div id="tab-payouts" class="card" style="display:none;">
+      <div class="row">
+        <h2 style="font-size:0.98rem;">UPI Withdraw Requests</h2>
+        <button id="btnReloadPayouts" class="btn-sm" style="background:#e2e8f0;">Refresh</button>
+      </div>
+      <div id="payoutsList"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const API_KEY = "AIzaSyAxbBcvpypbL8_Y3HcVEuDFtsbLHmKtlbk";
+      const PROJ_ID = "yuga-cashback";
+      const FS_BASE = "https://firestore.googleapis.com/v1/projects/" + PROJ_ID + "/databases/(default)/documents";
+
+      let idToken = localStorage.getItem("yg_adm_token") || "";
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        setTimeout(() => { el.style.display = "none"; }, 2600);
+      }
+
+      async function fsReq(path, method, body) {
+        const opts = {
+          method: method || "GET",
+          headers: { "Content-Type": "application/json" }
+        };
+        if (idToken) opts.headers["Authorization"] = "Bearer " + idToken;
+        if (body) opts.body = JSON.stringify(body);
+        const r = await fetch(FS_BASE + path, opts);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }
+
+      function showDash() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashBox").style.display = "block";
+        document.getElementById("btnLogout").style.display = "inline-block";
+        loadDeals();
+      }
+
+      if (idToken) showDash();
+
+      document.getElementById("btnLogin").addEventListener("click", async () => {
+        const email = document.getElementById("admEmail").value.trim();
+        const pass = document.getElementById("admPass").value.trim();
+        if (!email || !pass) return toast("Enter email & password");
+        try {
+          const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_KEY, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+          });
+          const d = await r.json();
+          if (!r.ok) return toast(d.error ? d.error.message : "Login failed");
+          idToken = d.idToken;
+          localStorage.setItem("yg_adm_token", idToken);
+          toast("Signed in!");
+          showDash();
+        } catch (e) {
+          toast("Network error");
+        }
+      });
+
+      document.getElementById("btnLogout").addEventListener("click", () => {
+        idToken = "";
+        localStorage.removeItem("yg_adm_token");
+        location.reload();
+      });
+
+      document.querySelectorAll(".tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          const t = b.getAttribute("data-tab");
+          document.getElementById("tab-deals").style.display = t === "deals" ? "block" : "none";
+          document.getElementById("tab-users").style.display = t === "users" ? "block" : "none";
+          document.getElementById("tab-payouts").style.display = t === "payouts" ? "block" : "none";
+          if (t === "deals") loadDeals();
+          if (t === "users") loadUsers();
+          if (t === "payouts") loadPayouts();
+        });
+      });
+
+      async function loadDeals() {
+        const wrap = document.getElementById("dealsList");
+        wrap.innerHTML = '<div class="muted">Loading deals...</div>';
+        try {
+          const d = await fsReq("/deals");
+          const docs = d.documents || [];
+          if (!docs.length) {
+            wrap.innerHTML = '<div class="muted">No deals in Firestore yet. Add your first deal above!</div>';
+            return;
+          }
+          wrap.innerHTML = "";
+          docs.forEach((doc) => {
+            const f = doc.fields || {};
+            const docId = doc.name.split("/").pop();
+            const div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML =
+              '<div class="row"><strong>' + (f.name?.stringValue || "") + '</strong><span class="badge">' + (f.cashback?.stringValue || "") + '</span></div>' +
+              '<div class="muted" style="margin:4px 0;">' + (f.url?.stringValue || "") + '</div>' +
+              '<button class="btn-sm btn-red" data-del="' + docId + '">Delete</button>';
+            div.querySelector("[data-del]").addEventListener("click", async () => {
+              await fetch(FS_BASE + "/deals/" + docId, { method: "DELETE", headers: { "Authorization": "Bearer " + idToken } });
+              toast("Deal deleted");
+              loadDeals();
+            });
+            wrap.appendChild(div);
+          });
+        } catch (e) {
+          wrap.innerHTML = '<div class="muted">Could not load deals (check Firestore rules).</div>';
+        }
+      }
+
+      document.getElementById("btnAddDeal").addEventListener("click", async () => {
+        const name = document.getElementById("dName").value.trim();
+        const cat = document.getElementById("dCat").value.trim() || "Offers";
+        const cb = document.getElementById("dCb").value.trim() || "Cashback";
+        const desc = document.getElementById("dDesc").value.trim();
+        const url = document.getElementById("dUrl").value.trim();
+        const icon = document.getElementById("dIcon").value;
+        const color = document.getElementById("dColor").value;
+        if (!name || !url) return toast("Brand Name & URL required!");
+        try {
+          await fsReq("/deals", "POST", {
+            fields: {
+              name: { stringValue: name },
+              category: { stringValue: cat },
+              cashback: { stringValue: cb },
+              desc: { stringValue: desc },
+              url: { stringValue: url },
+              icon: { stringValue: icon },
+              color: { stringValue: color }
+            }
+          });
+          document.getElementById("dName").value = "";
+          document.getElementById("dUrl").value = "";
+          toast("Deal saved live!");
+          loadDeals();
+        } catch (e) {
+          toast("Save failed — check Firestore rules");
+        }
+      });
+
+      function numVal(f) {
+        if (!f) return 0;
+        if (f.doubleValue !== undefined) return Number(f.doubleValue);
+        if (f.integerValue !== undefined) return Number(f.integerValue);
+        return 0;
+      }
+
+      async function loadUsers() {
+        const wrap = document.getElementById("usersList");
+        wrap.innerHTML = '<div class="muted">Loading users...</div>';
+        try {
+          const d = await fsReq("/users");
+          const docs = d.documents || [];
+          if (!docs.length) { wrap.innerHTML = '<div class="muted">No users yet.</div>'; return; }
+          wrap.innerHTML = "";
+          docs.forEach((doc) => {
+            const f = doc.fields || {};
+            const uid = doc.name.split("/").pop();
+            const conf = numVal(f.confirmed);
+            const pend = numVal(f.pending);
+            const div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML =
+              '<div><strong>' + (f.email?.stringValue || uid) + '</strong></div>' +
+              '<div class="muted">SubID: ' + uid + '</div>' +
+              '<div class="row" style="margin-top:8px;">' +
+              '<input type="number" step="1" value="' + conf + '" style="width:110px;" data-conf="' + uid + '" />' +
+              '<input type="number" step="1" value="' + pend + '" style="width:110px;" data-pend="' + uid + '" />' +
+              '<button class="btn-sm btn-green" data-save="' + uid + '">Update ₹</button></div>';
+            div.querySelector("[data-save]").addEventListener("click", async () => {
+              const newC = Number(div.querySelector("[data-conf]").value || 0);
+              const newP = Number(div.querySelector("[data-pend]").value || 0);
+              await fsReq("/users/" + uid + "?updateMask.fieldPaths=confirmed&updateMask.fieldPaths=pending", "PATCH", {
+                fields: { confirmed: { doubleValue: newC }, pending: { doubleValue: newP } }
+              });
+              toast("Updated wallet!");
+            });
+            wrap.appendChild(div);
+          });
+        } catch (e) {
+          wrap.innerHTML = '<div class="muted">Could not load users.</div>';
+        }
+      }
+
+      async function loadPayouts() {
+        const wrap = document.getElementById("payoutsList");
+        wrap.innerHTML = '<div class="muted">Loading requests...</div>';
+        try {
+          const d = await fsReq("/withdraw_requests");
+          const docs = d.documents || [];
+          if (!docs.length) { wrap.innerHTML = '<div class="muted">No withdraw requests yet.</div>'; return; }
+          wrap.innerHTML = "";
+          docs.forEach((doc) => {
+            const f = doc.fields || {};
+            const rid = doc.name.split("/").pop();
+            const status = f.status?.stringValue || "pending";
+            const div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML =
+              '<div class="row"><strong>' + (f.upi?.stringValue || "") + ' — ₹' + numVal(f.amount) + '</strong><span class="badge">' + status + '</span></div>' +
+              '<div class="muted">' + (f.email?.stringValue || "") + '</div>' +
+              (status !== "paid" ? '<button class="btn-sm btn-green" style="margin-top:6px;" data-paid="' + rid + '">Mark Paid</button>' : '');
+            const pb = div.querySelector("[data-paid]");
+            if (pb) {
+              pb.addEventListener("click", async () => {
+                await fsReq("/withdraw_requests/" + rid + "?updateMask.fieldPaths=status", "PATCH", {
+                  fields: { status: { stringValue: "paid" } }
+                });
+                toast("Marked as Paid!");
+                loadPayouts();
+              });
+            }
+            wrap.appendChild(div);
+          });
+        } catch (e) {
+          wrap.innerHTML = '<div class="muted">Could not load payouts.</div>';
+        }
+      }
+
+      document.getElementById("btnReloadUsers").addEventListener("click", loadUsers);
+      document.getElementById("btnReloadPayouts").addEventListener("click", loadPayouts);
+    })();
+  </script>
+</body>
+</html>
