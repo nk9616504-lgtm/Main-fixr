@@ -1,0 +1,56 @@
+[
+  {
+    "name": "BigRock India",
+    "category": "Domains & Hosting",
+    "cashback": "Up to 15% Cashback",
+    "desc": "Affordable .in/.com domains & fast web hosting",
+    "url": "https://www.bigrock.in/",
+    "color": "#2563EB",
+    "icon": "language"
+  },
+  {
+    "name": "OPPO India",
+    "category": "Mobiles & Audio",
+    "cashback": "Up to 4% Cashback",
+    "desc": "Latest OPPO 5G smartphones & earbuds deals",
+    "url": "https://www.oppo.com/in/",
+    "color": "#059669",
+    "icon": "smartphone"
+  },
+  {
+    "name": "AJIO Fashion",
+    "category": "Fashion & Lifestyle",
+    "cashback": "Up to 8% Cashback",
+    "desc": "Trending outfits, sneakers & branded apparel",
+    "url": "https://www.ajio.com/",
+    "color": "#7C3AED",
+    "icon": "shopping_bag"
+  },
+  {
+    "name": "Hostinger India",
+    "category": "Cloud Hosting",
+    "cashback": "Up to 20% Cashback",
+    "desc": "High-speed hosting for websites & AI tools",
+    "url": "https://www.hostinger.in/",
+    "color": "#4F46E5",
+    "icon": "cloud_done"
+  },
+  {
+    "name": "Amazon India",
+    "category": "Creator Gear & Tech",
+    "cashback": "Up to 3% Cashback",
+    "desc": "Mics, tripods, ring lights & electronics",
+    "url": "https://www.amazon.in/",
+    "color": "#D97706",
+    "icon": "mic"
+  },
+  {
+    "name": "Flipkart",
+    "category": "Mobiles & Appliances",
+    "cashback": "Up to 5% Cashback",
+    "desc": "Best online deals on electronics & home",
+    "url": "https://www.flipkart.com/",
+    "color": "#0284C7",
+    "icon": "local_offer"
+  }
+]
