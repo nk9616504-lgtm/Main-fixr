@@ -1031,10 +1031,18 @@
   }
   function mountLiveSlots(cfg) {
     if (!cfg || typeof cfg !== "object") return;
-    if (SITE_ID === "fixrservice_root" && cfg.apk && cfg.apk.enabled && safeUrl(cfg.apk.url)) {
-      document.querySelectorAll('a[href*="177MmCe5P1Y9Rw7j0ET79llsbGSdwOAvz"], a[data-yuga-apk]').forEach(a => {
-        a.href = safeUrl(cfg.apk.url);
-      });
+    if (SITE_ID === "fixrservice_root" && cfg.apk && cfg.apk.enabled) {
+      if (safeUrl(cfg.apk.url)) {
+        document.querySelectorAll('a[href*="177MmCe5P1Y9Rw7j0ET79llsbGSdwOAvz"], a[data-yuga-apk]').forEach(a => {
+          a.href = safeUrl(cfg.apk.url);
+        });
+      }
+      const pUrl = String(cfg.apk.posterUrl || "").trim();
+      if (/^https?:\/\//i.test(pUrl) || /^data:image\//i.test(pUrl)) {
+        document.querySelectorAll('img[src*="yugacashback-poster"], img[data-yuga-poster]').forEach(im => {
+          im.src = pUrl;
+        });
+      }
     }
     let host = document.getElementById("yugaLiveSyncHost");
     if (!host) {
