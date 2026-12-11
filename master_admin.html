@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixrService 4-in-1 Master Admin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding: 12px; max-width: 760px; margin: 0 auto; }
+    .hdr { background: linear-gradient(135deg, #0f172a, #1e293b 55%, #3b49df); color: #fff; padding: 16px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(15,23,42,0.14); }
+    .hdr h1 { font-size: 1.08rem; font-weight: 800; }
+    .hdr-sub { font-size: 0.74rem; opacity: 0.85; margin-top: 2px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(15,23,42,0.04); }
+    .main-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .main-tab { padding: 10px 6px; border: 1px solid #cbd5e1; background: #fff; border-radius: 12px; font-weight: 800; font-size: 0.76rem; cursor: pointer; text-align: center; transition: 0.15s; }
+    .main-tab.active { background: #3b49df; color: #fff; border-color: #3b49df; box-shadow: 0 4px 10px rgba(59,73,223,0.25); }
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .sub-tab { flex: 1; padding: 8px 6px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .sub-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    label { display: block; font-size: 0.76rem; font-weight: 700; color: #475569; margin: 9px 0 4px; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.88rem; background: #fff; color: #0f172a; }
+    textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #3b49df; color: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer; margin-top: 12px; }
+    .btn-emerald { background: #059669; }
+    .btn-sm { padding: 6px 10px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.76rem; cursor: pointer; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-out { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-top: 10px; background: #f8fafc; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #dcfce7; color: #15803d; }
+    .badge-off { background: #e2e8f0; color: #475569; }
+    .muted { font-size: 0.76rem; color: #64748b; word-break: break-all; }
+    .box-pill { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 8px; background: #e0e7ff; color: #3730a3; margin-bottom: 6px; }
+    .preview-box { border: 1px dashed #94a3b8; border-radius: 12px; padding: 12px; margin-top: 10px; background: #0f172a; color: #f8fafc; font-size: 0.82rem; }
+    .chk-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.82rem; font-weight: 700; color: #0f172a; }
+    .chk-row input { width: auto; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; display: none; z-index: 999; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    @media (max-width: 520px) {
+      .main-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>FixrService 4-in-1 Master Admin</h1>
+      <div class="hdr-sub">YugaCashback &bull; AI Audio Studio &bull; YugaCut &bull; FixrService.in</div>
+    </div>
+    <button id="btnLogout" class="btn-out" style="display:none;">Logout</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="card">
+    <h2 style="font-size:1rem;margin-bottom:6px;">Admin Sign In (Single Firebase)</h2>
+    <p class="muted" style="margin-bottom:10px;">Sign in with your <strong>yuga-cashback</strong> admin account (veeraadspromotions@gmail.com).</p>
+    <label>Email</label>
+    <input id="admEmail" type="email" placeholder="veeraadspromotions@gmail.com" />
+    <label>Password</label>
+    <input id="admPass" type="password" placeholder="Password" />
+    <button id="btnLogin" class="btn">Sign In to Master Admin</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashBox" style="display:none;">
+    <div class="main-tabs">
+      <button class="main-tab active" data-main="cashback">💰 Cashback</button>
+      <button class="main-tab" data-main="audio_studio">🎙️ AI Audio</button>
+      <button class="main-tab" data-main="yugacut_studio">🎬 YugaCut</button>
+      <button class="main-tab" data-main="fixrservice_root">🌐 FixrService</button>
+    </div>
+
+    <!-- ================= TAB 1: YUGACASHBACK ================= -->
+    <div id="panel-cashback">
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="deals">Deals (Cuelinks)</button>
+        <button class="sub-tab" data-sub="users">Users &amp; Wallet</button>
+        <button class="sub-tab" data-sub="payouts">UPI Payouts</button>
+      </div>
+
+      <div id="sub-deals" class="card">
+        <h2 style="font-size:0.98rem;margin-bottom:4px;">Add / Edit Deal (Zero JSON Error)</h2>
+        <label>Brand Name</label>
+        <input id="dName" placeholder="e.g. BigRock India" />
+        <label>Category</label>
+        <input id="dCat" placeholder="e.g. Domains &amp; Hosting" />
+        <label>Cashback Badge Text</label>
+        <input id="dCb" placeholder="e.g. Up to 15% Cashback" />
+        <label>Short Description</label>
+        <input id="dDesc" placeholder="e.g. Affordable .in/.com domains" />
+        <label>Cuelinks Affiliate URL (Paste full clnk.in / linksredirect URL)</label>
+        <input id="dUrl" placeholder="https://clnk.in/..." />
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;">
+            <label>Icon</label>
+            <select id="dIcon">
+              <option value="language">Globe (Hosting)</option>
+              <option value="smartphone">Phone (Mobiles)</option>
+              <option value="shopping_bag">Bag (Fashion)</option>
+              <option value="cloud_done">Cloud (SaaS)</option>
+              <option value="mic">Mic (Creator Gear)</option>
+              <option value="local_offer">Offer Tag</option>
+            </select>
+          </div>
+          <div style="flex:1;">
+            <label>Color</label>
+            <select id="dColor">
+              <option value="#2563EB">Blue</option>
+              <option value="#059669">Emerald</option>
+              <option value="#7C3AED">Purple</option>
+              <option value="#D97706">Amber</option>
+              <option value="#0284C7">Sky</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnAddDeal" class="btn">Save Deal to Live App</button>
+        <button id="btnCancelEdit" class="btn" style="display:none;background:#64748b;margin-top:8px;">Cancel Edit</button>
+        <div id="dealsList" style="margin-top:14px;"></div>
+      </div>
+
+      <div id="sub-users" class="card" style="display:none;">
+        <div class="row">
+          <h2 style="font-size:0.98rem;">Users &amp; Cashback Balances</h2>
+          <button id="btnReloadUsers" class="btn-sm" style="background:#e2e8f0;">Refresh</button>
+        </div>
+        <div id="usersList"></div>
+      </div>
+
+      <div id="sub-payouts" class="card" style="display:none;">
+        <div class="row">
+          <h2 style="font-size:0.98rem;">UPI Withdraw Requests</h2>
+          <button id="btnReloadPayouts" class="btn-sm" style="background:#e2e8f0;">Refresh</button>
+        </div>
+        <div id="payoutsList"></div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 2, 3, 4: 2-BOX LIVE SITE CONTROLLER ================= -->
+    <div id="panel-site" style="display:none;">
+      <div class="card">
+        <div class="row" style="margin-bottom:6px;">
+          <div>
+            <h2 id="sitePanelTitle" style="font-size:1rem;">Site Live Controller</h2>
+            <div id="sitePanelDomain" class="muted">https://audio.fixrservice.in/</div>
+          </div>
+          <button id="btnReloadSite" class="btn-sm" style="background:#e2e8f0;">Reload Live</button>
+        </div>
+
+        <!-- BOX 1: TARGET SLOT -->
+        <div class="item" style="background:#eef2ff;border-color:#c7d2fe;">
+          <span class="box-pill">Box 1 &bull; எங்கே மாறணும்? (Target Slot)</span>
+          <label for="slotSelect" style="margin-top:2px;">Choose Website Section (Error-Free Slot)</label>
+          <select id="slotSelect"></select>
+          <div id="slotHint" class="muted" style="margin-top:6px;"></div>
+        </div>
+
+        <!-- BOX 2: CONTENT / CODE / LINK -->
+        <div class="item" style="background:#f8fafc;">
+          <span class="box-pill" style="background:#dcfce7;color:#166534;">Box 2 &bull; என்ன Update ஆகணும்? (Content / Link / Code)</span>
+          <div id="slotFields"></div>
+          <label class="chk-row">
+            <input type="checkbox" id="slotEnabled" checked />
+            <span>Show Live on Website (ON / OFF)</span>
+          </label>
+          <div class="preview-box">
+            <div style="font-size:0.7rem;color:#94a3b8;margin-bottom:4px;font-weight:700;">LIVE PREVIEW:</div>
+            <div id="slotPreview"></div>
+          </div>
+          <button id="btnPublishSlot" class="btn btn-emerald">🚀 Publish Live Now</button>
+        </div>
+      </div>
+
+      <!-- CURRENT LIVE SLOTS STATUS -->
+      <div class="card">
+        <h3 style="font-size:0.92rem;margin-bottom:4px;">Current Live Settings on This Site</h3>
+        <div id="siteLiveSummary" class="muted">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const API_KEY = "AIzaSyAxbBcvpypbL8_Y3HcVEuDFtsbLHmKtlbk";
+      const PROJ_ID = "yuga-cashback";
+      const FS_BASE = "https://firestore.googleapis.com/v1/projects/" + PROJ_ID + "/databases/(default)/documents";
+      const ADMIN_EMAIL = "veeraadspromotions@gmail.com";
+
+      let idToken = localStorage.getItem("yg_adm_token") || "";
+      let editingDealId = null;
+      let activeMain = "cashback";
+      let siteConfigs = { audio_studio: {}, yugacut_studio: {}, fixrservice_root: {} };
+
+      const SITE_META = {
+        audio_studio: {
+          title: "YugaMugesh AI Audio Studio",
+          domain: "https://audio.fixrservice.in/",
+          slots: [
+            { id: "banner", label: "1. Top Notice Banner (Offer / Announcement Strip)", hint: "Shows a sleek clickable banner right at the top of Audio Studio." },
+            { id: "promo", label: "2. Promo / New Feature Card", hint: "Displays a highlighted feature/offer card with title, text, and button." },
+            { id: "popup", label: "3. Popup / Maintenance Alert", hint: "Shows a dismissible popup modal when users open the site." },
+            { id: "custom", label: "4. Custom Safe HTML Slot", hint: "Safely injects custom HTML/notice card inside the top container without touching index.html." }
+          ]
+        },
+        yugacut_studio: {
+          title: "YugaCut Video Studio",
+          domain: "https://yugacut.fixrservice.in/",
+          slots: [
+            { id: "banner", label: "1. Top Notice Banner (Offer / Update Strip)", hint: "Shows a slim top announcement bar in YugaCut Studio." },
+            { id: "promo", label: "2. Featured Audio / Preset Pack Card", hint: "Highlights a new music pack, template, or link inside YugaCut." },
+            { id: "popup", label: "3. Popup / Maintenance Alert", hint: "Shows a dismissible popup alert on YugaCut load." },
+            { id: "custom", label: "4. Custom Safe HTML Slot", hint: "Safely injects custom HTML card without breaking YugaCut editor." }
+          ]
+        },
+        fixrservice_root: {
+          title: "FixrService Root Portal",
+          domain: "https://fixrservice.in/",
+          slots: [
+            { id: "apk", label: "1. YugaCashback APK Download Link & Version", hint: "Updates the live YugaCashback APK poster link & version badge automatically!" },
+            { id: "banner", label: "2. Top Notice Banner", hint: "Shows an announcement strip at the top of FixrService.in." },
+            { id: "promo", label: "3. Promo / Offer Card", hint: "Displays a featured offer/service card with button & link." },
+            { id: "popup", label: "4. Popup / Maintenance Alert", hint: "Shows a dismissible popup alert when visitors open FixrService.in." },
+            { id: "custom", label: "5. Custom Safe HTML Slot", hint: "Safely injects custom HTML block at the top of main content." }
+          ]
+        }
+      };
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        setTimeout(() => { el.style.display = "none"; }, 2600);
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      async function fsReq(path, method, body) {
+        const opts = { method: method || "GET", headers: { "Content-Type": "application/json" } };
+        if (idToken) opts.headers["Authorization"] = "Bearer " + idToken;
+        if (body) opts.body = JSON.stringify(body);
+        const r = await fetch(FS_BASE + path, opts);
+        if (r.status === 401) {
+          idToken = "";
+          localStorage.removeItem("yg_adm_token");
+          document.getElementById("dashBox").style.display = "none";
+          document.getElementById("btnLogout").style.display = "none";
+          document.getElementById("loginBox").style.display = "block";
+          toast("Session expired — please sign in again");
+          throw new Error("HTTP 401");
+        }
+        if (r.status === 404 && (!method || method === "GET")) return null;
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }
+
+      function showDash() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashBox").style.display = "block";
+        document.getElementById("btnLogout").style.display = "inline-block";
+        loadDeals();
+      }
+
+      if (idToken) showDash();
+
+      document.getElementById("btnLogin").addEventListener("click", async () => {
+        const email = document.getElementById("admEmail").value.trim().toLowerCase();
+        const pass = document.getElementById("admPass").value.trim();
+        if (!email || !pass) return toast("Enter email & password");
+        if (email !== ADMIN_EMAIL) return toast("Access Denied: Admin Only!");
+        try {
+          const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_KEY, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+          });
+          const d = await r.json();
+          if (!r.ok) return toast(d.error ? d.error.message : "Login failed");
+          if ((d.email || "").toLowerCase() !== ADMIN_EMAIL) return toast("Access Denied: Admin Only!");
+          idToken = d.idToken;
+          localStorage.setItem("yg_adm_token", idToken);
+          toast("Signed in!");
+          showDash();
+        } catch (e) {
+          toast("Network error");
+        }
+      });
+
+      document.getElementById("btnLogout").addEventListener("click", () => {
+        idToken = "";
+        localStorage.removeItem("yg_adm_token");
+        location.reload();
+      });
+
+      // MAIN TABS
+      document.querySelectorAll(".main-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".main-tab").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          activeMain = b.getAttribute("data-main");
+          if (activeMain === "cashback") {
+            document.getElementById("panel-cashback").style.display = "block";
+            document.getElementById("panel-site").style.display = "none";
+          } else {
+            document.getElementById("panel-cashback").style.display = "none";
+            document.getElementById("panel-site").style.display = "block";
+            openSitePanel(activeMain);
+          }
+        });
+      });
+
+      // CASHBACK SUB-TABS
+      document.querySelectorAll(".sub-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".sub-tab").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          const t = b.getAttribute("data-sub");
+          document.getElementById("sub-deals").style.display = t === "deals" ? "block" : "none";
+          document.getElementById("sub-users").style.display = t === "users" ? "block" : "none";
+          document.getElementById("sub-payouts").style.display = t === "payouts" ? "block" : "none";
+          if (t === "deals") loadDeals();
+          if (t === "users") loadUsers();
+          if (t === "payouts") loadPayouts();
+        });
+      });
+
+      // ==================== CASHBACK DEALS / USERS / PAYOUTS ====================
+      function resetDealForm() {
+        editingDealId = null;
+        document.getElementById("dName").value = "";
+        document.getElementById("dCat").value = "";
+        document.getElementById("dCb").value = "";
+        document.getElementById("dDesc").value = "";
+        document.getElementById("dUrl").value = "";
+        document.getElementById("btnAddDeal").textContent = "Save Deal to Live App";
+        document.getElementById("btnCancelEdit").style.display = "none";
+      }
+      document.getElementById("btnCancelEdit").addEventListener("click", resetDealForm);
+
+      async function loadDeals() {
+        const wrap = document.getElementById("dealsList");
+        wrap.innerHTML = '<div class="muted">Loading deals...</div>';
+        try {
+          const d = await fsReq("/deals");
+          const docs = (d && d.documents) || [];
+          if (!docs.length) {
+            wrap.innerHTML = '<div class="muted">No deals in Firestore yet. Add your first deal above!</div>';
+            return;
+          }
+          wrap.innerHTML = "";
+          docs.forEach((doc) => {
+            const f = doc.fields || {};
+            const docId = doc.name.split("/").pop();
+            const div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML =
+              '<div class="row"><strong>' + esc(f.name?.stringValue || "") + '</strong><span class="badge">' + esc(f.cashback?.stringValue || "") + '</span></div>' +
+              '<div class="muted" style="margin:4px 0;">' + esc(f.url?.stringValue || "") + '</div>' +
+              '<div class="row" style="justify-content:flex-start;gap:8px;margin-top:6px;">' +
+              '<button class="btn-sm" style="background:#3b49df;color:#fff;" data-edit="' + docId + '">Edit</button>' +
+              '<button class="btn-sm btn-red" data-del="' + docId + '">Delete</button>' +
+              '</div>';
+            div.querySelector("[data-edit]").addEventListener("click", () => {
+              editingDealId = docId;
+              document.getElementById("dName").value = f.name?.stringValue || "";
+              document.getElementById("dCat").value = f.category?.stringValue || "";
+              document.getElementById("dCb").value = f.cashback?.stringValue || "";
+              document.getElementById("dDesc").value = f.desc?.stringValue || "";
+              document.getElementById("dUrl").value = f.url?.stringValue || "";
+              if (f.icon?.stringValue) document.getElementById("dIcon").value = f.icon.stringValue;
+              if (f.color?.stringValue) document.getElementById("dColor").value = f.color.stringValue;
+              document.getElementById("btnAddDeal").textContent = "Update Deal in Live App";
+              document.getElementById("btnCancelEdit").style.display = "block";
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            div.querySelector("[data-del]").addEventListener("click", async () => {
+              await fsReq("/deals/" + docId, "DELETE");
+              if (editingDealId === docId) resetDealForm();
+              toast("Deal deleted");
+              loadDeals();
+            });
+            wrap.appendChild(div);
+          });
+        } catch (e) {
+          wrap.innerHTML = '<div class="muted">Could not load deals (check Firestore rules).</div>';
+        }
+      }
+
+      document.getElementById("btnAddDeal").addEventListener("click", async () => {
+        const name = document.getElementById("dName").value.trim();
+        const cat = document.getElementById("dCat").value.trim() || "Offers";
+        const cb = document.getElementById("dCb").value.trim() || "Cashback";
+        const desc = document.getElementById("dDesc").value.trim();
+        const url = document.getElementById("dUrl").value.trim();
+        const icon = document.getElementById("dIcon").value;
+        const color = document.getElementById("dColor").value;
+        if (!name || !url) return toast("Brand Name & URL required!");
+        const payload = {
+          fields: {
+            name: { stringValue: name },
+            category: { stringValue: cat },
+            cashback: { stringValue: cb },
+            desc: { stringValue: desc },
+            url: { stringValue: url },
+            icon: { stringValue: icon },
+            color: { stringValue: color }
+          }
+        };
+        try {
+          if (editingDealId) {
+            await fsReq("/deals/" + editingDealId, "PATCH", payload);
+            toast("Deal updated live!");
+          } else {
+            await fsReq("/deals", "POST", payload);
+            toast("Deal saved live!");
+          }
+          resetDealForm();
+          loadDeals();
+        } catch (e) {
+          toast("Save failed — check Firestore rules");
+        }
+      });
+
+      function numVal(f) {
+        if (!f) return 0;
+        if (f.doubleValue !== undefined) return Number(f.doubleValue);
+        if (f.integerValue !== undefined) return Number(f.integerValue);
+        return 0;
+      }
+
+      async function loadUsers() {
+        const wrap = document.getElementById("usersList");
+        wrap.innerHTML = '<div class="muted">Loading users...</div>';
+        try {
+          const d = await fsReq("/users");
+          const docs = (d && d.documents) || [];
+          if (!docs.length) { wrap.innerHTML = '<div class="muted">No users yet.</div>'; return; }
+          wrap.innerHTML = "";
+          docs.forEach((doc) => {
+            const f = doc.fields || {};
+            const uid = doc.name.split("/").pop();
+            const conf = numVal(f.confirmed);
+            const pend = numVal(f.pending);
+            const div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML =
+              '<div><strong>' + esc(f.email?.stringValue || uid) + '</strong></div>' +
+              '<div class="muted">SubID: ' + esc(uid) + (f.referredBy?.stringValue ? ' &bull; Ref: <strong>' + esc(f.referredBy.stringValue) + '</strong>' : '') + '</div>' +
+              '<div class="row" style="margin-top:8px;">' +
+              '<input type="number" step="1" value="' + conf + '" style="width:110px;" data-conf="' + uid + '" />' +
+              '<input type="number" step="1" value="' + pend + '" style="width:110px;" data-pend="' + uid + '" />' +
+              '<button class="btn-sm btn-green" data-save="' + uid + '">Update ₹</button></div>';
+            div.querySelector("[data-save]").addEventListener("click", async () => {
+              const newC = Number(div.querySelector("[data-conf]").value || 0);
+              const newP = Number(div.querySelector("[data-pend]").value || 0);
+              await fsReq("/users/" + uid + "?updateMask.fieldPaths=confirmed&updateMask.fieldPaths=pending", "PATCH", {
+                fields: { confirmed: { doubleValue: newC }, pending: { doubleValue: newP } }
+              });
+              toast("Updated wallet!");
+            });
+            wrap.appendChild(div);
+          });
+        } catch (e) {
+          wrap.innerHTML = '<div class="muted">Could not load users.</div>';
+        }
+      }
+
+      async function loadPayouts() {
+        const wrap = document.getElementById("payoutsList");
+        wrap.innerHTML = '<div class="muted">Loading requests...</div>';
+        try {
+          const d = await fsReq("/withdraw_requests");
+          const docs = (d && d.documents) || [];
+          if (!docs.length) { wrap.innerHTML = '<div class="muted">No withdraw requests yet.</div>'; return; }
+          wrap.innerHTML = "";
+          docs.forEach((doc) => {
+            const f = doc.fields || {};
+            const rid = doc.name.split("/").pop();
+            const uid = f.uid?.stringValue || "";
+            const upi = f.upi?.stringValue || "";
+            const amt = numVal(f.amount);
+            const status = f.status?.stringValue || "pending";
+            const upiLink = "upi://pay?pa=" + encodeURIComponent(upi) + "&pn=YugaCashback&am=" + encodeURIComponent(amt) + "&cu=INR";
+            const div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML =
+              '<div class="row"><strong>' + esc(upi) + ' — ₹' + amt + '</strong><span class="badge">' + esc(status) + '</span></div>' +
+              '<div class="muted">' + esc(f.email?.stringValue || "") + '</div>' +
+              (status !== "paid"
+                ? '<div class="row" style="margin-top:8px;justify-content:flex-start;gap:8px;flex-wrap:wrap;">' +
+                  '<a class="btn-sm" style="background:#3b49df;color:#fff;text-decoration:none;display:inline-block;" href="' + upiLink + '">Pay ₹' + amt + ' via UPI App</a>' +
+                  '<button class="btn-sm btn-green" data-paid="' + rid + '">Mark Paid &amp; Zero ₹</button>' +
+                  '</div>'
+                : '');
+            const pb = div.querySelector("[data-paid]");
+            if (pb) {
+              pb.addEventListener("click", async () => {
+                pb.disabled = true;
+                pb.textContent = "Updating...";
+                try {
+                  await fsReq("/withdraw_requests/" + rid + "?updateMask.fieldPaths=status", "PATCH", {
+                    fields: { status: { stringValue: "paid" } }
+                  });
+                  if (uid) {
+                    await fsReq("/users/" + uid + "?updateMask.fieldPaths=confirmed", "PATCH", {
+                      fields: { confirmed: { doubleValue: 0.0 } }
+                    });
+                  }
+                  toast("Paid! Customer balance set to ₹0");
+                  loadPayouts();
+                } catch (err) {
+                  toast("Update failed");
+                  pb.disabled = false;
+                  pb.textContent = "Mark Paid & Zero ₹";
+                }
+              });
+            }
+            wrap.appendChild(div);
+          });
+        } catch (e) {
+          wrap.innerHTML = '<div class="muted">Could not load payouts.</div>';
+        }
+      }
+
+      document.getElementById("btnReloadUsers").addEventListener("click", loadUsers);
+      document.getElementById("btnReloadPayouts").addEventListener("click", loadPayouts);
+
+      // ==================== 2-BOX LIVE SITE CONTROLLER ====================
+      function parseSiteConfigDoc(doc) {
+        if (!doc || !doc.fields) return {};
+        const raw = doc.fields.configJson?.stringValue;
+        if (raw) {
+          try { return JSON.parse(raw); } catch (_) {}
+        }
+        return {};
+      }
+
+      async function openSitePanel(siteKey) {
+        const meta = SITE_META[siteKey];
+        document.getElementById("sitePanelTitle").textContent = meta.title + " — Live Controller";
+        document.getElementById("sitePanelDomain").textContent = meta.domain;
+        const sel = document.getElementById("slotSelect");
+        sel.innerHTML = meta.slots.map(s => '<option value="' + s.id + '">' + esc(s.label) + '</option>').join("");
+        await loadSiteConfig(siteKey);
+      }
+
+      async function loadSiteConfig(siteKey) {
+        document.getElementById("siteLiveSummary").textContent = "Loading live config from Firestore...";
+        try {
+          const doc = await fsReq("/site_configs/" + siteKey);
+          siteConfigs[siteKey] = parseSiteConfigDoc(doc);
+        } catch (e) {
+          siteConfigs[siteKey] = {};
+        }
+        renderSlotEditor();
+        renderSiteSummary();
+      }
+
+      function renderSlotEditor() {
+        const meta = SITE_META[activeMain];
+        if (!meta) return;
+        const slotId = document.getElementById("slotSelect").value;
+        const slotMeta = meta.slots.find(s => s.id === slotId) || meta.slots[0];
+        document.getElementById("slotHint").textContent = slotMeta.hint;
+        const cfg = (siteConfigs[activeMain] && siteConfigs[activeMain][slotId]) || {};
+        document.getElementById("slotEnabled").checked = Boolean(cfg.enabled);
+
+        const wrap = document.getElementById("slotFields");
+        if (slotId === "banner") {
+          wrap.innerHTML =
+            '<label>Banner Text</label><input id="f_text" value="' + esc(cfg.text || "") + '" placeholder="e.g. 🎉 New Voice Enhancer v2 Live Now!" />' +
+            '<label>Button / Link Text (optional)</label><input id="f_btn" value="' + esc(cfg.btnText || "") + '" placeholder="e.g. Try Now" />' +
+            '<label>Link URL (optional)</label><input id="f_url" value="' + esc(cfg.url || "") + '" placeholder="https://..." />' +
+            '<label>Banner Color</label><select id="f_color">' +
+            '<option value="#0284c7"' + (cfg.color === "#0284c7" ? " selected" : "") + '>Sky Blue</option>' +
+            '<option value="#059669"' + (cfg.color === "#059669" ? " selected" : "") + '>Emerald Green</option>' +
+            '<option value="#d97706"' + (cfg.color === "#d97706" ? " selected" : "") + '>Amber Gold</option>' +
+            '<option value="#dc2626"' + (cfg.color === "#dc2626" ? " selected" : "") + '>Alert Red</option>' +
+            '</select>';
+        } else if (slotId === "promo") {
+          wrap.innerHTML =
+            '<label>Card Title</label><input id="f_title" value="' + esc(cfg.title || "") + '" placeholder="e.g. 🔥 Special Cashback Offer" />' +
+            '<label>Short Description</label><input id="f_desc" value="' + esc(cfg.desc || "") + '" placeholder="e.g. Earn extra rewards today..." />' +
+            '<label>Button Text</label><input id="f_btn" value="' + esc(cfg.btnText || "Open Now") + '" />' +
+            '<label>Target Link URL</label><input id="f_url" value="' + esc(cfg.url || "") + '" placeholder="https://..." />';
+        } else if (slotId === "popup") {
+          wrap.innerHTML =
+            '<label>Popup Title</label><input id="f_title" value="' + esc(cfg.title || "") + '" placeholder="e.g. 📢 Important Update" />' +
+            '<label>Message</label><textarea id="f_body" placeholder="Type your announcement message...">' + esc(cfg.body || "") + '</textarea>' +
+            '<label>Action Button Text (optional)</label><input id="f_btn" value="' + esc(cfg.btnText || "") + '" placeholder="e.g. Download Update" />' +
+            '<label>Action URL (optional)</label><input id="f_url" value="' + esc(cfg.url || "") + '" placeholder="https://..." />';
+        } else if (slotId === "apk") {
+          wrap.innerHTML =
+            '<label>APK Direct Download URL (Google Drive / GitHub Release)</label><input id="f_url" value="' + esc(cfg.url || "https://drive.google.com/uc?export=download&id=177MmCe5P1Y9Rw7j0ET79llsbGSdwOAvz") + '" />' +
+            '<label>Version Label</label><input id="f_ver" value="' + esc(cfg.version || "v3.1") + '" placeholder="e.g. v3.2" />' +
+            '<label>Button / Poster Caption</label><input id="f_btn" value="' + esc(cfg.btnText || "Download YugaCashback App (Android APK)") + '" />';
+        } else {
+          wrap.innerHTML =
+            '<label>Safe HTML Snippet (Renders inside dedicated container)</label>' +
+            '<textarea id="f_html" placeholder="<div style=&quot;padding:12px;border-radius:12px;background:#0ea5e9;color:#fff;&quot;>Hello Creators!</div>">' + esc(cfg.html || "") + '</textarea>';
+        }
+        wrap.querySelectorAll("input,select,textarea").forEach(el => el.addEventListener("input", updateSlotPreview));
+        updateSlotPreview();
+      }
+
+      function readSlotForm() {
+        const slotId = document.getElementById("slotSelect").value;
+        const enabled = document.getElementById("slotEnabled").checked;
+        const val = (id) => (document.getElementById(id) ? document.getElementById(id).value.trim() : "");
+        if (slotId === "banner") return { enabled, text: val("f_text"), btnText: val("f_btn"), url: val("f_url"), color: val("f_color") || "#0284c7" };
+        if (slotId === "promo") return { enabled, title: val("f_title"), desc: val("f_desc"), btnText: val("f_btn"), url: val("f_url") };
+        if (slotId === "popup") return { enabled, title: val("f_title"), body: val("f_body"), btnText: val("f_btn"), url: val("f_url") };
+        if (slotId === "apk") return { enabled, url: val("f_url"), version: val("f_ver"), btnText: val("f_btn") };
+        return { enabled, html: val("f_html") };
+      }
+
+      function updateSlotPreview() {
+        const slotId = document.getElementById("slotSelect").value;
+        const d = readSlotForm();
+        const prev = document.getElementById("slotPreview");
+        if (!d.enabled) {
+          prev.innerHTML = '<span style="color:#94a3b8;">(Slot is currently OFF — will be hidden on live site)</span>';
+          return;
+        }
+        if (slotId === "banner") {
+          prev.innerHTML = '<div style="background:' + esc(d.color) + ';padding:8px 12px;border-radius:8px;color:#fff;font-weight:700;">' + esc(d.text || "Banner text") + (d.btnText ? ' <span style="text-decoration:underline;margin-left:8px;">' + esc(d.btnText) + '</span>' : "") + '</div>';
+        } else if (slotId === "promo") {
+          prev.innerHTML = '<div><strong>' + esc(d.title || "Promo Title") + '</strong><div style="opacity:0.85;margin:4px 0;">' + esc(d.desc || "Promo description") + '</div>' + (d.btnText ? '<span style="display:inline-block;background:#3b82f6;color:#fff;padding:4px 10px;border-radius:6px;font-weight:700;">' + esc(d.btnText) + '</span>' : "") + '</div>';
+        } else if (slotId === "popup") {
+          prev.innerHTML = '<div><strong>🔔 ' + esc(d.title || "Popup Title") + '</strong><div style="opacity:0.85;margin-top:4px;">' + esc(d.body || "Message") + '</div></div>';
+        } else if (slotId === "apk") {
+          prev.innerHTML = '<div>📱 <strong>' + esc(d.version) + '</strong> &rarr; ' + esc(d.btnText) + '<div style="font-size:0.72rem;color:#38bdf8;margin-top:3px;">' + esc(d.url) + '</div></div>';
+        } else {
+          prev.textContent = d.html ? "Custom HTML Ready (" + d.html.length + " chars)" : "Empty HTML";
+        }
+      }
+
+      function renderSiteSummary() {
+        const cfg = siteConfigs[activeMain] || {};
+        const meta = SITE_META[activeMain];
+        const wrap = document.getElementById("siteLiveSummary");
+        wrap.innerHTML = meta.slots.map(s => {
+          const item = cfg[s.id];
+          const on = item && item.enabled;
+          return '<div class="row" style="padding:6px 0;border-bottom:1px solid #e2e8f0;">' +
+            '<span>' + esc(s.label) + '</span>' +
+            '<span class="badge ' + (on ? "" : "badge-off") + '">' + (on ? "LIVE ON" : "OFF") + '</span>' +
+            '</div>';
+        }).join("");
+      }
+
+      document.getElementById("slotSelect").addEventListener("change", renderSlotEditor);
+      document.getElementById("slotEnabled").addEventListener("change", updateSlotPreview);
+      document.getElementById("btnReloadSite").addEventListener("click", () => loadSiteConfig(activeMain));
+
+      document.getElementById("btnPublishSlot").addEventListener("click", async () => {
+        if (!activeMain || activeMain === "cashback") return;
+        const btn = document.getElementById("btnPublishSlot");
+        btn.disabled = true;
+        btn.textContent = "Publishing...";
+        try {
+          const slotId = document.getElementById("slotSelect").value;
+          const slotData = readSlotForm();
+          if (!siteConfigs[activeMain]) siteConfigs[activeMain] = {};
+          siteConfigs[activeMain][slotId] = slotData;
+          await fsReq("/site_configs/" + activeMain, "PATCH", {
+            fields: {
+              configJson: { stringValue: JSON.stringify(siteConfigs[activeMain]) },
+              updatedAt: { stringValue: new Date().toISOString() }
+            }
+          });
+          toast("🚀 Published live to " + SITE_META[activeMain].domain + "!");
+          renderSiteSummary();
+        } catch (e) {
+          toast("Publish failed — update Firestore rules for site_configs!");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "🚀 Publish Live Now";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
