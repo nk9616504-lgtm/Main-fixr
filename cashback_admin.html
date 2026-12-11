@@ -90,6 +90,7 @@
         </div>
       </div>
       <button id="btnAddDeal" class="btn">Save Deal to Live App</button>
+      <button id="btnCancelEdit" class="btn" style="display:none;background:#64748b;margin-top:8px;">Cancel Edit</button>
       <div id="dealsList" style="margin-top:14px;"></div>
     </div>
 
@@ -123,6 +124,7 @@
       const ADMIN_EMAIL = "veeraadspromotions@gmail.com";
 
       let idToken = localStorage.getItem("yg_adm_token") || "";
+      let editingDealId = null;
 
       function toast(msg) {
         const el = document.getElementById("toast");
@@ -204,6 +206,19 @@
         });
       });
 
+      function resetDealForm() {
+        editingDealId = null;
+        document.getElementById("dName").value = "";
+        document.getElementById("dCat").value = "";
+        document.getElementById("dCb").value = "";
+        document.getElementById("dDesc").value = "";
+        document.getElementById("dUrl").value = "";
+        document.getElementById("btnAddDeal").textContent = "Save Deal to Live App";
+        document.getElementById("btnCancelEdit").style.display = "none";
+      }
+
+      document.getElementById("btnCancelEdit").addEventListener("click", resetDealForm);
+
       async function loadDeals() {
         const wrap = document.getElementById("dealsList");
         wrap.innerHTML = '<div class="muted">Loading deals...</div>';
@@ -223,9 +238,26 @@
             div.innerHTML =
               '<div class="row"><strong>' + (f.name?.stringValue || "") + '</strong><span class="badge">' + (f.cashback?.stringValue || "") + '</span></div>' +
               '<div class="muted" style="margin:4px 0;">' + (f.url?.stringValue || "") + '</div>' +
-              '<button class="btn-sm btn-red" data-del="' + docId + '">Delete</button>';
+              '<div class="row" style="justify-content:flex-start;gap:8px;margin-top:6px;">' +
+              '<button class="btn-sm" style="background:#3b49df;color:#fff;" data-edit="' + docId + '">Edit</button>' +
+              '<button class="btn-sm btn-red" data-del="' + docId + '">Delete</button>' +
+              '</div>';
+            div.querySelector("[data-edit]").addEventListener("click", () => {
+              editingDealId = docId;
+              document.getElementById("dName").value = f.name?.stringValue || "";
+              document.getElementById("dCat").value = f.category?.stringValue || "";
+              document.getElementById("dCb").value = f.cashback?.stringValue || "";
+              document.getElementById("dDesc").value = f.desc?.stringValue || "";
+              document.getElementById("dUrl").value = f.url?.stringValue || "";
+              if (f.icon?.stringValue) document.getElementById("dIcon").value = f.icon.stringValue;
+              if (f.color?.stringValue) document.getElementById("dColor").value = f.color.stringValue;
+              document.getElementById("btnAddDeal").textContent = "Update Deal in Live App";
+              document.getElementById("btnCancelEdit").style.display = "block";
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
             div.querySelector("[data-del]").addEventListener("click", async () => {
               await fetch(FS_BASE + "/deals/" + docId, { method: "DELETE", headers: { "Authorization": "Bearer " + idToken } });
+              if (editingDealId === docId) resetDealForm();
               toast("Deal deleted");
               loadDeals();
             });
@@ -245,21 +277,26 @@
         const icon = document.getElementById("dIcon").value;
         const color = document.getElementById("dColor").value;
         if (!name || !url) return toast("Brand Name & URL required!");
+        const payload = {
+          fields: {
+            name: { stringValue: name },
+            category: { stringValue: cat },
+            cashback: { stringValue: cb },
+            desc: { stringValue: desc },
+            url: { stringValue: url },
+            icon: { stringValue: icon },
+            color: { stringValue: color }
+          }
+        };
         try {
-          await fsReq("/deals", "POST", {
-            fields: {
-              name: { stringValue: name },
-              category: { stringValue: cat },
-              cashback: { stringValue: cb },
-              desc: { stringValue: desc },
-              url: { stringValue: url },
-              icon: { stringValue: icon },
-              color: { stringValue: color }
-            }
-          });
-          document.getElementById("dName").value = "";
-          document.getElementById("dUrl").value = "";
-          toast("Deal saved live!");
+          if (editingDealId) {
+            await fsReq("/deals/" + editingDealId, "PATCH", payload);
+            toast("Deal updated live!");
+          } else {
+            await fsReq("/deals", "POST", payload);
+            toast("Deal saved live!");
+          }
+          resetDealForm();
           loadDeals();
         } catch (e) {
           toast("Save failed — check Firestore rules");
