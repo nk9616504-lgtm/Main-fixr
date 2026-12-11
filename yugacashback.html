@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download YugaCashback Android App (Free) — Earn Real UPI Cashback</title>
+  <meta name="description" content="Shop via YugaCashback on Amazon, Flipkart, AJIO, Hosting & Credit Cards and withdraw real cashback directly to UPI!" />
+
+  <!-- WhatsApp / Facebook / Telegram Rich Poster Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fixrservice.in/yugacashback.html" />
+  <meta property="og:title" content="YugaCashback by FixrService — Shop Smart. Earn Real UPI Cashback!" />
+  <meta property="og:description" content="Tap to download the free YugaCashback Android APK. Earn extra cashback on Amazon, Flipkart, AJIO, Credit Cards & more." />
+  <meta property="og:image" content="https://fixrservice.in/yugacashback-poster.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1280" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fixrservice.in/yugacashback-poster.png" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { min-height: 100vh; background: linear-gradient(135deg, #0f172a, #1e1b4b, #064e3b); color: #fff; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .card { max-width: 420px; width: 100%; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 22px; padding: 20px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .poster { width: 100%; border-radius: 14px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.12); }
+    h1 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+    p { font-size: 0.86rem; color: #cbd5e1; margin-bottom: 16px; }
+    .btn { display: block; width: 100%; padding: 13px; border-radius: 12px; background: #a3e635; color: #0f172a; font-weight: 900; font-size: 0.96rem; text-decoration: none; }
+    .sub { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: #38bdf8; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="yugacashback-poster.png" alt="YugaCashback Android App" class="poster" />
+    <h1>Starting YugaCashback APK Download...</h1>
+    <p id="statusTxt">Redirecting automatically to official Android APK download.</p>
+    <a id="dlBtn" href="https://drive.google.com/uc?export=download&id=177MmCe5P1Y9Rw7j0ET79llsbGSdwOAvz" class="btn">Download YugaCashback APK (Free) ↓</a>
+    <a href="https://fixrservice.in/" class="sub">Visit FixrService.in →</a>
+  </div>
+
+  <script>
+    (function () {
+      let apkUrl = "https://drive.google.com/uc?export=download&id=177MmCe5P1Y9Rw7j0ET79llsbGSdwOAvz";
+      const btn = document.getElementById("dlBtn");
+      const syncUrl = "https://firestore.googleapis.com/v1/projects/yuga-cashback/databases/(default)/documents/site_configs/fixrservice_root";
+
+      fetch(syncUrl).then(r => r.ok ? r.json() : null).then(doc => {
+        try {
+          const cfg = JSON.parse(doc.fields.configJson.stringValue);
+          if (cfg && cfg.apk && cfg.apk.enabled && /^https?:\/\//i.test(cfg.apk.url || "")) {
+            apkUrl = cfg.apk.url.trim();
+            btn.href = apkUrl;
+          }
+        } catch (_) {}
+      }).catch(() => {}).finally(() => {
+        setTimeout(() => { window.location.href = apkUrl; }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>
