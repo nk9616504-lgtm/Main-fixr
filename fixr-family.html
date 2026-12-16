@@ -312,20 +312,21 @@
         id: "p1",
         tag: "FEATURED",
         title: "FixrBot WhatsApp AI — 24/7 Business Assistant",
-        desc: "Automate customer replies, service bookings &amp; inquiries in Tamil, Tanglish &amp; English.",
+        desc: "Automate customer replies, service bookings & inquiries in Tamil, Tanglish & English.",
         img: "",
         link: "https://wa.me/919360304086?text=Hi",
         btn: "Try Live Bot Demo &rarr;"
       }
     ],
     apps: [
-      { id: "a1", icon: "&#127968;", name: "Home Fixr", cat: "Home Services", desc: "Local appliance service booking, transparent pricing &amp; verified technicians.", url: "https://home.fixrservice.in" },
-      { id: "a2", icon: "&#127911;", name: "YugaMugesh Audio AI", cat: "Audio &amp; AI Studio", desc: "60+ browser audio, PDF tools &amp; free student academy courses.", url: "https://audio.fixrservice.in" },
-      { id: "a3", icon: "&#127916;", name: "YugaCut Studio", cat: "Video Editor", desc: "Mobile-first browser video trimming, captions &amp; Reels exporter.", url: "https://yugacut.fixrservice.in" },
-      { id: "a4", icon: "&#128200;", name: "YugaTrade", cat: "Trading &amp; Charts", desc: "Free live crypto &amp; gold charts, bar replay, RSI screener &amp; paper trading.", url: "https://trade.fixrservice.in" },
-      { id: "a5", icon: "&#10024;", name: "Yuga Prompt Studio", cat: "AI Prompt Builder", desc: "Convert Tamil, Tanglish &amp; 9-language ideas into crisp English AI prompts.", url: "https://prompt.fixrservice.in" },
-      { id: "a6", icon: "&#129302;", name: "FixrBot Studio", cat: "WhatsApp SaaS", desc: "Multi-client WhatsApp Cloud API automation platform powered by Gemini AI.", url: "https://wa.me/919360304086" },
-      { id: "a7", icon: "&#128172;", name: "FixrChat", cat: "Secure Messenger", desc: "Encrypted 1-to-1 chat &amp; verified business directory with 1-tap booking.", url: "https://fixr-bot-1.fixrservice2026.workers.dev/c/fixrservice" }
+      { id: "a1", icon: "&#127968;", name: "Home Fixr", cat: "Home Services", desc: "Local appliance service booking, transparent pricing & verified technicians.", url: "https://home.fixrservice.in" },
+      { id: "a2", icon: "&#127911;", name: "YugaMugesh Audio AI", cat: "Audio & AI Studio", desc: "60+ browser audio, PDF tools & free student academy courses.", url: "https://audio.fixrservice.in" },
+      { id: "a3", icon: "&#127916;", name: "YugaCut Studio", cat: "Video Editor", desc: "Mobile-first browser video trimming, captions & Reels exporter.", url: "https://yugacut.fixrservice.in" },
+      { id: "a4", icon: "&#128200;", name: "YugaTrade", cat: "Trading & Charts", desc: "Free live crypto & gold charts, bar replay, RSI screener & paper trading.", url: "https://trade.fixrservice.in", apk: "https://drive.google.com/file/d/1NvCsHFl6f21FhbwK-o5N9U1pT4tuKJ4D/view?usp=drivesdk" },
+      { id: "a5", icon: "&#10024;", name: "Yuga Prompt Studio", cat: "AI Prompt Builder", desc: "Convert Tamil, Tanglish & 9-language ideas into crisp English AI prompts.", url: "https://prompt.fixrservice.in" },
+      { id: "a6", icon: "&#129302;", name: "FixrBot Studio", cat: "WhatsApp SaaS", desc: "Multi-client WhatsApp Cloud API automation platform powered by Gemini AI.", url: "https://drive.google.com/file/d/1jhpdiCJ2CcQevUyKiRxRTJXW0aJ0Tlca/view?usp=drivesdk" },
+      { id: "a7", icon: "&#128172;", name: "FixrChat", cat: "Secure Messenger", desc: "Encrypted 1-to-1 chat & verified business directory with 1-tap booking (Download Android APK).", url: "https://drive.google.com/file/d/1MRHhY901lnoJQBcfLBsBgOdzJSHGkKVQ/view?usp=drivesdk" },
+      { id: "a8", icon: "&#128176;", name: "YugaCashback", cat: "UPI Cashback App", desc: "Earn real UPI cashback on FirstCry, OPPO, AJIO, BigRock & bank offers.", url: "https://drive.google.com/uc?export=download&id=177MmCe5P1Y9Rw7j0ET79llsbGSdwOAvz" }
     ]
   };
 
@@ -376,9 +377,10 @@
         </div>
         <div class="app-desc">${esc(a.desc || "")}</div>
         <a class="app-link" href="${esc(a.url)}" target="_blank">
-          <span>${esc(a.url.replace(/^https?:\/\//, ""))}</span>
+          <span>${esc(a.url.includes("drive.google.com") ? ("Download " + a.name + " APK") : a.url.replace(/^https?:\/\//, ""))}</span>
           <span>&#8599;</span>
         </a>
+        ${a.apk ? `<a class="app-link" style="background:var(--emerald-soft);border-color:#a7f3d0;color:var(--emerald-dark);" href="${esc(a.apk)}" target="_blank"><span>&#128241; Download ${esc(a.name)} APK</span><span>&darr;</span></a>` : ""}
       </div>
     `).join("");
   }
