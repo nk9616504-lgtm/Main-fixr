@@ -195,7 +195,8 @@
     </div>
   </a>
   <div class="nav-actions">
-    <a class="btn-sm" href="https://fixrservice.in">&larr; Main Page</a>
+    <a class="btn-sm" href="https://fixrservice.in">&larr; Main</a>
+    <button class="btn-sm" onclick="shareHub()">&#128228; Share</button>
     <button class="btn-sm primary" onclick="openAdmin()">&#9881;&#65039; Admin</button>
   </div>
 </header>
@@ -366,14 +367,15 @@
       </div>
     `).join("");
 
-    ag.innerHTML = apps.map(a => `
+    ag.innerHTML = apps.map((a, idx) => `
       <div class="app-card">
         <div class="app-top">
           <div class="app-ico">${a.icon || "&#9889;"}</div>
-          <div>
+          <div style="flex:1;min-width:0;">
             <div class="app-name">${esc(a.name)}</div>
             <div class="app-cat">${esc(a.cat || "Fixr App")}</div>
           </div>
+          <button type="button" class="btn-sm" style="padding:5px 9px;font-size:11px;flex-shrink:0;" onclick="shareApp(${idx})">&#128228;</button>
         </div>
         <div class="app-desc">${esc(a.desc || "")}</div>
         <a class="app-link" href="${esc(a.url)}" target="_blank">
@@ -387,6 +389,35 @@
 
   function esc(s) {
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+
+  function doShare(title, text, url) {
+    if (navigator.share) {
+      navigator.share({ title, text, url }).catch(() => {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + url).then(() => alert("Link copied! Share it anywhere."));
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank");
+    }
+  }
+
+  function shareHub() {
+    doShare(
+      "Fixr Family — Apps & Web Platforms",
+      "Check out all FixrService apps, AI tools, FixrBot & FixrChat here:",
+      window.location.href
+    );
+  }
+
+  function shareApp(idx) {
+    const a = (hubData.apps || [])[idx];
+    if (!a) return;
+    doShare(
+      a.name + " — Fixr Family",
+      a.name + " (" + (a.cat || "FixrService") + "): " + (a.desc || ""),
+      a.apk || a.url
+    );
   }
 
   function openAdmin() { document.getElementById("adminModal").classList.add("open"); }
