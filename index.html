@@ -46,6 +46,25 @@
         .fs-kural-viewport:hover .fs-kural-track {
             animation-play-state: paused;
         }
+    
+        .fs-flip-scene { perspective: 1000px; }
+        .fs-flip-card {
+            position: relative;
+            width: 100%;
+            min-height: 250px;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .fs-flip-card.is-flipped { transform: rotateY(180deg); }
+        .fs-flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .fs-flip-back { transform: rotateY(180deg); }
+
     </style>
     <!-- Travelpayouts Drive Verification -->
     <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
@@ -75,6 +94,7 @@
                 <a href="washing-machine-guide.html" class="hover:text-emerald-700 transition">Washing Care</a>
                 <a href="fridge-cooling-tips.html" class="hover:text-emerald-700 transition">Fridge Care</a>
                 <a href="ai-career-guide.html" class="hover:text-emerald-700 transition">AI &amp; Career</a>
+                <a href="fixr-family.html" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl font-bold shadow-sm transition">🚀 Fixr Family</a>
                 <a href="#travel-search" class="text-sky-700 font-bold hover:text-sky-600 transition">✈️ Travel &amp; Deals</a>
                 <a href="about.html" class="hover:text-emerald-700 transition">About</a>
                 <a href="contact.html" class="hover:text-emerald-700 transition">Contact</a>
@@ -348,7 +368,48 @@
             </div>
         </section>
 
-        <!-- SECTION 3: QUICK REFERENCE TABLE & FAQS (ADDED FOR ADSENSE DEPTH) -->
+        <!-- Interactive Quick Revision Flashcards (Coursera-Style Flip) -->
+        <section id="quick-flashcards" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Interactive Flashcards</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Home Care, Cyber Safety &amp; AI Quick Flip Cards</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Tap the card or click <strong>Flip</strong> to check your knowledge in 30 seconds.</p>
+                </div>
+                <a href="https://audio.fixrservice.in/" class="text-xs font-bold text-emerald-700 hover:underline">More Free Courses on YugaMugesh Academy &rarr;</a>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm max-w-2xl mx-auto">
+                <div class="fs-flip-scene">
+                    <div id="fsFlipCard" class="fs-flip-card" onclick="toggleFsFlashcard()">
+                        <!-- Front -->
+                        <div class="fs-flip-face bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-between text-center">
+                            <span id="fsFcCatFront" class="inline-block bg-emerald-100 text-emerald-800 text-[11px] font-bold px-3 py-1 rounded-full">Front • Cooling Care</span>
+                            <p id="fsFcFrontText" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug my-4 max-w-md"></p>
+                            <button type="button" onclick="event.stopPropagation(); toggleFsFlashcard();" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition">
+                                &#8618; Flip
+                            </button>
+                        </div>
+                        <!-- Back -->
+                        <div class="fs-flip-face fs-flip-back bg-emerald-950 text-white border border-emerald-800 rounded-2xl p-6 flex flex-col items-center justify-between text-center">
+                            <span id="fsFcCatBack" class="inline-block bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-bold px-3 py-1 rounded-full">Answer • Cooling Care</span>
+                            <p id="fsFcBackText" class="text-sm sm:text-base font-semibold text-emerald-50 leading-relaxed my-4 max-w-md"></p>
+                            <button type="button" onclick="event.stopPropagation(); toggleFsFlashcard();" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition">
+                                &#8617; Back to Question
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-4 mt-5">
+                    <button type="button" onclick="stepFsFlashcard(-1)" aria-label="Previous card" class="w-9 h-9 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center transition">&lsaquo;</button>
+                    <span id="fsFcCounter" class="text-xs font-bold text-slate-600">1 of 7</span>
+                    <button type="button" onclick="stepFsFlashcard(1)" aria-label="Next card" class="w-9 h-9 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center transition">&rsaquo;</button>
+                </div>
+            </div>
+        </section>
+
+<!-- SECTION 3: QUICK REFERENCE TABLE & FAQS (ADDED FOR ADSENSE DEPTH) -->
         <section id="maintenance-table" class="space-y-6">
             <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
                 <div>
@@ -1139,4 +1200,69 @@
 })();
 </script>
 
+
+<script>
+(function () {
+    const fsCards = [
+        {
+            cat: "Cooling Care",
+            q: "Does setting your AC to 18°C cool the room faster than 24°C?",
+            a: "No! The compressor runs at the exact same speed. Setting 24°C–25°C with a ceiling fan cools just as well and cuts EB power bills by up to 15%."
+        },
+        {
+            cat: "Water Purifier",
+            q: "What is the ideal drinking water TDS range from an RO purifier?",
+            a: "50 to 150 ppm for balanced taste and essential minerals. Never let RO strip minerals below 30 ppm or allow raw borewell water above 500 ppm."
+        },
+        {
+            cat: "Inverter Care",
+            q: "Can you top up a tubular inverter battery with RO reject water or tap water?",
+            a: "Never! Always use pure deionized distilled water every 45–60 days. Tap or RO reject minerals permanently corrode lead plates."
+        },
+        {
+            cat: "Refrigerator",
+            q: "How do you test if your fridge door rubber gasket is leaking cool air?",
+            a: "Close the door on a sheet of paper and try pulling it out. If it slides out effortlessly without grip, clean or replace the magnetic gasket."
+        },
+        {
+            cat: "Cyber Safety",
+            q: "Do you ever need to enter your UPI PIN or scan a QR code to RECEIVE money?",
+            a: "Never! Entering your UPI PIN or scanning a QR code ALWAYS authorizes money LEAVING your account. Report fraud immediately at 1930."
+        },
+        {
+            cat: "AI Prompting",
+            q: "What is the 3-step formula for writing high-accuracy AI prompts?",
+            a: "Role + Task + Format — assign an expert role, state the exact task & audience, and specify the output format (bullets, table, or code)."
+        },
+        {
+            cat: "திருக்குறள் #1",
+            q: "அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.",
+            a: "பொருள்: எழுத்துக்கள் எல்லாம் 'அ' என்ற எழுத்தை அடிப்படையாகக் கொண்டவை; அதுபோல இவ்வுலகம் இறைவனை அடிப்படையாகக் கொண்டிருக்கிறது."
+        }
+    ];
+    let fsIdx = 0;
+    function renderFsCard() {
+        const c = fsCards[fsIdx];
+        const card = document.getElementById("fsFlipCard");
+        if (!card) return;
+        card.classList.remove("is-flipped");
+        document.getElementById("fsFcCatFront").textContent = "Front • " + c.cat;
+        document.getElementById("fsFcCatBack").textContent = "Answer • " + c.cat;
+        document.getElementById("fsFcFrontText").textContent = c.q;
+        document.getElementById("fsFcBackText").textContent = c.a;
+        document.getElementById("fsFcCounter").textContent = (fsIdx + 1) + " of " + fsCards.length;
+    }
+    window.toggleFsFlashcard = function () {
+        const card = document.getElementById("fsFlipCard");
+        if (card) card.classList.toggle("is-flipped");
+    };
+    window.stepFsFlashcard = function (dir) {
+        fsIdx = (fsIdx + dir + fsCards.length) % fsCards.length;
+        renderFsCard();
+    };
+    renderFsCard();
+})();
+</script>
+
 </body>
+</html>

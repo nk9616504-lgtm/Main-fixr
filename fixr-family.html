@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixr Family — Apps, Web Platforms &amp; Offers | FixrService</title>
+  <meta name="theme-color" content="#059669" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7131669926810737" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card2: #f1f5f9;
+      --border: #e2e8f0;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 50px; }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--emerald); color: #fff;
+      font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 17px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; font-weight: 600; color: var(--emerald-dark); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-sm {
+      background: var(--card2); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; transition: 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn-sm.primary { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn-sm.primary:hover { background: var(--emerald-dark); color: #fff; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 14px; }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e1b4b 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+    .hero-pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.2); color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.35); padding: 4px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    .hero p { font-size: 14px; color: #cbd5e1; max-width: 620px; line-height: 1.5; }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 22px 0 12px; font-size: 17px; font-weight: 800; color: var(--text);
+    }
+    .section-head span { font-size: 12px; color: var(--emerald-dark); font-weight: 700; background: var(--emerald-soft); padding: 3px 10px; border-radius: 999px; }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .poster-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .poster-card:hover { transform: translateY(-2px); border-color: var(--emerald); }
+    .poster-img { width: 100%; height: 185px; object-fit: cover; background: #0f172a; display: block; }
+    .poster-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .poster-tag {
+      display: inline-block; align-self: flex-start;
+      background: var(--emerald-soft); color: var(--emerald-dark);
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+    }
+    .poster-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .poster-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .poster-btn {
+      margin-top: auto; display: block; text-align: center; text-decoration: none;
+      background: var(--emerald); color: #fff;
+      font-weight: 800; padding: 10px; border-radius: 10px; font-size: 13px; transition: 0.15s;
+    }
+    .poster-btn:hover { background: var(--emerald-dark); }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .app-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .app-top { display: flex; align-items: center; gap: 12px; }
+    .app-ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--emerald-soft); border: 1px solid #a7f3d0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .app-name { font-size: 15px; font-weight: 800; color: var(--text); }
+    .app-cat { font-size: 11px; color: var(--emerald-dark); font-weight: 700; }
+    .app-desc { font-size: 13px; color: var(--muted); line-height: 1.45; flex: 1; }
+    .app-link {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card2); border: 1px solid var(--border);
+      color: var(--emerald-dark); text-decoration: none; padding: 9px 12px;
+      border-radius: 10px; font-size: 12px; font-weight: 800; transition: 0.15s;
+    }
+    .app-link:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    /* ADMIN MODAL */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      z-index: 60; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h2 { font-size: 17px; font-weight: 800; }
+    .close-btn { background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 5px 11px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    .field input, .field textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--emerald); }
+    .btn-full {
+      width: 100%; background: var(--emerald); color: #fff; border: none; padding: 11px;
+      border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; margin-top: 6px;
+    }
+    .btn-full:hover { background: var(--emerald-dark); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--muted); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .admin-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .admin-item {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .del-btn { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    footer { text-align: center; margin-top: 34px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="https://fixrservice.in">
+    <div class="brand-badge">FS</div>
+    <div>
+      <div class="brand-title">Fixr Family</div>
+      <div class="brand-sub">fixrservice.in Ecosystem</div>
+    </div>
+  </a>
+  <div class="nav-actions">
+    <a class="btn-sm" href="https://fixrservice.in">&larr; Main Page</a>
+    <button class="btn-sm primary" onclick="openAdmin()">&#9881;&#65039; Admin</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-pill">FixrService Digital Ecosystem</div>
+    <h1>All Fixr Family Apps &amp; Web Platforms</h1>
+    <p>Direct access to every web app, AI tool, trading studio, and smart assistant built under FixrService &mdash; plus featured posters &amp; live offers.</p>
+  </div>
+
+  <div class="section-head">
+    <div>&#128226; Featured Posters &amp; Live Offers</div>
+    <span id="posterCount">0 Active</span>
+  </div>
+  <div class="poster-grid" id="posterGrid"></div>
+
+  <div class="section-head">
+    <div>&#128640; Fixr Family Platforms</div>
+    <span id="appCount">0 Platforms</span>
+  </div>
+  <div class="apps-grid" id="appsGrid"></div>
+
+  <footer>
+    &copy; 2026 FixrService &bull; Built in Tamil Nadu, India &bull; <a href="https://fixrservice.in" style="color:var(--emerald-dark);font-weight:700;text-decoration:none;">fixrservice.in</a>
+  </footer>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>&#9881;&#65039; Fixr Family &amp; Poster Ads Admin</h2>
+      <button class="close-btn" onclick="closeAdmin()">Close</button>
+    </div>
+
+    <div id="authGate">
+      <div class="field">
+        <label>Admin Key</label>
+        <input type="password" id="adminKeyInput" placeholder="Enter Admin Key (fixr2026)" />
+      </div>
+      <button class="btn-full" onclick="unlockAdmin()">Unlock Admin</button>
+    </div>
+
+    <div id="adminBody" style="display:none;">
+      <div class="tabs">
+        <button class="tab-btn active" id="tPosterBtn" onclick="switchAdminTab('posters')">&#128444;&#65039; Poster + Link Ads</button>
+        <button class="tab-btn" id="tAppsBtn" onclick="switchAdminTab('apps')">&#128279; Fixr Apps</button>
+      </div>
+
+      <!-- POSTER ADS TAB -->
+      <div id="tabPosters">
+        <div class="field">
+          <label>Upload Poster Image (Gallery) OR Paste Image URL</label>
+          <input type="file" accept="image/*" onchange="handlePosterUpload(event)" style="margin-bottom:6px;" />
+          <input type="text" id="pImgUrl" placeholder="https://... or auto-filled from upload" />
+        </div>
+        <div class="field">
+          <label>Ad Headline</label>
+          <input type="text" id="pTitle" placeholder="e.g. Launch Your WhatsApp AI Bot in 5 Mins!" />
+        </div>
+        <div class="field">
+          <label>Short Description</label>
+          <input type="text" id="pDesc" placeholder="24/7 Tamil &amp; English automated customer replies" />
+        </div>
+        <div class="field">
+          <label>Redirect Link URL</label>
+          <input type="url" id="pLink" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label>Button Text</label>
+          <input type="text" id="pBtnText" value="Open Link &rarr;" />
+        </div>
+        <button class="btn-full" onclick="addPoster()">+ Publish Poster Ad</button>
+        <div class="admin-list" id="adminPosterList"></div>
+      </div>
+
+      <!-- APPS TAB -->
+      <div id="tabApps" style="display:none;">
+        <div class="field">
+          <label>App / Website Name</label>
+          <input type="text" id="aName" placeholder="e.g. FixrPay" />
+        </div>
+        <div class="field">
+          <label>Emoji Icon</label>
+          <input type="text" id="aIcon" value="&#9889;" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input type="text" id="aCat" placeholder="e.g. AI Studio" />
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <input type="text" id="aDesc" placeholder="Short 1-line summary" />
+        </div>
+        <div class="field">
+          <label>Website / App URL</label>
+          <input type="url" id="aUrl" placeholder="https://..." />
+        </div>
+        <button class="btn-full" onclick="addApp()">+ Add Fixr Family Link</button>
+        <div class="admin-list" id="adminAppList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const WORKER_URL = "https://fixr-bot-1.fixrservice2026.workers.dev";
+  let adminKey = "";
+
+  const DEFAULT_DATA = {
+    posters: [
+      {
+        id: "p1",
+        tag: "FEATURED",
+        title: "FixrBot WhatsApp AI — 24/7 Business Assistant",
+        desc: "Automate customer replies, service bookings &amp; inquiries in Tamil, Tanglish &amp; English.",
+        img: "",
+        link: "https://wa.me/919360304086?text=Hi",
+        btn: "Try Live Bot Demo &rarr;"
+      }
+    ],
+    apps: [
+      { id: "a1", icon: "&#127968;", name: "Home Fixr", cat: "Home Services", desc: "Local appliance service booking, transparent pricing &amp; verified technicians.", url: "https://home.fixrservice.in" },
+      { id: "a2", icon: "&#127911;", name: "YugaMugesh Audio AI", cat: "Audio &amp; AI Studio", desc: "60+ browser audio, PDF tools &amp; free student academy courses.", url: "https://audio.fixrservice.in" },
+      { id: "a3", icon: "&#127916;", name: "YugaCut Studio", cat: "Video Editor", desc: "Mobile-first browser video trimming, captions &amp; Reels exporter.", url: "https://yugacut.fixrservice.in" },
+      { id: "a4", icon: "&#128200;", name: "YugaTrade", cat: "Trading &amp; Charts", desc: "Free live crypto &amp; gold charts, bar replay, RSI screener &amp; paper trading.", url: "https://trade.fixrservice.in" },
+      { id: "a5", icon: "&#10024;", name: "Yuga Prompt Studio", cat: "AI Prompt Builder", desc: "Convert Tamil, Tanglish &amp; 9-language ideas into crisp English AI prompts.", url: "https://prompt.fixrservice.in" },
+      { id: "a6", icon: "&#129302;", name: "FixrBot Studio", cat: "WhatsApp SaaS", desc: "Multi-client WhatsApp Cloud API automation platform powered by Gemini AI.", url: "https://wa.me/919360304086" },
+      { id: "a7", icon: "&#128172;", name: "FixrChat", cat: "Secure Messenger", desc: "Encrypted 1-to-1 chat &amp; verified business directory with 1-tap booking.", url: "https://fixr-bot-1.fixrservice2026.workers.dev/c/fixrservice" }
+    ]
+  };
+
+  let hubData = JSON.parse(localStorage.getItem("fixr_family_cache") || "null") || JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+  async function loadHub() {
+    renderPublic();
+    try {
+      const r = await fetch(WORKER_URL + "/api/family-hub");
+      const j = await r.json();
+      if (j.ok && j.data) {
+        hubData = j.data;
+        localStorage.setItem("fixr_family_cache", JSON.stringify(hubData));
+        renderPublic();
+      }
+    } catch (_) {}
+  }
+
+  function renderPublic() {
+    const pg = document.getElementById("posterGrid");
+    const ag = document.getElementById("appsGrid");
+    const posters = hubData.posters || [];
+    const apps = hubData.apps || [];
+
+    document.getElementById("posterCount").textContent = posters.length + " Active";
+    document.getElementById("appCount").textContent = apps.length + " Platforms";
+
+    pg.innerHTML = posters.map(p => `
+      <div class="poster-card">
+        ${p.img ? `<img class="poster-img" src="${esc(p.img)}" alt="${esc(p.title)}" />` : ""}
+        <div class="poster-body">
+          <span class="poster-tag">${esc(p.tag || "PROMO")}</span>
+          <div class="poster-title">${esc(p.title)}</div>
+          <div class="poster-desc">${esc(p.desc || "")}</div>
+          <a class="poster-btn" href="${esc(p.link)}" target="_blank">${esc(p.btn || "Open Link \u2192")}</a>
+        </div>
+      </div>
+    `).join("");
+
+    ag.innerHTML = apps.map(a => `
+      <div class="app-card">
+        <div class="app-top">
+          <div class="app-ico">${a.icon || "&#9889;"}</div>
+          <div>
+            <div class="app-name">${esc(a.name)}</div>
+            <div class="app-cat">${esc(a.cat || "Fixr App")}</div>
+          </div>
+        </div>
+        <div class="app-desc">${esc(a.desc || "")}</div>
+        <a class="app-link" href="${esc(a.url)}" target="_blank">
+          <span>${esc(a.url.replace(/^https?:\/\//, ""))}</span>
+          <span>&#8599;</span>
+        </a>
+      </div>
+    `).join("");
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function openAdmin() { document.getElementById("adminModal").classList.add("open"); }
+  function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
+
+  function unlockAdmin() {
+    const k = document.getElementById("adminKeyInput").value.trim();
+    if (!k) return;
+    adminKey = k;
+    document.getElementById("authGate").style.display = "none";
+    document.getElementById("adminBody").style.display = "block";
+    renderAdminLists();
+  }
+
+  function switchAdminTab(t) {
+    document.getElementById("tabPosters").style.display = t === "posters" ? "block" : "none";
+    document.getElementById("tabApps").style.display = t === "apps" ? "block" : "none";
+    document.getElementById("tPosterBtn").classList.toggle("active", t === "posters");
+    document.getElementById("tAppsBtn").classList.toggle("active", t === "apps");
+  }
+
+  function handlePosterUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        const maxW = 720;
+        const scale = Math.min(1, maxW / img.width);
+        c.width = img.width * scale;
+        c.height = img.height * scale;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        document.getElementById("pImgUrl").value = c.toDataURL("image/jpeg", 0.72);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function persistHub() {
+    localStorage.setItem("fixr_family_cache", JSON.stringify(hubData));
+    renderPublic();
+    renderAdminLists();
+    try {
+      const r = await fetch(WORKER_URL + "/admin/family-hub", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-key": adminKey },
+        body: JSON.stringify(hubData)
+      });
+      if (!r.ok) alert("Saved locally! Check Admin Key or Worker v2.2 deploy to sync globally.");
+    } catch (_) {
+      alert("Saved locally! Deploy Worker v2.2 to sync to all users.");
+    }
+  }
+
+  function addPoster() {
+    const title = document.getElementById("pTitle").value.trim();
+    const link = document.getElementById("pLink").value.trim();
+    if (!title || !link) { alert("Headline and Redirect Link required!"); return; }
+    hubData.posters.unshift({
+      id: "p" + Date.now(),
+      tag: "AD / OFFER",
+      title,
+      desc: document.getElementById("pDesc").value.trim(),
+      img: document.getElementById("pImgUrl").value.trim(),
+      link,
+      btn: document.getElementById("pBtnText").value.trim() || "Open Link \u2192"
+    });
+    document.getElementById("pTitle").value = "";
+    document.getElementById("pDesc").value = "";
+    document.getElementById("pImgUrl").value = "";
+    document.getElementById("pLink").value = "";
+    persistHub();
+  }
+
+  function addApp() {
+    const name = document.getElementById("aName").value.trim();
+    const url = document.getElementById("aUrl").value.trim();
+    if (!name || !url) { alert("App Name and URL required!"); return; }
+    hubData.apps.push({
+      id: "a" + Date.now(),
+      icon: document.getElementById("aIcon").value.trim() || "\u26A1",
+      name,
+      cat: document.getElementById("aCat").value.trim() || "Fixr App",
+      desc: document.getElementById("aDesc").value.trim(),
+      url
+    });
+    document.getElementById("aName").value = "";
+    document.getElementById("aDesc").value = "";
+    document.getElementById("aUrl").value = "";
+    persistHub();
+  }
+
+  function delPoster(id) {
+    hubData.posters = hubData.posters.filter(x => x.id !== id);
+    persistHub();
+  }
+
+  function delApp(id) {
+    hubData.apps = hubData.apps.filter(x => x.id !== id);
+    persistHub();
+  }
+
+  function renderAdminLists() {
+    document.getElementById("adminPosterList").innerHTML = hubData.posters.map(p => `
+      <div class="admin-item">
+        <div style="font-size:12px;overflow:hidden;"><b>${esc(p.title)}</b><br/><span style="color:var(--muted)">${esc(p.link)}</span></div>
+        <button class="del-btn" onclick="delPoster('${p.id}')">Delete</button>
+      </div>
+    `).join("");
+    document.getElementById("adminAppList").innerHTML = hubData.apps.map(a => `
+      <div class="admin-item">
+        <div style="font-size:12px;overflow:hidden;"><b>${a.icon} ${esc(a.name)}</b><br/><span style="color:var(--muted)">${esc(a.url)}</span></div>
+        <button class="del-btn" onclick="delApp('${a.id}')">Delete</button>
+      </div>
+    `).join("");
+  }
+
+  loadHub();
+</script>
+</body>
+</html>
