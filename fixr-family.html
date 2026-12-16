@@ -236,9 +236,10 @@
     <div id="authGate">
       <div class="field">
         <label>Admin Key</label>
-        <input type="password" id="adminKeyInput" placeholder="Enter Admin Key (fixr2026)" />
+        <input type="password" id="adminKeyInput" placeholder="Enter your secret Admin Key" onkeydown="if(event.key==='Enter')unlockAdmin()" />
       </div>
-      <button class="btn-full" onclick="unlockAdmin()">Unlock Admin</button>
+      <div id="authErr" style="display:none;color:#dc2626;font-size:12px;font-weight:700;margin-bottom:8px;"></div>
+      <button class="btn-full" id="unlockBtn" onclick="unlockAdmin()">Unlock Admin</button>
     </div>
 
     <div id="adminBody" style="display:none;">
@@ -423,13 +424,41 @@
   function openAdmin() { document.getElementById("adminModal").classList.add("open"); }
   function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
 
-  function unlockAdmin() {
-    const k = document.getElementById("adminKeyInput").value.trim();
-    if (!k) return;
-    adminKey = k;
-    document.getElementById("authGate").style.display = "none";
-    document.getElementById("adminBody").style.display = "block";
-    renderAdminLists();
+  async function unlockAdmin() {
+    const inp = document.getElementById("adminKeyInput");
+    const err = document.getElementById("authErr");
+    const btn = document.getElementById("unlockBtn");
+    const k = inp.value.trim();
+    if (!k) {
+      err.textContent = "Please enter your Admin Key.";
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+    btn.disabled = true;
+    btn.textContent = "Verifying...";
+    try {
+      const r = await fetch(WORKER_URL + "/admin/list-clients", {
+        headers: { "x-admin-key": k }
+      });
+      if (!r.ok) {
+        err.textContent = "\u274C Wrong Admin Key!";
+        err.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Unlock Admin";
+        return;
+      }
+      adminKey = k;
+      inp.value = "";
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("adminBody").style.display = "block";
+      renderAdminLists();
+    } catch (_) {
+      err.textContent = "Network error. Please try again.";
+      err.style.display = "block";
+    }
+    btn.disabled = false;
+    btn.textContent = "Unlock Admin";
   }
 
   function switchAdminTab(t) {
