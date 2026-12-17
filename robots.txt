@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
-Sitemap: https://trade.fixrservice.in/sitemap.xml
+Disallow: /cashback_admin.html
+Disallow: /master_admin.html
+Disallow: /yugacashback.html
+Disallow: /deals.json
+
+Sitemap: https://fixrservice.in/sitemap.xml
