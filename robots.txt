@@ -4,5 +4,6 @@ Disallow: /cashback_admin.html
 Disallow: /master_admin.html
 Disallow: /yugacashback.html
 Disallow: /deals.json
+Disallow: /admin.html
 
 Sitemap: https://fixrservice.in/sitemap.xml

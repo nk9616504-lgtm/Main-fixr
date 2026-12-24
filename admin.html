@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Fixr Guides Admin</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    h1 { font-size: 1.25rem; margin: 0 0 6px; }
+    p.sub { font-size: 0.85rem; color: #94a3b8; margin: 0 0 14px; }
+    label { display: block; font-size: 0.8rem; color: #cbd5e1; margin: 10px 0 4px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; background: #0f172a; color: #fff; border: 1px solid #475569;
+      border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+    }
+    textarea { min-height: 150px; line-height: 1.5; }
+    button {
+      border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-primary { background: #10b981; color: #052e16; width: 100%; margin-top: 14px; }
+    .btn-del { background: #ef4444; color: #fff; padding: 6px 12px; font-size: 0.78rem; }
+    .msg { font-size: 0.85rem; margin-top: 10px; font-weight: 700; }
+    .ok { color: #34d399; }
+    .err { color: #fb7185; }
+    .post-row { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .post-row h3 { margin: 0 0 4px; font-size: 0.95rem; }
+    .post-row small { color: #94a3b8; }
+    a { color: #6ee7b7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Fixr Video Guides — Admin Panel</h1>
+      <p class="sub">YouTube working video + theory post போட்டா உடனே <a href="guides.html" target="_blank">guides.html</a>-ல live ஆகும்!</p>
+
+      <label>Admin Key (Cloudflare ADMIN_KEY)</label>
+      <input type="password" id="adminKey" placeholder="fixr2026" />
+
+      <label>Category</label>
+      <select id="cat">
+        <option value="AC">AC Repair</option>
+        <option value="Electrical">Electrical</option>
+        <option value="Plumbing">Plumbing</option>
+        <option value="RO">RO Purifier</option>
+        <option value="Inverter">Inverter</option>
+      </select>
+
+      <label>Post Title *</label>
+      <input type="text" id="title" placeholder="எ.கா: AC Filter Cleaning &amp; Cooling Check" />
+
+      <label>YouTube Video / Shorts URL</label>
+      <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=... or https://youtube.com/shorts/..." />
+
+      <label>Safety Warning</label>
+      <input type="text" id="safety" value="வேலையைத் தொடங்கும் முன் மெயின் MCB பவரை கட்டாயம் ஆஃப் செய்யவும்." />
+
+      <label>Theory / Step-by-Step Guide *</label>
+      <textarea id="theory" placeholder="பிரச்சனை, காரணம், சரி செய்யும் முறை, தோராயமான செலவு — விரிவாக எழுதவும்..."></textarea>
+
+      <button type="button" class="btn-primary" id="publishBtn">Publish Live to fixrservice.in</button>
+      <div id="statusMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h1>Published Video Guides (<span id="count">0</span>)</h1>
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://fixr-bot-1.fixrservice2026.workers.dev";
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const keyEl = document.getElementById("adminKey");
+    try { keyEl.value = localStorage.getItem("fixr_guides_admin_key") || ""; } catch (_) {}
+
+    function setMsg(text, isErr) {
+      const m = document.getElementById("statusMsg");
+      m.textContent = text;
+      m.className = "msg " + (isErr ? "err" : "ok");
+    }
+
+    async function loadList() {
+      const box = document.getElementById("list");
+      try {
+        const res = await fetch(`${API_URL}/guides`);
+        const data = res.ok ? await res.json() : [];
+        const items = Array.isArray(data) ? data : [];
+        document.getElementById("count").textContent = items.length;
+        if (!items.length) {
+          box.innerHTML = '<p class="sub">இன்னும் live posts இல்லை.</p>';
+          return;
+        }
+        box.innerHTML = items.map(g => `
+          <div class="post-row">
+            <div>
+              <h3>${esc(g.title)}</h3>
+              <small>${esc(g.category)} • ${esc(g.date || "")}</small>
+            </div>
+            <button type="button" class="btn-del" data-del="${esc(g.id)}">Delete</button>
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = '<p class="msg err">Load error. First deploy updated worker_v3_full.js.</p>';
+      }
+    }
+
+    document.getElementById("publishBtn").addEventListener("click", async () => {
+      const key = keyEl.value.trim();
+      const title = document.getElementById("title").value.trim();
+      const theory = document.getElementById("theory").value.trim();
+      if (!key) return setMsg("Admin Key போடுங்க!", true);
+      if (!title || !theory) return setMsg("Title மற்றும் Theory கட்டாயம்!", true);
+      try { localStorage.setItem("fixr_guides_admin_key", key); } catch (_) {}
+      setMsg("Publishing...", false);
+      try {
+        const res = await fetch(`${API_URL}/guides`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-key": key },
+          body: JSON.stringify({
+            category: document.getElementById("cat").value,
+            title,
+            videoUrl: document.getElementById("videoUrl").value.trim(),
+            safety: document.getElementById("safety").value.trim(),
+            theory,
+            author: "Murugesan — Fixr Service"
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          document.getElementById("title").value = "";
+          document.getElementById("videoUrl").value = "";
+          document.getElementById("theory").value = "";
+          setMsg("Published Live! guides.html-ல பார்க்கலாம்.", false);
+          loadList();
+        } else {
+          setMsg("Error: " + (data.error || res.status), true);
+        }
+      } catch (e) {
+        setMsg("Network error: " + e.message, true);
+      }
+    });
+
+    document.getElementById("list").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-del]");
+      if (!btn) return;
+      const key = keyEl.value.trim();
+      if (!key) return setMsg("Delete பண்ண Admin Key போடுங்க!", true);
+      if (!confirm("Delete this post?")) return;
+      const id = btn.getAttribute("data-del");
+      try {
+        const res = await fetch(`${API_URL}/guides?id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: { "x-admin-key": key }
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          setMsg("Deleted!", false);
+          loadList();
+        } else {
+          setMsg("Delete error: " + (data.error || res.status), true);
+        }
+      } catch (err) {
+        setMsg("Network error: " + err.message, true);
+      }
+    });
+
+    loadList();
+  </script>
+</body>
+</html>
