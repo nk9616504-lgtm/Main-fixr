@@ -284,7 +284,17 @@ canvas{width:100%;height:auto;display:block}
 .modal-btns a{border:0;border-radius:10px;padding:10px 8px;font-size:.8rem;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:4px}
 .wa-btn{background:#22c55e;color:#052e16}
 .ch-btn{background:#fde047;color:#0f172a}
-</style>
+
+    .ai-bg-btn{
+      width:100%;margin-top:10px;padding:12px 16px;border-radius:14px;border:1px solid rgba(56,189,248,.48);
+      background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);color:#fff;
+      font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;
+      box-shadow:0 8px 22px rgba(99,102,241,.35);display:flex;align-items:center;justify-content:center;gap:8px;
+      transition:transform .12s,opacity .15s;
+    }
+    .ai-bg-btn:active{transform:scale(.98)}
+    .ai-bg-btn:disabled{opacity:.65;cursor:wait}
+  </style>
 </head>
 <body>
 <div class="shell">
@@ -414,6 +424,7 @@ canvas{width:100%;height:auto;display:block}
       </div>
 
       <button type="button" id="generateBtn" class="gen-btn">✨ Generate Poster <span class="gen-arrow">→</span></button>
+      <button type="button" id="aiBgBtn" class="ai-bg-btn">✨ AI புது Background உருவாக்கு <small style="font-weight:600;opacity:.9">(Free)</small></button>
     </section>
 
     <!-- RIGHT: Preview + Progress + Actions -->
@@ -617,8 +628,12 @@ let state = {
   textSize: 0,
   textY: 0,
   nameSize: 0,
-  nameY: 0
+  nameY: 0,
+  aiBg: null,
+  aiBgUrl: ''
 };
+
+const AI_WORKER_URL = 'https://fixr-poster-ai.fixrservice2026.workers.dev';
 
 let toastTimer = null;
 function showToast(text) {
@@ -709,7 +724,7 @@ function draw() {
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   $('tplLabel').textContent = `(${state.tplIdx + 1}/${TEMPLATES.length}) ${d.label}`;
 
-  const bgImg = bgCache[d.bg];
+  const bgImg = state.aiBg || bgCache[d.bg];
   if (bgImg) drawCoverImage(bgImg, W, H);
   else {
     const g = ctx.createLinearGradient(0, 0, W, H);
@@ -977,7 +992,62 @@ $('generateBtn').onclick = () => {
   });
 };
 
+function clearAiBg() {
+  if (state.aiBgUrl) { try { URL.revokeObjectURL(state.aiBgUrl); } catch (e) {} state.aiBgUrl = ''; }
+  state.aiBg = null;
+}
+
+$('aiBgBtn').onclick = async () => {
+  const btn = $('aiBgBtn');
+  if (btn.disabled) return;
+  const aiCatMap = { newyear:'newyear', pongal:'pongal', birthday:'birthday', morning:'morning', night:'night', anniversary:'anniversary', daily:'festival' };
+  const aiCat = aiCatMap[state.cat] || 'newyear';
+  btn.disabled = true;
+  const oldLabel = btn.innerHTML;
+  btn.textContent = '⏳ AI Background உருவாகிறது...';
+  $('statusTitle').textContent = 'Generating AI Background...';
+  $('statusSub').textContent = 'Creating a fresh HD design • 3–8 seconds';
+  $('barFill').style.width = '45%';
+  try {
+    const res = await fetch(`${AI_WORKER_URL}/?cat=${encodeURIComponent(aiCat)}&fresh=1&t=${Date.now()}`, { mode: 'cors' });
+    if (!res.ok) {
+      throw new Error(res.status === 429 ? 'limit' : ('http_' + res.status));
+    }
+    $('barFill').style.width = '82%';
+    const blob = await res.blob();
+    const objUrl = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      clearAiBg();
+      state.aiBg = img;
+      state.aiBgUrl = objUrl;
+      $('barFill').style.width = '100%';
+      $('statusTitle').textContent = '✨ AI Background Ready!';
+      $('statusSub').textContent = 'Free AI background • Sharp Tamil text • Instant export';
+      draw();
+      updateMiniThumb();
+      cv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('✨ புது AI Background Ready!');
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      showToast('AI image load failed — HD template kept');
+    };
+    img.src = objUrl;
+  } catch (err) {
+    const isLimit = String(err.message || err).includes('limit');
+    $('statusTitle').textContent = isLimit ? 'Daily AI limit reached' : 'Using HD Template';
+    $('statusSub').textContent = isLimit ? 'Resets 5:30 AM IST • Using built-in HD template' : 'Check internet & try again';
+    $('barFill').style.width = '100%';
+    showToast(isLimit ? 'இன்றைய AI limit முடிஞ்சது — HD template use பண்ணுங்க' : 'AI busy — HD template ready');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = oldLabel;
+  }
+};
+
 $('nextTplBtn').onclick = () => {
+  clearAiBg();
   state.tplIdx = (state.tplIdx + 1) % TEMPLATES.length;
   const tpl = TEMPLATES[state.tplIdx];
   state.shape = tpl.shape || 'circle';
@@ -986,6 +1056,7 @@ $('nextTplBtn').onclick = () => {
 };
 
 $('resetBtn').onclick = () => {
+  clearAiBg();
   state.photoSize = 0; state.photoY = 0;
   state.textSize = 0; state.textY = 0;
   state.nameSize = 0; state.nameY = 0;
