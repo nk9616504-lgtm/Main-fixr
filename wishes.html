@@ -3,300 +3,463 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>புத்தாண்டு, பொங்கல் வாழ்த்து Poster Maker – பெயர் & Photo | FixrService</title>
-<meta name="description" content="உங்கள் பெயர், கடை பெயர், photo சேர்த்து Crafto style HD background-உடன் தமிழில் புத்தாண்டு 2027, பொங்கல், பிறந்தநாள், குடியரசு தின வாழ்த்து poster இலவசமாக உருவாக்கி WhatsApp-ல் பகிருங்கள்.">
+<title>FixrService Poster Studio – தமிழ் வாழ்த்து Poster Maker</title>
+<meta name="description" content="Create stunning Tamil New Year 2027, Pongal, Good Morning, Good Night, Birthday & Anniversary posters in seconds with your photo & name. 100% free & private.">
 <link rel="canonical" href="https://fixrservice.in/wishes.html">
-<meta property="og:title" content="Crafto Style தமிழ் வாழ்த்து Poster Maker – பெயர் & Photo">
-<meta property="og:description" content="HD Studio background-உடன் 1 நிமிடத்தில் உங்கள் photo & பெயரில் அழகான தமிழ் வாழ்த்து poster செய்யுங்கள். 100% இலவசம்.">
+<meta property="og:title" content="FixrService Poster Studio – Create Stunning Posters in Seconds">
+<meta property="og:description" content="Design, personalize & share HD Tamil greeting posters with your photo & name. 100% free.">
 <meta property="og:image" content="https://fixrservice.in/og-fixrservice.png">
 <meta property="og:url" content="https://fixrservice.in/wishes.html">
-<meta name="theme-color" content="#0b0f19">
+<meta name="theme-color" content="#070d24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7131669926810737" crossorigin="anonymous"></script>
 <style>
 :root{
-  --bg:#090d16;
-  --surface:#121a2d;
-  --surface-2:#1b2640;
-  --border:#2a3859;
+  --bg:#060c20;
+  --panel:#0d1a3a;
+  --panel-border:rgba(59,130,246,.52);
+  --cyan:#38bdf8;
+  --blue:#2563eb;
+  --gold:#facc15;
+  --orange:#f97316;
+  --pink:#a855f7;
+  --green:#22c55e;
   --text:#f8fafc;
   --muted:#94a3b8;
-  --gold:#f59e0b;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Noto Sans Tamil',system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#17223e 0%,#090d16 55%);color:var(--text);line-height:1.55;min-height:100vh}
-header{max-width:520px;margin:0 auto;padding:12px 14px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-weight:800;font-size:.98rem}
-.brand-badge{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-size:.68rem;padding:2px 8px;border-radius:99px;font-weight:800;letter-spacing:.4px}
-.home-link{font-size:.8rem;color:#7dd3fc;text-decoration:none;padding:5px 11px;border:1px solid var(--border);border-radius:99px;background:rgba(18,26,45,.8)}
-main{max-width:520px;margin:0 auto;padding:6px 14px 36px}
-h1{font-family:'Baloo Thambi 2','Noto Sans Tamil',sans-serif;font-size:1.36rem;line-height:1.25;margin-bottom:4px;background:linear-gradient(90deg,#fde68a,#f59e0b,#fb7185);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+body{
+  font-family:'Poppins','Noto Sans Tamil',system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(37,99,235,.32), transparent 36%),
+    radial-gradient(circle at 88% 85%, rgba(168,85,247,.26), transparent 40%),
+    linear-gradient(160deg,#050a1b 0%,#091230 52%,#0d0e2b 100%);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.45;
+}
+.shell{max-width:1040px;margin:0 auto;padding:12px 12px 26px}
 
-.iab-banner{display:none;background:linear-gradient(135deg,#451a03,#78350f);border:1px solid #f59e0b;border-radius:14px;padding:11px 12px;margin-bottom:12px;font-size:.81rem;color:#fef3c7}
+/* Top Brand Header (matching mockup!) */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:8px 6px 14px;
+}
+.brand-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-link{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff}
+.logo-svg{width:38px;height:38px;flex-shrink:0;filter:drop-shadow(0 0 12px rgba(56,189,248,.65))}
+.logo-text b{display:block;font-size:1.38rem;font-weight:800;letter-spacing:-.3px;line-height:1.05;background:linear-gradient(90deg,#ffffff,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-text small{display:block;font-size:.66rem;color:#cbd5e1;font-style:italic}
+.divider-v{width:1px;height:34px;background:rgba(255,255,255,.22);display:none}
+@media(min-width:640px){.divider-v{display:block}}
+.studio-title{display:flex;align-items:center;gap:9px}
+.studio-icon{font-size:1.65rem;line-height:1}
+.studio-title b{display:block;font-size:1.25rem;font-weight:800;line-height:1.05;color:#fff}
+.studio-title b span{color:var(--gold)}
+.studio-title small{display:block;font-size:.68rem;color:#e2e8f0;font-style:italic}
+.tagline-pill{
+  background:linear-gradient(135deg,#fde047,#facc15);color:#0f172a;
+  font-weight:800;font-size:.76rem;padding:7px 14px;border-radius:14px;
+  transform:rotate(-2deg);box-shadow:0 6px 18px rgba(250,204,21,.28);white-space:nowrap;
+}
+
+/* In-app browser banner */
+.iab-banner{display:none;background:linear-gradient(135deg,#451a03,#78350f);border:1px solid #facc15;border-radius:13px;padding:10px 12px;margin-bottom:12px;font-size:.79rem;color:#fef3c7}
 .iab-banner.show{display:block}
-.iab-banner strong{color:#fde68a;display:block;margin-bottom:3px}
-.iab-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.iab-btn{border:0;border-radius:9px;padding:7px 12px;font-size:.79rem;font-weight:700;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.iab-chrome{background:#fde047;color:#1e1b4b}
-.iab-copy{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.iab-actions{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
+.iab-btn{border:0;border-radius:8px;padding:6px 11px;font-size:.77rem;font-weight:700;text-decoration:none;cursor:pointer}
+.iab-chrome{background:#fde047;color:#0f172a}
+.iab-copy{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28)}
 
-.stage{position:relative;border-radius:18px;padding:6px;background:linear-gradient(145deg,rgba(245,158,11,.46),rgba(56,189,248,.18),rgba(236,72,153,.32));box-shadow:0 20px 46px rgba(0,0,0,.62);margin-bottom:12px}
-canvas{width:100%;height:auto;border-radius:13px;display:block;background:#0f172a}
-.stage-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 4px;gap:8px}
-.ratio-pills{display:flex;gap:6px}
-.pill-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:4px 10px;border-radius:99px;font-size:.74rem;font-weight:700;cursor:pointer}
-.pill-btn.active{background:#f59e0b;color:#1e1b4b;border-color:#f59e0b}
-.privacy-chip{font-size:.71rem;color:#86efac}
+/* Main 2-Column Studio Grid */
+.studio-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+  align-items:start;
+}
+@media(min-width:860px){
+  .studio-grid{grid-template-columns:1.05fr 0.95fr;gap:16px}
+}
 
-.btns{display:grid;grid-template-columns:1.15fr 1fr;gap:9px;margin:12px 0 8px}
-.btn{border:0;border-radius:13px;padding:13px 10px;font-weight:800;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
-.btn:active{transform:scale(.97)}
-.btn-share{background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;box-shadow:0 6px 18px rgba(34,197,94,.28)}
-.btn-save{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#082f49;box-shadow:0 6px 18px rgba(56,189,248,.24)}
-.mini-actions{display:flex;gap:8px;margin-bottom:14px}
-.btn-ghost{flex:1;background:var(--surface);color:#e2e8f0;border:1px solid var(--border);border-radius:11px;padding:9px 8px;font-size:.79rem;font-weight:600;cursor:pointer;text-align:center}
+/* Neon Glass Panel */
+.card{
+  background:linear-gradient(180deg,rgba(14,26,60,.94),rgba(9,17,40,.95));
+  border:1.5px solid var(--panel-border);
+  border-radius:20px;
+  padding:13px;
+  box-shadow:0 16px 40px rgba(0,0,0,.5), inset 0 0 24px rgba(56,189,248,.06);
+}
 
-.section-label{font-size:.8rem;font-weight:700;color:#cbd5e1;margin:12px 0 7px;display:flex;align-items:center;justify-content:space-between}
-.themes{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.themes::-webkit-scrollbar{display:none}
-.theme-card{flex:0 0 86px;border:2px solid var(--border);border-radius:12px;padding:4px;background:var(--surface);cursor:pointer;text-align:center;color:#e2e8f0;font-size:.69rem;font-weight:700;transition:border-color .15s,transform .12s}
-.theme-card.active{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.3);transform:translateY(-1px)}
-.thumb{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px;background:#1e293b}
-.thumb-add{width:100%;aspect-ratio:4/5;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:1.35rem;background:linear-gradient(135deg,#1e293b,#0f172a);border:1.5px dashed #fbbf24;color:#fde68a;margin-bottom:4px}
+/* 4 Top Tabs */
+.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  background:rgba(6,12,32,.65);border:1px solid rgba(56,189,248,.24);
+  border-radius:14px;padding:5px;margin-bottom:12px;
+}
+.tab-btn{
+  border:0;border-radius:10px;padding:9px 4px;background:transparent;color:#cbd5e1;
+  font-size:.72rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:3px;transition:all .16s;
+}
+.tab-btn .ico{font-size:1.05rem;line-height:1}
+.tab-btn.active{
+  background:linear-gradient(180deg,#38bdf8,#2563eb);
+  color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.48), inset 0 -3px 0 var(--gold);
+}
 
-.panel{background:rgba(18,26,45,.94);border:1px solid var(--border);border-radius:16px;padding:13px;margin-top:10px}
-label{display:block;font-size:.8rem;color:#cbd5e1;margin:9px 0 4px;font-weight:600}
-label:first-child{margin-top:0}
-input[type="text"],select,textarea{width:100%;padding:10px 11px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:.93rem;font-family:inherit}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.2)}
-textarea{resize:vertical;min-height:60px}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab-pane{display:none}
+.tab-pane.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
-.photo-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.upload-label{flex:1;min-width:160px;background:#1e293b;border:1.5px dashed #64748b;border-radius:11px;padding:10px 12px;text-align:center;color:#e2e8f0;font-size:.84rem;font-weight:700;cursor:pointer;margin:0}
-.upload-label:hover{border-color:#f59e0b;color:#fde68a}
+.sec-head{font-size:.82rem;font-weight:700;color:#f1f5f9;margin:6px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sec-head .badge{font-size:.67rem;color:var(--gold);background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);padding:2px 8px;border-radius:99px}
+
+/* Category 3x2 Vibrant Thumbnail Grid */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cat-tile{
+  position:relative;aspect-ratio:1/1.02;border-radius:13px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.16);background:#0f172a;cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .15s;
+}
+.cat-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.cat-tile::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.04) 38%,rgba(0,0,0,.78) 100%);
+}
+.cat-tile span{
+  position:absolute;left:4px;right:4px;bottom:6px;z-index:2;
+  font-family:'Baloo Thambi 2','Noto Sans Tamil',sans-serif;
+  font-size:.76rem;font-weight:800;color:#fff;text-align:center;line-height:1.15;
+  text-shadow:0 2px 6px rgba(0,0,0,.9);
+}
+.cat-tile.active{
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(250,204,21,.35), 0 0 18px rgba(250,204,21,.35);
+  transform:translateY(-1px);
+}
+
+/* Upload Dropzone */
+.dropzone{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:1.8px dashed rgba(148,163,184,.58);border-radius:14px;
+  background:rgba(6,12,32,.48);padding:14px 10px;cursor:pointer;text-align:center;
+  margin-bottom:10px;transition:border-color .15s;
+}
+.dropzone:hover{border-color:var(--cyan)}
+.dropzone .up-ico{font-size:1.55rem}
+.dropzone b{font-size:.82rem;color:#f1f5f9}
+.dropzone small{font-size:.69rem;color:#94a3b8}
+.up-thumb{width:56px;height:56px;border-radius:12px;object-fit:cover;border:2px solid var(--gold);display:none}
 input[type="file"]{display:none}
-.clear-photo{display:none;background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.45);color:#fca5a5;border-radius:10px;padding:9px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
-.sub-controls{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
-.shape-row{display:flex;gap:6px;margin-bottom:8px}
-.shape-btn{flex:1;padding:7px 6px;border-radius:9px;border:1px solid var(--border);background:#0f172a;color:#cbd5e1;font-size:.76rem;font-weight:700;cursor:pointer}
-.shape-btn.active{background:#f59e0b;color:#1e1b4b;border-color:#f59e0b}
-.slider-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.75rem;color:#cbd5e1}
-.slider-row span{width:86px;flex-shrink:0}
-.slider-row input[type="range"]{flex:1;accent-color:#f59e0b}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:.78rem;color:#cbd5e1}
-.reset-btn{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#fde68a;border-radius:8px;padding:4px 9px;font-size:.72rem;font-weight:700;cursor:pointer}
+.clear-photo{display:none;background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.45);color:#fca5a5;border-radius:9px;padding:6px 11px;font-size:.74rem;font-weight:700;cursor:pointer;margin-bottom:10px}
 
-.quotes-wrap{margin-top:18px}
-.quotes-wrap h2{font-size:1rem;color:#fde68a;margin:14px 0 8px}
-.quotes-wrap h3{font-size:.88rem;margin:12px 0 6px;color:#93c5fd}
-.line{display:block;width:100%;text-align:left;background:var(--surface);color:#f1f5f9;border:1px solid var(--border);border-radius:10px;font-weight:500;font-size:.87rem;padding:10px 12px;margin-bottom:6px;cursor:pointer}
-.line:active,.line:hover{border-color:#f59e0b;background:var(--surface-2)}
+/* Inputs */
+input[type="text"],textarea{
+  width:100%;padding:10px 12px;border-radius:11px;
+  border:1px solid rgba(148,163,184,.36);background:rgba(6,12,32,.78);
+  color:#fff;font-size:.88rem;font-family:inherit;margin-bottom:8px;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 2px rgba(56,189,248,.22)}
+textarea{resize:vertical;min-height:60px}
 
-.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px;margin-top:18px;font-size:.84rem}
-.info-card h2{font-size:.98rem;margin-bottom:8px;color:#fde68a}
-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:8px}
-td{border:1px solid var(--border);padding:7px 9px}
-td:last-child{color:#fde68a;font-weight:600;white-space:nowrap}
-footer{margin-top:18px;text-align:center;font-size:.79rem;color:var(--muted)}
-footer a{color:#6ee7b7;text-decoration:none}
+/* Poster Size Buttons */
+.size-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.size-btn{
+  border:1.5px solid rgba(148,163,184,.38);border-radius:10px;padding:7px 4px;
+  background:rgba(6,12,32,.6);color:#cbd5e1;font-size:.74rem;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;
+}
+.size-btn.active{
+  background:linear-gradient(135deg,#2563eb,#0ea5e9);
+  border-color:#7dd3fc;color:#fff;box-shadow:0 0 12px rgba(56,189,248,.35);
+}
 
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0f172a;border:1px solid #f59e0b;color:#fff;padding:10px 16px;border-radius:99px;font-size:.81rem;font-weight:700;opacity:0;pointer-events:none;transition:all .22s;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+/* Generate CTA */
+.gen-btn{
+  width:100%;border:0;border-radius:99px;padding:13px 16px;
+  background:linear-gradient(90deg,#facc15 0%,#fb923c 48%,#c084fc 100%);
+  color:#0f172a;font-size:1.02rem;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 10px 26px rgba(249,115,22,.32);transition:transform .12s;
+}
+.gen-btn:active{transform:scale(.97)}
+.gen-arrow{
+  display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border-radius:50%;background:#0f172a;color:#fde047;font-size:.95rem;
+}
+
+/* Adjust (+ / -) Controls inside Settings */
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pm-item{background:rgba(6,12,32,.72);border:1px solid rgba(148,163,184,.25);border-radius:11px;padding:7px}
+.pm-label{display:block;text-align:center;font-size:.72rem;color:#cbd5e1;font-weight:700;margin-bottom:5px}
+.pm-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pm-btn{border:1px solid #334155;border-radius:8px;padding:7px 0;background:#172554;color:var(--gold);font-size:1rem;font-weight:800;cursor:pointer}
+.pm-btn:active{background:var(--gold);color:#0f172a}
+.shape-row{display:flex;gap:7px;margin-top:6px}
+.shape-btn{flex:1;border:1px solid rgba(148,163,184,.35);border-radius:9px;padding:7px;background:#0b132b;color:#cbd5e1;font-size:.75rem;font-weight:700;cursor:pointer}
+.shape-btn.active{background:var(--gold);color:#0f172a;border-color:var(--gold)}
+
+/* Quick Quotes */
+.quote-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-top:6px}
+.q-chip{border:1px solid rgba(56,189,248,.26);border-radius:10px;background:rgba(6,12,32,.68);color:#e2e8f0;padding:8px 10px;font-size:.79rem;text-align:left;cursor:pointer}
+.q-chip:hover{border-color:var(--gold);color:#fef08a}
+
+/* RIGHT COLUMN: Preview Card */
+.preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.preview-head span{font-size:.9rem;font-weight:700;color:#f1f5f9;display:flex;align-items:center;gap:6px}
+.reset-btn{
+  border:1px solid rgba(148,163,184,.42);background:rgba(6,12,32,.68);color:#e2e8f0;
+  border-radius:99px;padding:5px 12px;font-size:.74rem;font-weight:700;cursor:pointer;
+}
+.canvas-wrap{
+  border-radius:14px;overflow:hidden;border:1.5px solid rgba(56,189,248,.35);
+  background:#090d1f;margin-bottom:10px;
+}
+canvas{width:100%;height:auto;display:block}
+
+/* Inline Generating Status Bar (matching mockup!) */
+.gen-status{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(6,12,32,.78);border:1px solid rgba(56,189,248,.32);
+  border-radius:14px;padding:10px 12px;margin-bottom:10px;
+}
+.mini-ring{
+  width:34px;height:34px;flex-shrink:0;border-radius:50%;
+  border:4px solid rgba(56,189,248,.2);border-top-color:#38bdf8;
+}
+.mini-ring.spin{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-status-body{flex:1;min-width:0}
+.gen-status-body b{display:block;font-size:.82rem;color:#f1f5f9}
+.gen-status-body small{display:block;font-size:.7rem;color:#94a3b8}
+.bar-track{height:6px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:5px}
+.bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#38bdf8,#a855f7,#ec4899);transition:width .25s ease}
+
+/* Bottom Download / Share Bar */
+.action-bar{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(6,12,32,.78);border:1px solid rgba(56,189,248,.32);
+  border-radius:14px;padding:8px;
+}
+.mini-prev{width:48px;height:48px;border-radius:10px;object-fit:cover;border:1.5px solid var(--gold);flex-shrink:0;background:#1e293b}
+.btn-dl,.btn-sh{
+  flex:1;border:0;border-radius:11px;padding:12px 8px;font-weight:800;font-size:.88rem;
+  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-dl{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 6px 16px rgba(34,197,94,.28)}
+.btn-sh{background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 6px 16px rgba(59,130,246,.32)}
+.sub-actions{display:flex;gap:8px;margin-top:8px}
+.sub-btn{
+  flex:1;border:1px solid rgba(56,189,248,.28);background:rgba(6,12,32,.6);
+  color:#cbd5e1;border-radius:10px;padding:7px 8px;font-size:.73rem;font-weight:600;cursor:pointer;
+}
+
+/* Bottom Trust Strip (matching mockup!) */
+.trust-bar{
+  margin-top:16px;padding:12px 10px;border-radius:16px;
+  background:rgba(9,17,40,.9);border:1px solid rgba(56,189,248,.24);
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+@media(min-width:680px){.trust-bar{grid-template-columns:repeat(4,1fr)}}
+.trust-item{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.76rem;font-weight:700;color:#e2e8f0}
+.trust-item .t-ico{font-size:1.15rem}
+.trust-links{text-align:center;font-size:.73rem;color:var(--muted);margin-top:10px}
+.trust-links a{color:#7dd3fc;text-decoration:none}
+
+/* Toast & Save Modal */
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#0f172a;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:99px;font-size:.8rem;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:999;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-.modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.92);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.92);backdrop-filter:blur(6px);z-index:1100;align-items:center;justify-content:center;padding:16px}
 .modal.show{display:flex}
-.modal-box{background:#121a2d;border:1px solid #f59e0b;border-radius:18px;max-width:420px;width:100%;padding:14px;max-height:92vh;overflow-y:auto;text-align:center}
+.modal-box{background:#0d1a3a;border:1.5px solid var(--gold);border-radius:18px;max-width:420px;width:100%;padding:14px;max-height:92vh;overflow-y:auto;text-align:center}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.modal-head h3{font-size:.96rem;color:#fde68a}
+.modal-head h3{font-size:.95rem;color:#fde68a}
 .modal-close{background:#1e293b;border:1px solid #334155;color:#fff;width:32px;height:32px;border-radius:99px;font-size:1.1rem;cursor:pointer}
 .modal-img{width:100%;height:auto;border-radius:12px;border:1px solid #334155;display:block;margin:8px 0;-webkit-touch-callout:default}
-.modal-tip{font-size:.81rem;color:#fef08a;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:9px 10px;margin:8px 0;line-height:1.45}
+.modal-tip{font-size:.8rem;color:#fef08a;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);border-radius:10px;padding:9px 10px;margin:8px 0}
 .modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.modal-btns a{border:0;border-radius:10px;padding:10px 8px;font-size:.81rem;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:4px}
+.modal-btns a{border:0;border-radius:10px;padding:10px 8px;font-size:.8rem;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:4px}
 .wa-btn{background:#22c55e;color:#052e16}
-.ch-btn{background:#fde047;color:#1e1b4b}
+.ch-btn{background:#fde047;color:#0f172a}
 </style>
 </head>
 <body>
-<header>
-  <a href="index.html" class="brand">FixrService <span class="brand-badge">ROYAL HD</span></a>
-  <a href="index.html" class="home-link">← Home</a>
-</header>
-
-<main>
-  <h1>Crafto-Style வாழ்த்து Poster Maker</h1>
-  <p class="sub">Royal Stage & HD Studio Background-உடன் உங்கள் Photo & Text எங்கு வேணுமோ அங்க நகர்த்தி வைக்கலாம்!</p>
+<div class="shell">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand-group">
+      <a href="index.html" class="logo-link">
+        <svg class="logo-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M10 10H38L33 19H21L19 25H31L26 33H16L11 42L6 42L10 10Z" fill="url(#fxGrad)"/>
+          <defs><linearGradient id="fxGrad" x1="6" y1="10" x2="38" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+        </svg>
+        <div class="logo-text">
+          <b>FixrService</b>
+          <small>Smart Tools for a Creative You</small>
+        </div>
+      </a>
+      <div class="divider-v"></div>
+      <div class="studio-title">
+        <span class="studio-icon">🎨</span>
+        <div>
+          <b>Poster <span>Studio</span></b>
+          <small>Design • Personalize • Share</small>
+        </div>
+      </div>
+    </div>
+    <div class="tagline-pill">Create Stunning Posters in Seconds!</div>
+  </header>
 
   <div id="iabBanner" class="iab-banner" role="alert">
     <strong>Facebook / App Browser-ல் இருக்கிறீர்கள்!</strong>
-    இங்கு direct Download & WhatsApp image Share சில நேரங்களில் வேலை செய்யாது. கீழே உள்ள <b>Chrome-ல் திற</b> அல்லது <b>Long-Press Save</b> பயன்படுத்துங்கள்.
+    இங்கு direct Download / image Share வேலை செய்யாவிட்டால் <b>Chrome-ல் திற</b> அல்லது <b>Long-Press Save</b> பயன்படுத்துங்க.
     <div class="iab-actions">
       <a id="openChromeTop" href="#" class="iab-btn iab-chrome">🌐 Chrome-ல் திற</a>
-      <button type="button" id="copyLinkTop" class="iab-btn iab-copy">📋 Link Copy</button>
+      <button type="button" id="copyLinkTop" class="iab-btn iab-copy">📋 Copy Link</button>
     </div>
   </div>
 
-  <div class="stage">
-    <canvas id="c" width="1080" height="1350" role="img" aria-label="உங்கள் தமிழ் வாழ்த்து poster"></canvas>
-    <div class="stage-bar">
-      <div class="ratio-pills" role="group" aria-label="Poster size">
-        <button type="button" class="pill-btn active" data-ratio="4x5">4:5 Status</button>
-        <button type="button" class="pill-btn" data-ratio="1x1">1:1 Square</button>
+  <!-- 2-Column Studio Grid -->
+  <main class="studio-grid">
+    <!-- LEFT: Controls Card -->
+    <section class="card" aria-label="Poster Controls">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tpl"><span class="ico">⭐</span>Templates</button>
+        <button type="button" class="tab-btn" data-tab="photo"><span class="ico">☁️</span>Upload</button>
+        <button type="button" class="tab-btn" data-tab="text"><span class="ico">T</span>Add Text</button>
+        <button type="button" class="tab-btn" data-tab="settings"><span class="ico">⚙️</span>Settings</button>
       </div>
-      <span class="privacy-chip">🔒 100% Phone-லேயே</span>
-    </div>
-  </div>
 
-  <div class="btns">
-    <button type="button" id="share" class="btn btn-share">📤 WhatsApp / பகிர்</button>
-    <button type="button" id="save" class="btn btn-save">⬇ Download HD</button>
-  </div>
-  <div class="mini-actions">
-    <button type="button" id="longPressBtn" class="btn-ghost">🖼 Long-Press Save (FB/Insta)</button>
-    <button type="button" id="waTextBtn" class="btn-ghost">💬 Link Share</button>
-  </div>
+      <!-- TAB 1: Templates / Categories -->
+      <div class="tab-pane active" id="pane-tpl">
+        <div class="sec-head">
+          <span>🪄 Choose a Category</span>
+          <span class="badge" id="tplCountBadge">10 HD Templates</span>
+        </div>
+        <div class="cat-grid" id="catGrid">
+          <button type="button" class="cat-tile active" data-cat="newyear"><img src="assets/bg-temple-fireworks.jpg" alt="New Year"><span>New Year 2027</span></button>
+          <button type="button" class="cat-tile" data-cat="pongal"><img src="assets/bg-pongal.jpg" alt="Pongal"><span>பொங்கல்</span></button>
+          <button type="button" class="cat-tile" data-cat="birthday"><img src="assets/bg-birthday.jpg" alt="Birthday"><span>Birthday</span></button>
+          <button type="button" class="cat-tile" data-cat="morning"><img src="assets/bg-good-morning.jpg" alt="Good Morning"><span>Morning</span></button>
+          <button type="button" class="cat-tile" data-cat="night"><img src="assets/bg-good-night.jpg" alt="Good Night"><span>Good Night</span></button>
+          <button type="button" class="cat-tile" data-cat="anniversary"><img src="assets/bg-anniversary.jpg" alt="Anniversary"><span>Anniversary</span></button>
+        </div>
 
-  <div class="section-label">
-    <span>🎨 HD Studio Background</span>
-    <span style="color:#fbbf24;font-size:.72rem">5 Templates + சொந்த BG</span>
-  </div>
-  <div class="themes" id="themeBar">
-    <button type="button" class="theme-card active" data-theme="stage">
-      <img class="thumb" src="assets/bg-royal-stage.jpg" alt="Royal Stage Crown">
-      Royal Stage
-    </button>
-    <button type="button" class="theme-card" data-theme="newyear">
-      <img class="thumb" src="assets/bg-newyear.jpg" alt="New Year Royal Gold">
-      Fireworks
-    </button>
-    <button type="button" class="theme-card" data-theme="pongal">
-      <img class="thumb" src="assets/bg-pongal.jpg" alt="Thai Pongal">
-      பொங்கல்
-    </button>
-    <button type="button" class="theme-card" data-theme="maroon">
-      <img class="thumb" src="assets/bg-royal-maroon.jpg" alt="Royal Maroon Lamps">
-      திருவிழா
-    </button>
-    <button type="button" class="theme-card" data-theme="ivory">
-      <img class="thumb" src="assets/bg-minimal-ivory.jpg" alt="Minimal Ivory">
-      Minimal
-    </button>
-    <label class="theme-card" for="customBgInput" title="உங்கள் சொந்த background image upload செய்யுங்கள்">
-      <div class="thumb-add">+</div>
-      சொந்த BG
-    </label>
-    <input type="file" id="customBgInput" accept="image/*">
-  </div>
+        <label class="dropzone" for="photoInput">
+          <img id="upThumb" class="up-thumb" alt="Uploaded photo">
+          <span class="up-ico" id="upIco">🖼️</span>
+          <b id="upTitle">Upload Your Photo (Optional)</b>
+          <small>JPG, PNG • 100% stays on your phone</small>
+        </label>
+        <input type="file" id="photoInput" accept="image/*">
+        <button type="button" id="clearPhoto" class="clear-photo">✕ Remove Photo</button>
 
-  <section class="panel" aria-label="Poster விவரங்கள்">
-    <div class="row-2">
-      <div>
-        <label for="type">எந்த நாள்?</label>
-        <select id="type">
-          <option value="newyear">புத்தாண்டு 2027</option>
-          <option value="pongal">தைப் பொங்கல்</option>
-          <option value="republic">குடியரசு தினம்</option>
-          <option value="birthday">பிறந்தநாள்</option>
-          <option value="daily">நல்வாழ்த்து / Shop</option>
-        </select>
+        <div class="sec-head"><span>T Enter Your Name / Message</span></div>
+        <input type="text" id="nameInput" maxlength="38" value="FixrService" placeholder="Your Name / Shop Name">
       </div>
-      <div>
-        <label for="name">உங்கள் பெயர் / கடை</label>
-        <input type="text" id="name" maxlength="38" value="Fixrservice" placeholder="எ.கா: முருகேசன்">
-      </div>
-    </div>
 
-    <label for="tagline">கடை வாசகம் / Phone எண் (விருப்பம்)</label>
-    <input type="text" id="tagline" maxlength="46" placeholder="எ.கா: சென்னை • 98765 43210">
-
-    <label for="msgInput">வாழ்த்து வரி (மாற்றலாம்)</label>
-    <textarea id="msgInput" maxlength="110" rows="2">புதிய ஆண்டு மகிழ்ச்சியும் நலமும் தரட்டும்</textarea>
-
-    <label>உங்கள் Photo (விருப்பம்)</label>
-    <div class="photo-box">
-      <label for="photo" class="upload-label" id="uploadLabel">📷 உங்கள் Photo சேர்க்கவும்</label>
-      <input id="photo" type="file" accept="image/*">
-      <button type="button" id="clearPhoto" class="clear-photo">✕ நீக்கு</button>
-    </div>
-
-    <!-- Position & Frame Controls -->
-    <div class="sub-controls">
-      <div id="photoControls" style="display:none;margin-bottom:8px">
+      <!-- TAB 2: Upload Photo Details -->
+      <div class="tab-pane" id="pane-photo">
+        <div class="sec-head"><span>📷 Photo Frame Style</span></div>
         <div class="shape-row">
           <button type="button" class="shape-btn active" data-shape="circle">வட்டம்</button>
           <button type="button" class="shape-btn" data-shape="arch">வளைவு</button>
           <button type="button" class="shape-btn" data-shape="rounded">சதுரம்</button>
         </div>
-        <div class="slider-row">
-          <span>Photo Zoom</span>
-          <input type="range" id="zoomRange" min="1" max="2.4" step="0.05" value="1">
+        <label class="dropzone" for="photoInput" style="margin-top:10px">
+          <span class="up-ico">📸</span>
+          <b>Click to Choose or Change Photo</b>
+          <small>Portrait / Selfie works best</small>
+        </label>
+        <div class="pm-grid">
+          <div class="pm-item"><span class="pm-label">Photo Size</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="photoSize" data-d="-18">−</button><button type="button" class="pm-btn" data-adj="photoSize" data-d="18">+</button></div></div>
+          <div class="pm-item"><span class="pm-label">Photo ↑ / ↓</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="photoY" data-d="-24">↑</button><button type="button" class="pm-btn" data-adj="photoY" data-d="24">↓</button></div></div>
         </div>
-        <div class="slider-row">
-          <span>Face மேல்/கீழ்</span>
-          <input type="range" id="offsetYRange" min="-150" max="150" step="2" value="0">
+      </div>
+
+      <!-- TAB 3: Add Text & Tamil Quotes -->
+      <div class="tab-pane" id="pane-text">
+        <div class="sec-head"><span>T Your Wish Message</span></div>
+        <textarea id="msgInput" maxlength="110" rows="2" placeholder="Enter your wish message..."></textarea>
+        <input type="text" id="taglineInput" maxlength="46" placeholder="Shop Tagline / Phone (Optional)">
+        <div class="sec-head"><span>✨ Quick Tamil Quotes</span></div>
+        <div class="quote-list" id="quoteList"></div>
+      </div>
+
+      <!-- TAB 4: Fine Settings (+ / - Adjust) -->
+      <div class="tab-pane" id="pane-settings">
+        <div class="sec-head"><span>📐 Size & Position (+ / −)</span></div>
+        <div class="pm-grid">
+          <div class="pm-item"><span class="pm-label">Photo Size</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="photoSize" data-d="-18">−</button><button type="button" class="pm-btn" data-adj="photoSize" data-d="18">+</button></div></div>
+          <div class="pm-item"><span class="pm-label">Photo ↑ / ↓</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="photoY" data-d="-24">↑</button><button type="button" class="pm-btn" data-adj="photoY" data-d="24">↓</button></div></div>
+          <div class="pm-item"><span class="pm-label">Text Size</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="textSize" data-d="-3">−</button><button type="button" class="pm-btn" data-adj="textSize" data-d="3">+</button></div></div>
+          <div class="pm-item"><span class="pm-label">Text ↑ / ↓</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="textY" data-d="-22">↑</button><button type="button" class="pm-btn" data-adj="textY" data-d="22">↓</button></div></div>
+          <div class="pm-item"><span class="pm-label">Name Size</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="nameSize" data-d="-3">−</button><button type="button" class="pm-btn" data-adj="nameSize" data-d="3">+</button></div></div>
+          <div class="pm-item"><span class="pm-label">Name ↑ / ↓</span><div class="pm-btns"><button type="button" class="pm-btn" data-adj="nameY" data-d="-20">↑</button><button type="button" class="pm-btn" data-adj="nameY" data-d="20">↓</button></div></div>
+        </div>
+        <div class="sec-head"><span>🎨 Extra Category</span></div>
+        <button type="button" class="q-chip" style="width:100%;text-align:center;font-weight:700" id="dailyCatBtn">🇮🇳 Republic Day / Daily Wishes Template</button>
+      </div>
+
+      <!-- Shared Poster Size Selector & Generate Button -->
+      <div class="sec-head" style="margin-top:8px"><span>⛶ Poster Size</span></div>
+      <div class="size-row">
+        <button type="button" class="size-btn" data-ratio="1x1">□ 1:1</button>
+        <button type="button" class="size-btn active" data-ratio="4x5">▯ 4:5</button>
+        <button type="button" class="size-btn" data-ratio="9x16">📱 9:16</button>
+        <button type="button" class="size-btn" data-ratio="16x9">▭ 16:9</button>
+      </div>
+
+      <button type="button" id="generateBtn" class="gen-btn">✨ Generate Poster <span class="gen-arrow">→</span></button>
+    </section>
+
+    <!-- RIGHT: Preview + Progress + Actions -->
+    <section class="card" aria-label="Live Poster Preview">
+      <div class="preview-head">
+        <span>👁 Preview <small id="tplLabel" style="color:var(--gold);font-weight:600">(1/10)</small></span>
+        <button type="button" id="resetBtn" class="reset-btn">↻ Reset</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="c" width="1080" height="1350" role="img" aria-label="Generated Tamil Greeting Poster"></canvas>
+      </div>
+
+      <div class="gen-status" id="genStatus">
+        <div class="mini-ring" id="miniRing"></div>
+        <div class="gen-status-body">
+          <b id="statusTitle">Ready — Tap Generate or Next Design</b>
+          <small id="statusSub">HD quality • 100% Free • Instant export</small>
+          <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
         </div>
       </div>
 
-      <div class="toggle-row">
-        <span><b>📍 இடம் மாற்று (Move Position)</b></span>
-        <button type="button" id="resetPos" class="reset-btn">Reset</button>
+      <div class="action-bar">
+        <img id="miniThumb" class="mini-prev" alt="Poster thumbnail">
+        <button type="button" id="downloadBtn" class="btn-dl">⬇ Download</button>
+        <button type="button" id="shareBtn" class="btn-sh">↗ Share</button>
       </div>
-      <div class="slider-row">
-        <span>Photo ↑↓</span>
-        <input type="range" id="photoPosY" min="-140" max="180" step="4" value="0">
+
+      <div class="sub-actions">
+        <button type="button" id="nextTplBtn" class="sub-btn">🎲 Next Template</button>
+        <button type="button" id="longPressBtn" class="sub-btn">🖼 Long-Press Save</button>
       </div>
-      <div class="slider-row">
-        <span>Text ↑↓</span>
-        <input type="range" id="textPosY" min="-120" max="140" step="4" value="0">
-      </div>
-      <div class="slider-row">
-        <span>பெயர் ↑↓</span>
-        <input type="range" id="namePosY" min="-120" max="110" step="4" value="0">
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="quotes-wrap">
-    <h2>வாழ்த்து வரிகள் (தொட்டு poster-ல் சேருங்கள்)</h2>
-    <h3>🎉 புத்தாண்டு 2027 வாழ்த்துகள்</h3>
-    <button type="button" class="line" data-type="newyear">புதிய ஆண்டு மகிழ்ச்சியும் நலமும் தரட்டும்</button>
-    <button type="button" class="line" data-type="newyear">நேற்றைய கவலைகள் நீங்கி, நாளைய நம்பிக்கை மலரட்டும்</button>
-    <button type="button" class="line" data-type="newyear">2027 உங்கள் கனவுகள் நிறைவேறும் ஆண்டாக அமையட்டும்</button>
-    <button type="button" class="line" data-type="newyear">ஆதரவு தந்த வாடிக்கையாளர்களுக்கு நன்றியும் வாழ்த்தும்</button>
-
-    <h3>🌾 பொங்கல் வாழ்த்துகள்</h3>
-    <button type="button" class="line" data-type="pongal">உங்கள் இல்லத்தில் இன்பமும் வளமும் பொங்கட்டும்</button>
-    <button type="button" class="line" data-type="pongal">கரும்பின் இனிமை உங்கள் நாட்களில் நிறையட்டும்</button>
-    <button type="button" class="line" data-type="pongal">உழவர் உழைப்பைப் போற்றுவோம், இயற்கைக்கு நன்றி சொல்வோம்</button>
-    <button type="button" class="line" data-type="pongal">தை பிறந்தது, நல்வழி பிறக்கட்டும்</button>
-
-    <h3>🇮🇳 குடியரசு தினம் & 🎂 பிறந்தநாள்</h3>
-    <button type="button" class="line" data-type="republic">ஒற்றுமையே நம் வலிமை, ஜனநாயகமே நம் பெருமை</button>
-    <button type="button" class="line" data-type="birthday">நீண்ட ஆயுளும் நிறைந்த மகிழ்ச்சியும் பெறுக</button>
-    <button type="button" class="line" data-type="birthday">இன்று போல் என்றும் சிரித்து வாழ வாழ்த்துகள்</button>
-    <button type="button" class="line" data-type="daily">நல்ல சிந்தனையும் கடின உழைப்பும் என்றும் வெற்றியைத் தரும்</button>
-  </section>
-
-  <section class="info-card">
-    <h2>2027 ஜனவரி முக்கிய நாட்கள் (தமிழ்நாடு)</h2>
-    <table>
-      <tr><td>ஆங்கிலப் புத்தாண்டு</td><td>ஜனவரி 1, வெள்ளி</td></tr>
-      <tr><td>தைப் பொங்கல்</td><td>ஜனவரி 15, வெள்ளி</td></tr>
-      <tr><td>திருவள்ளுவர் தினம்</td><td>ஜனவரி 16, சனி</td></tr>
-      <tr><td>உழவர் திருநாள்</td><td>ஜனவரி 17, ஞாயிறு</td></tr>
-      <tr><td>குடியரசு தினம்</td><td>ஜனவரி 26, செவ்வாய்</td></tr>
-    </table>
-  </section>
-
-  <footer>
-    <p>🔒 உங்கள் photo & custom background உங்கள் phone-லேயே இருக்கும்; எங்கும் upload ஆகாது.</p>
-    <p style="margin-top:6px"><a href="index.html">FixrService</a> · <a href="tneb-bill-calculator.html">TNEB Bill Calculator</a> · <a href="privacy.html">Privacy</a></p>
-  </footer>
-</main>
+  <!-- Bottom Trust Strip -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="t-ico">⚡</span> Super Fast Generation</div>
+    <div class="trust-item"><span class="t-ico">💎</span> HD Quality Output</div>
+    <div class="trust-item"><span class="t-ico">📱</span> Works on All Devices</div>
+    <div class="trust-item"><span class="t-ico">⚡</span> Powered by <b style="color:var(--cyan)">FixrService</b></div>
+  </div>
+  <p class="trust-links">
+    <a href="index.html">FixrService Home</a> · <a href="tneb-bill-calculator.html">TNEB Calculator</a> · <a href="privacy.html">Privacy</a>
+  </p>
+</div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -306,8 +469,8 @@ footer a{color:#6ee7b7;text-decoration:none}
       <h3 id="modalTitle">Poster Save செய்யவும்</h3>
       <button type="button" id="closeModal" class="modal-close" aria-label="Close">×</button>
     </div>
-    <p class="modal-tip">👇 கீழே உள்ள படத்தை <b>2 நொடி அழுத்திப் பிடித்து (Long-Press)</b><br><b>"Download image" / "Save image"</b> தட்டுங்கள்!</p>
-    <img id="modalImg" class="modal-img" alt="உங்கள் வாழ்த்து poster">
+    <p class="modal-tip">👇 கீழே உள்ள படத்தை <b>2 நொடி அழுத்திப் பிடித்து (Long-Press)</b> → <b>"Download image"</b> தட்டுங்கள்!</p>
+    <img id="modalImg" class="modal-img" alt="Poster preview">
     <div class="modal-btns">
       <a id="modalWa" href="#" target="_blank" rel="noopener" class="wa-btn">💬 WhatsApp Link</a>
       <a id="modalChrome" href="#" class="ch-btn">🌐 Chrome-ல் திற</a>
@@ -336,172 +499,126 @@ if (isInAppBrowser) $('iabBanner').classList.add('show');
 $('openChromeTop').href = chromeIntentUrl;
 $('modalChrome').href = chromeIntentUrl;
 
-const THEMES = {
-  stage: {
-    src: 'assets/bg-royal-stage.jpg',
-    fallbackBg: ['#09061f', '#1c0f45', '#09061f'],
-    dark: true,
-    gold: '#fbbf24',
-    title: '#fef3c7',
-    quote: '#f8fafc',
-    pillBg: 'rgba(251, 191, 36, 0.22)',
-    pillText: '#fde68a',
-    panelBg: 'rgba(10, 8, 36, 0.42)',
-    panelBorder: 'rgba(251, 191, 36, 0.46)',
-    footerBg: 'rgba(14, 10, 42, 0.62)',
-    footerText: '#fde68a',
-    subText: '#e2e8f0',
-    footerWidthRatio: 0.72,
-    isStage: true
-  },
+const CATS = {
   newyear: {
-    src: 'assets/bg-newyear.jpg',
-    fallbackBg: ['#090d1f', '#1e1b4b', '#311a5c'],
-    dark: true,
-    gold: '#fbbf24',
-    title: '#fef3c7',
-    quote: '#f8fafc',
-    pillBg: 'rgba(251, 191, 36, 0.2)',
-    pillText: '#fde68a',
-    panelBg: 'rgba(10, 14, 34, 0.68)',
-    panelBorder: 'rgba(251, 191, 36, 0.56)',
-    footerBg: 'rgba(251, 191, 36, 0.16)',
-    footerText: '#fde68a',
-    subText: '#cbd5e1',
-    footerWidthRatio: 0.78
+    pill: 'HAPPY NEW YEAR 2027', t1: 'இனிய புத்தாண்டு', t2: 'நல்வாழ்த்துகள்', big: '2027',
+    quotes: [
+      'புதிய ஆண்டு மகிழ்ச்சியும் நலமும் தரட்டும்',
+      'நேற்றைய கவலைகள் நீங்கி நாளைய நம்பிக்கை மலரட்டும்',
+      '2027 உங்கள் கனவுகள் நிறைவேறும் ஆண்டாக அமையட்டும்',
+      'ஆதரவு தந்த வாடிக்கையாளர்களுக்கு நன்றியும் வாழ்த்தும்'
+    ]
   },
   pongal: {
-    src: 'assets/bg-pongal.jpg',
-    fallbackBg: ['#fff7ed', '#fed7aa', '#ea580c'],
-    dark: false,
-    gold: '#b45309',
-    title: '#7c2d12',
-    quote: '#431407',
-    pillBg: 'rgba(154, 52, 18, 0.14)',
-    pillText: '#7c2d12',
-    panelBg: 'rgba(255, 251, 235, 0.86)',
-    panelBorder: 'rgba(180, 83, 9, 0.42)',
-    footerBg: 'rgba(124, 45, 18, 0.92)',
-    footerText: '#fef3c7',
-    subText: '#fde68a',
-    footerWidthRatio: 0.56
+    pill: 'THAI PONGAL • JAN 15', t1: 'இனிய தைப் பொங்கல்', t2: 'நல்வாழ்த்துகள்', big: '2027',
+    quotes: [
+      'உங்கள் இல்லத்தில் இன்பமும் வளமும் பொங்கட்டும்',
+      'கரும்பின் இனிமை உங்கள் நாட்களில் நிறையட்டும்',
+      'உழவர் உழைப்பைப் போற்றுவோம், இயற்கைக்கு நன்றி சொல்வோம்',
+      'தை பிறந்தது, நல்வழி பிறக்கட்டும்'
+    ]
   },
-  maroon: {
-    src: 'assets/bg-royal-maroon.jpg',
-    fallbackBg: ['#2d0611', '#6b0f26', '#4a0d1c'],
-    dark: true,
-    gold: '#f59e0b',
-    title: '#fef3c7',
-    quote: '#fff7ed',
-    pillBg: 'rgba(245, 158, 11, 0.2)',
-    pillText: '#fef3c7',
-    panelBg: 'rgba(45, 6, 17, 0.68)',
-    panelBorder: 'rgba(245, 158, 11, 0.58)',
-    footerBg: 'rgba(245, 158, 11, 0.18)',
-    footerText: '#fde68a',
-    subText: '#fecdd3',
-    footerWidthRatio: 0.62
+  morning: {
+    pill: 'GOOD MORNING', t1: 'இனிய காலை', t2: 'வணக்கம்', big: '☀️',
+    quotes: [
+      'புதிய நாள் புதிய நம்பிக்கையும் வெற்றியும் தரட்டும்',
+      'சிரிப்புடன் தொடங்கும் நாள் சிறப்பாக முடியும்',
+      'இன்றைய முயற்சி நாளைய வெற்றியின் முதல் படி',
+      'மன அமைதியும் ஆரோக்கியமும் என்றும் உடன் இருக்கட்டும்'
+    ]
   },
-  ivory: {
-    src: 'assets/bg-minimal-ivory.jpg',
-    fallbackBg: ['#ffffff', '#fffbeb', '#f1f5f9'],
-    dark: false,
-    gold: '#b45309',
-    title: '#1e3a8a',
-    quote: '#0f172a',
-    pillBg: 'rgba(30, 58, 138, 0.1)',
-    pillText: '#1e3a8a',
-    panelBg: 'rgba(255, 255, 255, 0.88)',
-    panelBorder: 'rgba(180, 83, 9, 0.4)',
-    footerBg: '#1e3a8a',
-    footerText: '#fef3c7',
-    subText: '#bfdbfe',
-    footerWidthRatio: 0.72
+  night: {
+    pill: 'GOOD NIGHT', t1: 'இனிய இரவு', t2: 'வணக்கம்', big: '🌙',
+    quotes: [
+      'இனிய கனவுகளுடன் அமைதியான உறக்கம் பெற வாழ்த்துகள்',
+      'இன்றைய கவலைகளை மறந்து நிம்மதியாக ஓய்வெடுங்கள்',
+      'நாளை இன்னும் அழகான விடியலாக அமையட்டும்',
+      'இறைவன் அருள் எப்போதும் உங்கள் குடும்பத்துடன் இருக்கட்டும்'
+    ]
   },
-  custom: {
-    src: null,
-    fallbackBg: ['#0b0f19', '#1e293b', '#0b0f19'],
-    dark: true,
-    gold: '#fbbf24',
-    title: '#fef3c7',
-    quote: '#f8fafc',
-    pillBg: 'rgba(15, 23, 42, 0.65)',
-    pillText: '#fde68a',
-    panelBg: 'rgba(10, 14, 34, 0.62)',
-    panelBorder: 'rgba(251, 191, 36, 0.52)',
-    footerBg: 'rgba(10, 14, 34, 0.72)',
-    footerText: '#fde68a',
-    subText: '#e2e8f0',
-    footerWidthRatio: 0.74
+  birthday: {
+    pill: 'HAPPY BIRTHDAY', t1: 'இனிய பிறந்தநாள்', t2: 'வாழ்த்துகள்', big: '🎂',
+    quotes: [
+      'நீண்ட ஆயுளும் நிறைந்த மகிழ்ச்சியும் பெறுக',
+      'இன்று போல் என்றும் சிரித்து வாழ வாழ்த்துகள்',
+      'உங்கள் ஒவ்வொரு கனவும் நனவாகட்டும்',
+      'ஆரோக்கியமும் வெற்றியும் என்றும் உங்களைத் தொடரட்டும்'
+    ]
+  },
+  anniversary: {
+    pill: 'HAPPY ANNIVERSARY', t1: 'இனிய திருமண நாள்', t2: 'வாழ்த்துகள்', big: '💍',
+    quotes: [
+      'உங்கள் அன்பும் ஒற்றுமையும் காலம் முழுவதும் வளரட்டும்',
+      'இணைந்த இதயங்கள் என்றும் இன்பமாக வாழ வாழ்த்துகள்',
+      'ஒவ்வொரு நாளும் அழகான நினைவுகளாக மலரட்டும்',
+      'பல்லாண்டு காலம் நலமும் வளமும் பெற்று வாழ்க'
+    ]
+  },
+  daily: {
+    pill: 'BEST WISHES', t1: 'இனிய நாள்', t2: 'நல்வாழ்த்துகள்', big: '✨',
+    quotes: [
+      'ஒற்றுமையே நம் வலிமை, ஜனநாயகமே நம் பெருமை',
+      'நல்ல சிந்தனையும் கடின உழைப்பும் என்றும் வெற்றியைத் தரும்',
+      'வாடிக்கையாளர்கள் அனைவருக்கும் எங்கள் மனமார்ந்த நன்றி',
+      'அன்பும் அமைதியும் உங்கள் இல்லத்தில் நிறையட்டும்'
+    ]
   }
 };
 
-const OCCASIONS = {
-  newyear: {
-    pill: 'HAPPY NEW YEAR 2027',
-    title1: 'இனிய புத்தாண்டு',
-    title2: 'நல்வாழ்த்துகள்',
-    year: '2027',
-    msg: 'புதிய ஆண்டு மகிழ்ச்சியும் நலமும் தரட்டும்',
-    defaultTheme: 'stage'
-  },
-  pongal: {
-    pill: 'THAI PONGAL • JAN 15',
-    title1: 'இனிய தைப் பொங்கல்',
-    title2: 'நல்வாழ்த்துகள்',
-    year: '2027',
-    msg: 'உங்கள் இல்லத்தில் இன்பமும் வளமும் பொங்கட்டும்',
-    defaultTheme: 'pongal'
-  },
-  republic: {
-    pill: 'REPUBLIC DAY • JAN 26',
-    title1: 'இனிய குடியரசு தின',
-    title2: 'நல்வாழ்த்துகள்',
-    year: 'ஜன. 26',
-    msg: 'ஒற்றுமையே நம் வலிமை, ஜனநாயகமே நம் பெருமை',
-    defaultTheme: 'ivory'
-  },
-  birthday: {
-    pill: 'HAPPY BIRTHDAY',
-    title1: 'இனிய பிறந்தநாள்',
-    title2: 'நல்வாழ்த்துகள்',
-    year: '🎂',
-    msg: 'நீண்ட ஆயுளும் நிறைந்த மகிழ்ச்சியும் பெறுக',
-    defaultTheme: 'stage'
-  },
-  daily: {
-    pill: 'BEST WISHES',
-    title1: 'இனிய நாள்',
-    title2: 'நல்வாழ்த்துகள்',
-    year: '✨',
-    msg: 'நல்ல சிந்தனையும் கடின உழைப்பும் என்றும் வெற்றியைத் தரும்',
-    defaultTheme: 'maroon'
-  }
+let TEMPLATES = [
+  { id:'ny_temple', label:'புத்தாண்டு கோவில்', cat:'newyear', bg:'assets/bg-temple-fireworks.jpg', layout:'split', dark:true, accent:'#fde047', panel:'#be185d', foot:'rgba(9,13,28,0.82)', shape:'circle', quoteIdx:0 },
+  { id:'ny_stage', label:'Royal Stage', cat:'newyear', bg:'assets/bg-royal-stage.jpg', layout:'stage', dark:true, accent:'#fbbf24', panel:'rgba(12,8,38,0.52)', foot:'rgba(14,10,42,0.72)', shape:'circle', quoteIdx:1 },
+  { id:'ny_fireworks', label:'Fireworks Gold', cat:'newyear', bg:'assets/bg-newyear.jpg', layout:'center', dark:true, accent:'#fbbf24', panel:'rgba(10,14,34,0.68)', foot:'rgba(251,191,36,0.18)', shape:'arch', quoteIdx:2 },
+  { id:'pongal_sun', label:'தைப் பொங்கல்', cat:'pongal', bg:'assets/bg-pongal.jpg', layout:'center', dark:false, accent:'#9a3412', panel:'rgba(255,251,235,0.88)', foot:'#7c2d12', shape:'circle', quoteIdx:0 },
+  { id:'morning_hills', label:'காலை வணக்கம்', cat:'morning', bg:'assets/bg-good-morning.jpg', layout:'center', dark:false, accent:'#7c2d12', panel:'rgba(255,251,235,0.88)', foot:'#78350f', shape:'circle', quoteIdx:0 },
+  { id:'night_moon', label:'இரவு வணக்கம்', cat:'night', bg:'assets/bg-good-night.jpg', layout:'center', dark:true, accent:'#fde047', panel:'rgba(10,16,38,0.72)', foot:'rgba(253,224,71,0.16)', shape:'circle', quoteIdx:0 },
+  { id:'bday_luxury', label:'பிறந்தநாள்', cat:'birthday', bg:'assets/bg-birthday.jpg', layout:'center', dark:true, accent:'#fde047', panel:'rgba(38,14,56,0.72)', foot:'rgba(253,224,71,0.18)', shape:'circle', quoteIdx:0 },
+  { id:'anniv_roses', label:'திருமண நாள்', cat:'anniversary', bg:'assets/bg-anniversary.jpg', layout:'center', dark:true, accent:'#fde047', panel:'rgba(60,12,28,0.72)', foot:'rgba(253,224,71,0.18)', shape:'arch', quoteIdx:0 },
+  { id:'daily_maroon', label:'திருவிழா மெரூன்', cat:'daily', bg:'assets/bg-royal-maroon.jpg', layout:'center', dark:true, accent:'#f59e0b', panel:'rgba(45,6,17,0.68)', foot:'rgba(245,158,11,0.20)', shape:'circle', quoteIdx:1 },
+  { id:'daily_minimal', label:'Minimal Business', cat:'daily', bg:'assets/bg-minimal-ivory.jpg', layout:'minimal', dark:false, accent:'#1e3a8a', panel:'rgba(255,255,255,0.92)', foot:'#1e3a8a', shape:'rounded', quoteIdx:2 }
+];
+
+const DIMS = {
+  '1x1': [1080, 1080],
+  '4x5': [1080, 1350],
+  '9x16': [1080, 1920],
+  '16x9': [1280, 720]
 };
 
 const bgCache = {};
+function preloadTemplates() {
+  TEMPLATES.forEach(t => {
+    if (bgCache[t.bg]) return;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { bgCache[t.bg] = img; draw(); };
+    img.src = t.bg;
+  });
+}
+
+fetch('templates.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { if (d && Array.isArray(d.templates) && d.templates.length) TEMPLATES = d.templates; })
+  .catch(() => {})
+  .finally(() => {
+    $('tplCountBadge').textContent = `${TEMPLATES.length} HD Templates`;
+    preloadTemplates();
+    draw();
+  });
+
 let state = {
-  theme: 'stage',
+  cat: 'newyear',
+  tplIdx: 0,
   ratio: '4x5',
   shape: 'circle',
   photo: null,
-  zoom: 1,
-  offsetY: 0,
-  photoPosY: 0,
-  textPosY: 0,
-  namePosY: 0
+  photoSize: 0,
+  photoY: 0,
+  textSize: 0,
+  textY: 0,
+  nameSize: 0,
+  nameY: 0
 };
-
-Object.keys(THEMES).forEach(key => {
-  if (!THEMES[key].src) return;
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.onload = () => {
-    bgCache[key] = img;
-    if (state.theme === key) draw();
-  };
-  img.src = THEMES[key].src;
-});
 
 let toastTimer = null;
 function showToast(text) {
@@ -509,7 +626,7 @@ function showToast(text) {
   el.textContent = text;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
 function roundRectPath(x, y, w, h, r) {
@@ -523,389 +640,313 @@ function roundRectPath(x, y, w, h, r) {
 }
 
 function drawCoverImage(img, W, H) {
-  const iw = img.naturalWidth || img.width;
-  const ih = img.naturalHeight || img.height;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
   const scale = Math.max(W / iw, H / ih);
-  const dw = iw * scale;
-  const dh = ih * scale;
-  ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  ctx.drawImage(img, (W - iw * scale) / 2, (H - ih * scale) / 2, iw * scale, ih * scale);
 }
 
 function fitText(text, x, y, size, weight, maxW, fontFamily) {
   const ff = fontFamily || "'Noto Sans Tamil', system-ui, sans-serif";
-  let s = size;
+  let s = Math.max(16, size);
   do {
     ctx.font = `${weight} ${s}px ${ff}`;
     if (ctx.measureText(text).width <= maxW) break;
     s -= 2;
-  } while (s > 18);
+  } while (s > 14);
   ctx.fillText(text, x, y);
 }
 
-function wrapTamilLines(text, maxW, fontSpec, maxLines) {
+function wrapLines(text, maxW, fontSpec, maxLines) {
   ctx.font = fontSpec;
   const words = text.trim().split(/\s+/);
   const lines = [];
   let line = '';
   for (const w of words) {
     const test = line ? line + ' ' + w : w;
-    if (ctx.measureText(test).width > maxW && line) {
-      lines.push(line);
-      line = w;
-    } else {
-      line = test;
-    }
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+    else line = test;
   }
   if (line) lines.push(line);
   return lines.slice(0, maxLines);
 }
 
-function drawPhotoFrame(cx, cy, radius, img, shape, theme) {
+function drawPhotoFrame(cx, cy, radius, img, shape, borderColor, dark) {
+  const r = Math.max(60, Math.min(280, radius));
   ctx.save();
-  const makePath = (pad) => {
-    const r = radius + pad;
-    if (shape === 'circle') {
+  const pathFn = (pad) => {
+    const rr = r + pad;
+    if (shape === 'circle') { ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); }
+    else if (shape === 'arch') {
       ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    } else if (shape === 'arch') {
-      ctx.beginPath();
-      ctx.arc(cx, cy - r * 0.08, r * 0.9, Math.PI, 0, false);
-      ctx.lineTo(cx + r * 0.9, cy + r * 0.88);
-      ctx.quadraticCurveTo(cx + r * 0.9, cy + r * 0.98, cx + r * 0.78, cy + r * 0.98);
-      ctx.lineTo(cx - r * 0.78, cy + r * 0.98);
-      ctx.quadraticCurveTo(cx - r * 0.9, cy + r * 0.98, cx - r * 0.9, cy + r * 0.88);
+      ctx.arc(cx, cy - rr * 0.08, rr * 0.9, Math.PI, 0, false);
+      ctx.lineTo(cx + rr * 0.9, cy + rr * 0.88);
+      ctx.quadraticCurveTo(cx + rr * 0.9, cy + rr * 0.98, cx + rr * 0.78, cy + rr * 0.98);
+      ctx.lineTo(cx - rr * 0.78, cy + rr * 0.98);
+      ctx.quadraticCurveTo(cx - rr * 0.9, cy + rr * 0.98, cx - rr * 0.9, cy + rr * 0.88);
       ctx.closePath();
     } else {
-      roundRectPath(cx - r * 0.92, cy - r * 0.92, r * 1.84, r * 1.84, 38);
+      roundRectPath(cx - rr * 0.92, cy - rr * 0.92, rr * 1.84, rr * 1.84, 30);
     }
   };
+  ctx.shadowColor = 'rgba(0,0,0,0.48)'; ctx.shadowBlur = 26;
+  ctx.fillStyle = borderColor; pathFn(9); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fillStyle = dark ? '#0f172a' : '#fff'; pathFn(3); ctx.fill();
+  ctx.save(); pathFn(0); ctx.clip();
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const box = r * 2, sc = Math.max(box / iw, box / ih);
+  ctx.drawImage(img, cx - (iw * sc) / 2, cy - (ih * sc) / 2, iw * sc, ih * sc);
+  ctx.restore(); ctx.restore();
+}
 
-  if (theme.isStage) {
-    const aura = ctx.createRadialGradient(cx, cy, radius * 0.5, cx, cy, radius * 1.38);
-    aura.addColorStop(0, 'rgba(251, 191, 36, 0.42)');
-    aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = aura;
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius * 1.38, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.shadowColor = 'rgba(0,0,0,0.55)';
-  ctx.shadowBlur = 32;
-  ctx.fillStyle = theme.gold;
-  makePath(10);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  ctx.fillStyle = theme.dark ? '#0f172a' : '#fff';
-  makePath(3);
-  ctx.fill();
-
-  ctx.save();
-  makePath(0);
-  ctx.clip();
-  if (img) {
-    const iw = img.naturalWidth || img.width;
-    const ih = img.naturalHeight || img.height;
-    const box = radius * 2;
-    const scale = Math.max(box / iw, box / ih) * state.zoom;
-    const dw = iw * scale;
-    const dh = ih * scale;
-    ctx.drawImage(img, cx - dw / 2, cy - dh / 2 + state.offsetY, dw, dh);
-  }
-  ctx.restore();
-  ctx.restore();
+function updateMiniThumb() {
+  try { $('miniThumb').src = cv.toDataURL('image/jpeg', 0.45); } catch (e) {}
 }
 
 function draw() {
-  const occKey = $('type').value;
-  const occ = OCCASIONS[occKey];
-  const theme = THEMES[state.theme];
-  const isSquare = state.ratio === '1x1';
-  const W = 1080;
-  const H = isSquare ? 1080 : 1350;
+  const d = TEMPLATES[state.tplIdx] || TEMPLATES[0];
+  const occ = CATS[state.cat] || CATS.newyear;
+  const [W, H] = DIMS[state.ratio] || DIMS['4x5'];
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  $('tplLabel').textContent = `(${state.tplIdx + 1}/${TEMPLATES.length}) ${d.label}`;
 
-  if (cv.width !== W || cv.height !== H) {
-    cv.width = W;
-    cv.height = H;
-  }
-
-  // 1. Background Artwork
-  const bgImg = bgCache[state.theme];
-  if (bgImg) {
-    drawCoverImage(bgImg, W, H);
-  } else {
+  const bgImg = bgCache[d.bg];
+  if (bgImg) drawCoverImage(bgImg, W, H);
+  else {
     const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, theme.fallbackBg[0]);
-    g.addColorStop(0.5, theme.fallbackBg[1]);
-    g.addColorStop(1, theme.fallbackBg[2]);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    g.addColorStop(0, d.dark ? '#0f172a' : '#fff7ed');
+    g.addColorStop(1, d.dark ? '#312e81' : '#fed7aa');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
 
-  // Smart default Y layout (tuned for Royal Stage crown + glowing podium!)
-  const pillY = (theme.isStage ? (isSquare ? 116 : 168) : (isSquare ? 96 : 165));
-  const title1Y = (theme.isStage ? (isSquare ? 196 : 254) : (isSquare ? 182 : 265));
-  const title2Y = (theme.isStage ? (isSquare ? 260 : 328) : (isSquare ? 250 : 344));
-  const centerCy = (theme.isStage ? (isSquare ? 428 : 548) : (isSquare ? 435 : 592)) + state.photoPosY;
-  const photoR = isSquare ? 136 : (theme.isStage ? 174 : 182);
-  const panelTop = (theme.isStage ? (isSquare ? 604 : 768) : (isSquare ? 625 : 822)) + state.textPosY;
-  const panelH = isSquare ? 164 : 178;
-  const footerY = (theme.isStage ? (isSquare ? 802 : 982) : (isSquare ? 830 : 1052)) + state.namePosY;
-  const footerH = isSquare ? 116 : 126;
+  const msg = ($('msgInput').value || '').trim() || occ.quotes[d.quoteIdx || 0] || occ.quotes[0];
+  const name = ($('nameInput').value || '').trim();
+  const tag = ($('taglineInput').value || '').trim();
+  const dispName = name ? `அன்புடன், ${name}` : 'அன்புடன் வாழ்த்துகள்';
+  const titleColor = d.dark ? d.accent : '#7c2d12';
+  const textColor = d.dark ? '#f8fafc' : '#29150b';
+  const isWide = state.ratio === '16x9';
 
-  // 2. Occasion Pill
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = "700 23px system-ui, -apple-system, sans-serif";
-  const pillW = Math.min(500, ctx.measureText(occ.pill).width + 54);
-  ctx.fillStyle = theme.pillBg;
-  roundRectPath((W - pillW) / 2, pillY - 21, pillW, 42, 21);
-  ctx.fill();
-  ctx.strokeStyle = theme.gold;
-  ctx.lineWidth = 1.6;
-  ctx.stroke();
-  ctx.fillStyle = theme.pillText;
+  // WIDE 16:9 or SPLIT layout (left photo, right text)
+  if (d.layout === 'split' || isWide) {
+    const veil = ctx.createRadialGradient(W * 0.68, H * 0.4, 40, W * 0.68, H * 0.4, W * 0.56);
+    veil.addColorStop(0, 'rgba(6,15,32,.46)'); veil.addColorStop(1, 'rgba(6,15,32,0)');
+    ctx.fillStyle = veil; ctx.fillRect(0, 0, W, H);
+
+    const pCx = W * 0.25, pCy = H * 0.48 + state.photoY;
+    const pR = Math.round(Math.min(W, H) * 0.175) + state.photoSize;
+    if (state.photo) {
+      drawPhotoFrame(pCx, pCy, pR, state.photo, state.shape, '#ffffff', false);
+    } else {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      ctx.beginPath(); ctx.arc(pCx, pCy, Math.max(60, pR * 0.84), 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = d.accent; ctx.lineWidth = 8; ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `800 ${Math.round(pR * 0.18)}px 'Noto Sans Tamil',sans-serif`;
+      ctx.fillText('உங்களது', pCx, pCy - pR * 0.11); ctx.fillText('படம்', pCx, pCy + pR * 0.13);
+      ctx.restore();
+    }
+
+    const rCx = W * 0.68;
+    const tBase = H * (isWide ? 0.26 : 0.30) + state.textY;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = '#0f172a';
+    const ts1 = (isWide ? 52 : 58) + state.textSize;
+    fitText(occ.t1, rCx, tBase, ts1, 800, W * 0.48, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+    ctx.fillStyle = d.accent;
+    fitText(occ.t1, rCx, tBase, ts1, 800, W * 0.48, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+    ctx.fillStyle = '#ffffff';
+    fitText(occ.t2, rCx, tBase + ts1 * 1.18, ts1 - 4, 800, W * 0.48, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+    ctx.restore();
+
+    const qW = W * 0.46, qH = H * (isWide ? 0.2 : 0.115);
+    const qX = rCx - qW / 2, qY = tBase + ts1 * 1.5;
+    ctx.save(); ctx.translate(qX + qW / 2, qY + qH / 2); ctx.rotate(-0.025);
+    ctx.fillStyle = d.panel; roundRectPath(-qW / 2, -qH / 2, qW, qH, 22); ctx.fill();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6; ctx.stroke();
+    const qFS = (isWide ? 26 : 30) + Math.round(state.textSize * 0.55);
+    const lines = wrapLines(msg, qW - 40, `700 ${qFS}px 'Noto Sans Tamil',sans-serif`, 3);
+    const lh = qFS + 9, sy = -((lines.length - 1) * lh) / 2 + 8;
+    ctx.fillStyle = '#fef08a';
+    lines.forEach((ln, i) => fitText(ln, 0, sy + i * lh, qFS, 700, qW - 36));
+    ctx.restore();
+
+    const fW = W * 0.84, fH = isWide ? 82 : 110;
+    const fX = (W - fW) / 2, fY = H - fH - (isWide ? 34 : 52) + state.nameY;
+    ctx.fillStyle = d.foot; roundRectPath(fX, fY, fW, fH, 20); ctx.fill();
+    ctx.strokeStyle = 'rgba(253,224,71,.62)'; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.fillStyle = '#fde047';
+    const nFS = (isWide ? 32 : 40) + state.nameSize;
+    if (tag) {
+      fitText(dispName, W / 2, fY + fH * 0.44, nFS, 800, fW - 40, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+      ctx.fillStyle = '#e2e8f0';
+      fitText(tag, W / 2, fY + fH * 0.8, Math.max(18, nFS * 0.6), 600, fW - 40);
+    } else {
+      fitText(dispName, W / 2, fY + fH / 2 + 12, nFS + 2, 800, fW - 40, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+    }
+    ctx.fillStyle = 'rgba(254,243,199,.78)'; ctx.font = '700 18px system-ui,sans-serif';
+    ctx.fillText(siteLabel, W / 2, H - 14);
+    updateMiniThumb();
+    return;
+  }
+
+  // CENTER / STAGE / MINIMAL (scales cleanly across 1:1, 4:5, 9:16!)
+  const pillY = H * 0.11;
+  const t1Y = H * 0.19;
+  const t2Y = H * 0.245;
+  const pCy = H * 0.43 + state.photoY;
+  const pR = Math.round(H * 0.132) + state.photoSize;
+  const panelTop = H * 0.605 + state.textY;
+  const panelH = H * 0.135;
+  const footY = H * 0.77 + state.nameY;
+  const footH = H * 0.095;
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '700 23px system-ui,sans-serif';
+  const pillW = Math.min(540, ctx.measureText(occ.pill).width + 52);
+  ctx.fillStyle = d.dark ? 'rgba(15,23,42,.58)' : 'rgba(255,255,255,.74)';
+  roundRectPath((W - pillW) / 2, pillY - 21, pillW, 42, 21); ctx.fill();
+  ctx.strokeStyle = d.accent; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = d.dark ? d.accent : '#7c2d12';
   ctx.fillText(occ.pill, W / 2, pillY + 1);
 
-  // 3. Main Tamil Titles
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = theme.title;
-  ctx.save();
-  if (theme.dark) {
-    ctx.shadowColor = 'rgba(0,0,0,0.75)';
-    ctx.shadowBlur = 18;
-  } else {
-    ctx.shadowColor = 'rgba(255,255,255,0.65)';
-    ctx.shadowBlur = 8;
-  }
-  fitText(occ.title1, W / 2, title1Y, isSquare ? 58 : 68, 800, 720, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
-  fitText(occ.title2, W / 2, title2Y, isSquare ? 56 : 64, 800, 720, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+  ctx.textBaseline = 'alphabetic'; ctx.save();
+  if (d.dark) { ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 16; }
+  ctx.fillStyle = d.layout === 'minimal' ? '#1e3a8a' : titleColor;
+  fitText(occ.t1, W / 2, t1Y, Math.round(H * 0.05) + state.textSize, 800, W * 0.72, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+  fitText(occ.t2, W / 2, t2Y, Math.round(H * 0.047) + state.textSize, 800, W * 0.72, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
   ctx.restore();
 
-  // 4. Centerpiece: Photo OR Year/Emoji
   if (state.photo) {
-    drawPhotoFrame(W / 2, centerCy, photoR, state.photo, state.shape, theme);
+    drawPhotoFrame(W / 2, pCy, pR, state.photo, state.shape, d.accent, d.dark);
   } else {
-    ctx.save();
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = theme.gold;
-    if (theme.dark) {
-      ctx.shadowColor = 'rgba(0,0,0,0.72)';
-      ctx.shadowBlur = 24;
-    }
-    const isEmoji = occ.year === '🎂' || occ.year === '✨';
-    fitText(occ.year, W / 2, centerCy + 4, isEmoji ? 165 : (isSquare ? 150 : 190), 800, 660, "'Baloo Thambi 2',system-ui,sans-serif");
-    ctx.restore();
-    ctx.textBaseline = 'alphabetic';
+    ctx.save(); ctx.textBaseline = 'middle'; ctx.fillStyle = d.accent;
+    if (d.dark) { ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 22; }
+    const isEmoji = !/^\d+$/.test(occ.big);
+    fitText(occ.big, W / 2, pCy + 6, Math.round(H * (isEmoji ? 0.125 : 0.14)) + Math.round(state.photoSize * 0.7), 800, W * 0.65, "'Baloo Thambi 2',system-ui,sans-serif");
+    ctx.restore(); ctx.textBaseline = 'alphabetic';
   }
 
-  // 5. Quote Card
-  const panelW = state.theme === 'pongal' ? 680 : 750;
+  const panelW = d.bg.includes('pongal') ? W * 0.64 : W * 0.72;
   const panelX = (W - panelW) / 2;
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.28)';
-  ctx.shadowBlur = 18;
-  ctx.fillStyle = theme.panelBg;
-  roundRectPath(panelX, panelTop, panelW, panelH, 22);
-  ctx.fill();
-  ctx.restore();
-  ctx.strokeStyle = theme.panelBorder;
-  ctx.lineWidth = 2;
-  roundRectPath(panelX, panelTop, panelW, panelH, 22);
-  ctx.stroke();
+  ctx.fillStyle = d.panel; roundRectPath(panelX, panelTop, panelW, panelH, 22); ctx.fill();
+  ctx.strokeStyle = d.dark ? 'rgba(253,224,71,.52)' : 'rgba(180,83,9,.38)'; ctx.lineWidth = 2.2; ctx.stroke();
 
-  const rawMsg = ($('msgInput').value || '').trim() || occ.msg;
-  const fontSize = isSquare ? 33 : 38;
-  const fontSpec = `600 ${fontSize}px 'Noto Sans Tamil', system-ui, sans-serif`;
-  const lines = wrapTamilLines(rawMsg, panelW - 58, fontSpec, 3);
-  const lineH = isSquare ? 45 : 50;
-  const startY = panelTop + (panelH - (lines.length - 1) * lineH) / 2 + 12;
+  const qFS = Math.round(H * 0.028) + state.textSize;
+  const lines = wrapLines(msg, panelW - 50, `600 ${qFS}px 'Noto Sans Tamil',sans-serif`, 3);
+  const lh = qFS + 12, sy = panelTop + (panelH - (lines.length - 1) * lh) / 2 + 10;
+  ctx.fillStyle = textColor;
+  lines.forEach((ln, i) => fitText(ln, W / 2, sy + i * lh, qFS, 600, panelW - 44));
 
-  ctx.fillStyle = theme.quote;
-  ctx.textBaseline = 'alphabetic';
-  lines.forEach((ln, i) => {
-    fitText(ln, W / 2, startY + i * lineH, fontSize, 600, panelW - 50);
-  });
-
-  // 6. Author / Shop Badge (sits right above the glowing podium on Royal Stage!)
-  const footW = Math.round(W * theme.footerWidthRatio);
+  const footW = d.bg.includes('pongal') ? W * 0.56 : (d.bg.includes('maroon') ? W * 0.62 : W * 0.72);
   const footX = (W - footW) / 2;
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.32)';
-  ctx.shadowBlur = 18;
-  ctx.fillStyle = theme.footerBg;
-  roundRectPath(footX, footerY, footW, footerH, 22);
-  ctx.fill();
-  ctx.restore();
-  ctx.strokeStyle = theme.panelBorder;
-  ctx.lineWidth = 1.8;
-  roundRectPath(footX, footerY, footW, footerH, 22);
-  ctx.stroke();
+  ctx.fillStyle = d.foot; roundRectPath(footX, footY, footW, footH, 20); ctx.fill();
+  ctx.strokeStyle = d.dark ? 'rgba(253,224,71,.48)' : 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.8; ctx.stroke();
 
-  const name = ($('name').value || '').trim();
-  const tag = ($('tagline').value || '').trim();
-  const displayName = name ? `அன்புடன், ${name}` : 'அன்புடன் வாழ்த்துகள்';
-  ctx.fillStyle = theme.footerText;
+  const nFS = Math.round(H * 0.031) + state.nameSize;
+  ctx.fillStyle = d.layout === 'minimal' || d.bg.includes('pongal') ? '#fef3c7' : d.accent;
   if (tag) {
-    fitText(displayName, W / 2, footerY + (isSquare ? 48 : 54), isSquare ? 35 : 41, 800, footW - 44, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
-    ctx.fillStyle = theme.subText;
-    fitText(tag, W / 2, footerY + (isSquare ? 88 : 96), isSquare ? 23 : 27, 600, footW - 44);
+    fitText(dispName, W / 2, footY + footH * 0.44, nFS, 800, footW - 40, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+    ctx.fillStyle = '#e2e8f0';
+    fitText(tag, W / 2, footY + footH * 0.78, Math.max(18, nFS * 0.62), 600, footW - 40);
   } else {
-    fitText(displayName, W / 2, footerY + footerH / 2 + 13, isSquare ? 37 : 43, 800, footW - 44, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
+    fitText(dispName, W / 2, footY + footH / 2 + 12, nFS + 2, 800, footW - 40, "'Baloo Thambi 2','Noto Sans Tamil',sans-serif");
   }
 
-  // Watermark URL
-  ctx.fillStyle = theme.dark ? 'rgba(254,243,199,0.72)' : 'rgba(15,23,42,0.58)';
-  ctx.font = "700 19px system-ui, sans-serif";
-  ctx.fillText(siteLabel, W / 2, H - (theme.isStage ? 26 : 52));
+  ctx.fillStyle = d.dark ? 'rgba(254,243,199,.78)' : 'rgba(15,23,42,.6)';
+  ctx.font = '700 19px system-ui,sans-serif';
+  ctx.fillText(siteLabel, W / 2, H - 30);
+  updateMiniThumb();
 }
 
-function getCanvasBlob() {
-  return new Promise(resolve => {
-    try {
-      if (cv.toBlob) {
-        cv.toBlob(b => resolve(b || dataUrlToBlob(cv.toDataURL('image/png'))), 'image/png', 1.0);
-      } else {
-        resolve(dataUrlToBlob(cv.toDataURL('image/png')));
-      }
-    } catch (e) {
-      resolve(null);
-    }
+function populateQuotes(cat) {
+  const wrap = $('quoteList'); wrap.innerHTML = '';
+  CATS[cat].quotes.forEach(q => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'q-chip'; b.textContent = q;
+    b.onclick = () => { $('msgInput').value = q; draw(); showToast('✨ Quote updated!'); };
+    wrap.appendChild(b);
   });
 }
 
-function dataUrlToBlob(dataUrl) {
-  try {
-    const parts = dataUrl.split(',');
-    const mime = parts[0].match(/:(.*?);/)[1];
-    const bstr = atob(parts[1]);
-    let n = bstr.length;
-    const u8 = new Uint8Array(n);
-    while (n--) u8[n] = bstr.charCodeAt(n);
-    return new Blob([u8], { type: mime });
-  } catch (e) {
-    return null;
-  }
+function runStatusProgress(cb) {
+  $('miniRing').classList.add('spin');
+  $('statusTitle').textContent = 'Generating Your Poster...';
+  $('statusSub').textContent = 'Almost there! Just a moment...';
+  $('barFill').style.width = '28%';
+  setTimeout(() => { $('barFill').style.width = '72%'; }, 280);
+  setTimeout(() => {
+    $('barFill').style.width = '100%';
+    $('miniRing').classList.remove('spin');
+    $('statusTitle').textContent = '✅ Poster Ready!';
+    $('statusSub').textContent = 'Tap Download or Share below';
+    cb();
+  }, 720);
 }
 
-function openSaveModal(titleText) {
-  try {
-    $('modalImg').src = cv.toDataURL('image/png');
-    $('modalTitle').textContent = titleText || 'Poster Save செய்யவும்';
-    const waText = encodeURIComponent(`நீங்களும் உங்கள் Photo & பெயரில் தமிழ் வாழ்த்து Poster செய்யுங்கள்: ${siteUrl}`);
-    $('modalWa').href = `https://wa.me/?text=${waText}`;
-    $('saveModal').classList.add('show');
-  } catch (e) {
-    showToast('படம் உருவாக்க முடியவில்லை. Chrome-ல் திறந்து முயற்சிக்கவும்.');
-  }
-}
-
-async function downloadPoster() {
-  const fileName = `fixr-wish-${$('type').value}-${Date.now().toString().slice(-4)}.png`;
-  if (isInAppBrowser) {
-    openSaveModal('Facebook Browser — Long-Press Save');
-    showToast('படத்தை 2 நொடி அழுத்திப் பிடித்து Save செய்யுங்க!');
-    return;
-  }
-  const blob = await getCanvasBlob();
-  if (!blob) {
-    openSaveModal('Long-Press செய்து Save செய்யவும்');
-    return;
-  }
-  try {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.style.display = 'none';
-    a.href = url;
-    a.download = fileName;
-    a.rel = 'noopener';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 3000);
-    showToast('✅ Poster Download தொடங்கிவிட்டது!');
-  } catch (e) {
-    openSaveModal('Long-Press செய்து Save செய்யவும்');
-  }
-}
-
-async function sharePoster() {
-  const shareText = `நீங்களும் உங்கள் Photo & பெயரில் இலவச தமிழ் வாழ்த்து Poster செய்யுங்கள்: ${siteUrl}`;
-  if (isInAppBrowser) {
-    openSaveModal('Share செய்ய Long-Press Save');
-    showToast('Facebook browser image share-ஐ தடுக்கிறது — Save செய்து WhatsApp-ல் அனுப்புங்க!');
-    return;
-  }
-  const blob = await getCanvasBlob();
-  if (blob && typeof File !== 'undefined' && navigator.canShare) {
-    const file = new File([blob], `fixr-wish-${$('type').value}.png`, { type: 'image/png' });
-    if (navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: 'தமிழ் வாழ்த்து Poster', text: shareText });
-        showToast('✅ பகிரப்பட்டது!');
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-    }
-  }
-  openSaveModal('Long-Press Save / WhatsApp பகிர்');
-}
-
-$('save').onclick = downloadPoster;
-$('share').onclick = sharePoster;
-$('longPressBtn').onclick = () => openSaveModal('Long-Press Save');
-$('waTextBtn').onclick = () => {
-  const msg = encodeURIComponent(`நீங்களும் உங்கள் Photo & பெயரில் இலவச தமிழ் வாழ்த்து Poster செய்யுங்கள் 🎉\n${siteUrl}`);
-  window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
-};
-$('copyLinkTop').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(siteUrl);
-    showToast('✅ Link Copy ஆகிவிட்டது! Chrome-ல் Paste செய்யுங்க.');
-  } catch (e) {
-    showToast('Link: ' + siteUrl);
-  }
-};
-$('closeModal').onclick = () => $('saveModal').classList.remove('show');
-$('saveModal').onclick = e => { if (e.target === $('saveModal')) $('saveModal').classList.remove('show'); };
-
-document.querySelectorAll('.theme-card[data-theme]').forEach(btn => {
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => {
-    document.querySelectorAll('.theme-card').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
-    state.theme = btn.dataset.theme;
+    $('pane-' + btn.dataset.tab).classList.add('active');
+  };
+});
+
+// Category tiles
+document.querySelectorAll('.cat-tile').forEach(tile => {
+  tile.onclick = () => {
+    document.querySelectorAll('.cat-tile').forEach(t => t.classList.remove('active'));
+    tile.classList.add('active');
+    state.cat = tile.dataset.cat;
+    const idx = TEMPLATES.findIndex(t => t.cat === state.cat);
+    state.tplIdx = idx >= 0 ? idx : 0;
+    state.shape = TEMPLATES[state.tplIdx].shape || 'circle';
+    $('msgInput').value = CATS[state.cat].quotes[0];
+    populateQuotes(state.cat);
     draw();
   };
 });
 
-// Custom background upload
-$('customBgInput').onchange = e => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const img = new Image();
-  const url = URL.createObjectURL(f);
+$('dailyCatBtn').onclick = () => {
+  state.cat = 'daily';
+  const idx = TEMPLATES.findIndex(t => t.cat === 'daily');
+  state.tplIdx = idx >= 0 ? idx : 0;
+  $('msgInput').value = CATS.daily.quotes[0];
+  populateQuotes('daily');
+  draw();
+  showToast('🇮🇳 Daily / Republic template loaded!');
+};
+
+// Photo upload
+$('photoInput').onchange = e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
   img.onload = () => {
-    bgCache.custom = img;
-    state.theme = 'custom';
-    document.querySelectorAll('.theme-card').forEach(b => b.classList.remove('active'));
+    state.photo = img;
+    $('upThumb').src = url; $('upThumb').style.display = 'block';
+    $('upIco').style.display = 'none';
+    $('upTitle').textContent = '✅ Photo Added! (Tap to change)';
+    $('clearPhoto').style.display = 'inline-block';
     draw();
-    showToast('✅ உங்கள் சொந்த Background சேர்க்கப்பட்டது!');
-    URL.revokeObjectURL(url);
   };
-  img.onerror = () => {
-    URL.revokeObjectURL(url);
-    showToast('இந்த background image load ஆகவில்லை.');
-  };
+  img.onerror = () => { URL.revokeObjectURL(url); showToast('Could not load photo'); };
   img.src = url;
 };
 
-document.querySelectorAll('.pill-btn').forEach(btn => {
+$('clearPhoto').onclick = () => {
+  state.photo = null; $('photoInput').value = '';
+  $('upThumb').style.display = 'none'; $('upIco').style.display = 'block';
+  $('upTitle').textContent = 'Upload Your Photo (Optional)';
+  $('clearPhoto').style.display = 'none';
+  draw();
+};
+
+// Sizes, Shapes, Adjusters
+document.querySelectorAll('.size-btn').forEach(btn => {
   btn.onclick = () => {
-    document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.ratio = btn.dataset.ratio;
     draw();
@@ -921,87 +962,106 @@ document.querySelectorAll('.shape-btn').forEach(btn => {
   };
 });
 
-$('type').onchange = () => {
-  const occ = OCCASIONS[$('type').value];
-  $('msgInput').value = occ.msg;
-  if (state.theme !== 'custom') {
-    state.theme = occ.defaultTheme;
-    document.querySelectorAll('.theme-card[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
-  }
-  draw();
-};
-$('name').oninput = draw;
-$('tagline').oninput = draw;
-$('msgInput').oninput = draw;
-$('zoomRange').oninput = e => { state.zoom = parseFloat(e.target.value); draw(); };
-$('offsetYRange').oninput = e => { state.offsetY = parseFloat(e.target.value); draw(); };
-$('photoPosY').oninput = e => { state.photoPosY = parseFloat(e.target.value); draw(); };
-$('textPosY').oninput = e => { state.textPosY = parseFloat(e.target.value); draw(); };
-$('namePosY').oninput = e => { state.namePosY = parseFloat(e.target.value); draw(); };
-
-$('resetPos').onclick = () => {
-  state.photoPosY = 0;
-  state.textPosY = 0;
-  state.namePosY = 0;
-  $('photoPosY').value = '0';
-  $('textPosY').value = '0';
-  $('namePosY').value = '0';
-  draw();
-  showToast('📍 இடம் reset ஆகிவிட்டது');
-};
-
-$('photo').onchange = e => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const img = new Image();
-  const url = URL.createObjectURL(f);
-  img.onload = () => {
-    state.photo = img;
-    state.zoom = 1;
-    state.offsetY = 0;
-    $('zoomRange').value = '1';
-    $('offsetYRange').value = '0';
-    $('photoControls').style.display = 'block';
-    $('clearPhoto').style.display = 'inline-block';
-    $('uploadLabel').textContent = '✅ Photo சேர்க்கப்பட்டது (மாற்ற)';
-    draw();
-    URL.revokeObjectURL(url);
-  };
-  img.onerror = () => {
-    URL.revokeObjectURL(url);
-    showToast('இந்த photo-வை load செய்ய முடியவில்லை. வேறு photo தேர்ந்தெடுக்கவும்.');
-  };
-  img.src = url;
-};
-
-$('clearPhoto').onclick = () => {
-  state.photo = null;
-  $('photo').value = '';
-  $('photoControls').style.display = 'none';
-  $('clearPhoto').style.display = 'none';
-  $('uploadLabel').textContent = '📷 உங்கள் Photo சேர்க்கவும்';
-  draw();
-};
-
-document.querySelectorAll('.line').forEach(btn => {
-  btn.onclick = () => {
-    const t = btn.dataset.type;
-    $('type').value = t;
-    $('msgInput').value = btn.textContent.trim();
-    if (state.theme !== 'custom') {
-      state.theme = OCCASIONS[t].defaultTheme;
-      document.querySelectorAll('.theme-card[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
-    }
-    draw();
-    cv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    showToast('✨ வாழ்த்து வரி poster-ல் சேர்க்கப்பட்டது!');
-  };
+document.querySelectorAll('.pm-btn').forEach(btn => {
+  btn.onclick = () => { state[btn.dataset.adj] += parseFloat(btn.dataset.d); draw(); };
 });
 
-draw();
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => draw());
+$('nameInput').oninput = draw;
+$('msgInput').oninput = draw;
+$('taglineInput').oninput = draw;
+
+$('generateBtn').onclick = () => {
+  runStatusProgress(() => {
+    draw();
+    cv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+};
+
+$('nextTplBtn').onclick = () => {
+  state.tplIdx = (state.tplIdx + 1) % TEMPLATES.length;
+  const tpl = TEMPLATES[state.tplIdx];
+  state.shape = tpl.shape || 'circle';
+  document.querySelectorAll('.shape-btn').forEach(b => b.classList.toggle('active', b.dataset.shape === state.shape));
+  runStatusProgress(draw);
+};
+
+$('resetBtn').onclick = () => {
+  state.photoSize = 0; state.photoY = 0;
+  state.textSize = 0; state.textY = 0;
+  state.nameSize = 0; state.nameY = 0;
+  draw(); showToast('↻ Reset complete');
+};
+
+// Download / Share / Long-Press fallback
+function getCanvasBlob() {
+  return new Promise(resolve => {
+    try {
+      if (cv.toBlob) cv.toBlob(b => resolve(b || dataUrlToBlob(cv.toDataURL('image/png'))), 'image/png', 1.0);
+      else resolve(dataUrlToBlob(cv.toDataURL('image/png')));
+    } catch (e) { resolve(null); }
+  });
 }
+
+function dataUrlToBlob(dataUrl) {
+  try {
+    const p = dataUrl.split(','), m = p[0].match(/:(.*?);/)[1], b = atob(p[1]);
+    let n = b.length; const u = new Uint8Array(n);
+    while (n--) u[n] = b.charCodeAt(n);
+    return new Blob([u], { type: m });
+  } catch (e) { return null; }
+}
+
+function openSaveModal(title) {
+  try {
+    $('modalImg').src = cv.toDataURL('image/png');
+    $('modalTitle').textContent = title || 'Poster Save செய்யவும்';
+    const waText = encodeURIComponent(`Create your free Tamil Poster on FixrService: ${siteUrl}`);
+    $('modalWa').href = `https://wa.me/?text=${waText}`;
+    $('saveModal').classList.add('show');
+  } catch (e) { showToast('Open in Chrome to save'); }
+}
+
+$('downloadBtn').onclick = async () => {
+  if (isInAppBrowser) { openSaveModal('Facebook Browser — Long-Press Save'); return; }
+  const blob = await getCanvasBlob();
+  if (!blob) { openSaveModal('Long-Press Save'); return; }
+  try {
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.style.display = 'none'; a.href = url; a.download = `fixr-poster-${TEMPLATES[state.tplIdx].id}.png`;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 3000);
+    showToast('✅ Poster Download started!');
+  } catch (e) { openSaveModal('Long-Press Save'); }
+};
+
+$('shareBtn').onclick = async () => {
+  if (isInAppBrowser) { openSaveModal('Long-Press Save to Share'); return; }
+  const blob = await getCanvasBlob();
+  if (blob && typeof File !== 'undefined' && navigator.canShare) {
+    const file = new File([blob], `fixr-poster-${TEMPLATES[state.tplIdx].id}.png`, { type: 'image/png' });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], text: `Create your free Tamil Poster on FixrService: ${siteUrl}` });
+        showToast('✅ Shared!'); return;
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+  }
+  openSaveModal('Long-Press Save / Share');
+};
+
+$('longPressBtn').onclick = () => openSaveModal('Long-Press Save');
+$('copyLinkTop').onclick = async () => {
+  try { await navigator.clipboard.writeText(siteUrl); showToast('✅ Link Copied!'); }
+  catch (e) { showToast(siteUrl); }
+};
+$('closeModal').onclick = () => $('saveModal').classList.remove('show');
+$('saveModal').onclick = e => { if (e.target === $('saveModal')) $('saveModal').classList.remove('show'); };
+
+// Init
+$('msgInput').value = CATS.newyear.quotes[0];
+populateQuotes('newyear');
+draw();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 </script>
 </body>
 </html>
