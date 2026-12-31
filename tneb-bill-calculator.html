@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TNEB Bill Calculator 2026-27 தமிழில் – 200 Free Units | FixrService</title>
+<meta name="description" content="வீட்டில் உள்ள AC, Fridge, Fan போன்றவற்றை வைத்து 2 மாத EB bill-ஐ மதிப்பிடுங்கள். 200 free units, 500 unit தாண்டினால் ஆகும் கூடுதல் செலவு.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fixrservice.in/tneb-bill-calculator.html">
+<link rel="icon" type="image/png" sizes="192x192" href="fixr-icon-192.png">
+<meta property="og:title" content="TNEB Bill Calculator தமிழில் – 500 unit தாண்டினால் என்ன ஆகும்?">
+<meta property="og:url" content="https://fixrservice.in/tneb-bill-calculator.html">
+<meta property="og:image" content="https://fixrservice.in/og-fixrservice.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7131669926810737" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.7}
+header{background:#0f172a;color:#fff;padding:14px 16px}
+header a{color:#6ee7b7;text-decoration:none;font-weight:700;font-size:.9rem;margin-right:14px}
+main{max-width:720px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px}
+h1{font-size:1.35rem;line-height:1.4;margin-bottom:8px}
+h2{font-size:1.1rem;margin-bottom:8px}
+h3{font-size:.98rem;margin:12px 0 4px}
+p,li{font-size:.95rem}
+ul,ol{padding-left:20px}
+input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem;background:#fff}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:#047857;color:#fff;font-size:.92rem}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:6px;margin-bottom:8px;align-items:end}
+.row label{font-size:.72rem;color:#64748b;display:block}
+.row input{padding:8px}
+.del{background:#e11d48;padding:8px 11px}
+.big{font-size:1.7rem;font-weight:800;color:#047857}
+.warn{background:#fef3c7;border-left:4px solid #f59e0b;padding:10px;border-radius:6px;margin-top:10px;font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
+th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+footer{text-align:center;font-size:.8rem;color:#64748b;padding:18px}
+footer a{color:#047857;margin:0 6px}
+@media(max-width:520px){.row{grid-template-columns:1fr 1fr 1fr auto}.row .nm{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><a href="index.html">FixrService</a><a href="eb-bill-saving-guide.html">EB Saving Guide</a><a href="ac-service-guide.html">AC Guide</a></header>
+<main>
+<section>
+<h1>TNEB வீட்டு மின் கட்டண Calculator (2026-27)</h1>
+<p>தமிழ்நாட்டு வீட்டு இணைப்புக்கான 2 மாத (bi-monthly) மதிப்பீடு. Units தெரிந்தால் நேரடியாகப் போடுங்கள். தெரியாவிட்டால் கீழே உங்கள் வீட்டுப் பொருட்களைச் சேருங்கள்.</p>
+<h3><label for="units">2 மாதத்தில் பயன்படுத்திய units</label></h3>
+<input id="units" type="number" inputmode="numeric" min="0" placeholder="எ.கா: 520">
+</section>
+
+<section aria-live="polite">
+<h2>உங்கள் மதிப்பீடு</h2>
+<div class="big" id="amt">₹0</div>
+<div id="break"></div>
+<div id="cliff" class="warn" hidden></div>
+<button type="button" id="share" style="margin-top:10px">WhatsApp-ல் பகிர்</button>
+</section>
+
+<section>
+<h2>Units தெரியாதா? வீட்டுப் பொருட்களை வைத்துக் கணக்கிடுங்கள்</h2>
+<p>Watt அளவு பொருளின் label-ல் இருக்கும். கீழே உள்ளவை தோராயமான தொடக்க மதிப்புகள் மட்டுமே; உங்கள் பொருளுக்கு ஏற்ப மாற்றுங்கள். Fridge, AC போன்றவை விட்டுவிட்டு ஓடுவதால், சராசரி watt அல்லது உண்மையாக ஓடும் நேரத்தைப் போடுங்கள்.</p>
+<div id="rows" style="margin-top:10px"></div>
+<select id="add" aria-label="பொருள் சேர்க்க"></select>
+<p style="margin-top:10px">60 நாட்களுக்கு மொத்தம்: <b id="appUnits">0</b> units</p>
+<button type="button" id="use" style="margin-top:8px">இந்த units-ஐ மேலே பயன்படுத்து</button>
+</section>
+
+<section>
+<h2>Slab விகிதங்கள் (2 மாதத்திற்கு)</h2>
+<h3>மொத்தம் 500 units வரை</h3>
+<table><tr><th>Units</th><th>ஒரு unit</th></tr><tr><td>1 – 200</td><td>இலவசம்</td></tr><tr><td>201 – 400</td><td>₹4.70</td></tr><tr><td>401 – 500</td><td>₹6.30</td></tr></table>
+<h3>மொத்தம் 500 units-க்கு மேல்</h3>
+<table><tr><th>Units</th><th>ஒரு unit</th></tr><tr><td>1 – 100</td><td>இலவசம்</td></tr><tr><td>101 – 400</td><td>₹4.70</td></tr><tr><td>401 – 500</td><td>₹6.30</td></tr><tr><td>501 – 600</td><td>₹8.40</td></tr><tr><td>601 – 800</td><td>₹9.45</td></tr><tr><td>801 – 1000</td><td>₹10.50</td></tr><tr><td>1000-க்கு மேல்</td><td>₹11.55</td></tr></table>
+</section>
+
+<section>
+<h2>ஒரு unit கூடினால் ஏன் சுமார் ₹478 கூடுகிறது?</h2>
+<p>500 units பயன்படுத்தினால் முதல் 200 units இலவசம். மதிப்பீடு ₹1,570. 501 units ஆனால் இலவச அளவு 100 units ஆகக் குறைகிறது, அதனால் 101 – 200 units-க்கும் பணம் கட்ட வேண்டும். மதிப்பீடு சுமார் ₹2,048. எனவே 500-ஐ நெருங்கும் வீடுகள் meter reading-ஐ முன்கூட்டியே பார்ப்பது நல்லது.</p>
+<h3>Meter-ஐ வைத்து எப்படிக் கண்காணிப்பது</h3>
+<ol>
+<li>கடைசியாக reading எடுத்த நாளின் எண்ணைக் குறித்துக்கொள்ளுங்கள்.</li>
+<li>30-ஆம் நாளில் meter-ஐப் பாருங்கள். வித்தியாசம் 250-ஐத் தாண்டினால் 500-ஐ மீறும் போக்கில் இருக்கிறீர்கள்.</li>
+<li>AC, geyser, motor போன்ற அதிகம் இழுக்கும் பொருட்களின் நேரத்தைக் குறையுங்கள்.</li>
+</ol>
+<h3>கவனிக்க</h3>
+<p>இது அரசு இணையதளம் அல்ல; மதிப்பீடு மட்டுமே. TNERC ஆணைகள் மற்றும் அரசின் மானிய விதிகள் மாறலாம். வணிக இணைப்பு, பொதுப் பயன்பாட்டு இணைப்பு போன்றவற்றுக்கு இது பொருந்தாது. உங்கள் bill-ல் அச்சிடப்பட்ட விகிதமே இறுதி. விகிதங்கள் சரிபார்த்த தேதி: 31 டிசம்பர் 2026.</p>
+<p style="margin-top:8px">ஆதாரம்: <a href="https://tnerc.tn.gov.in/" rel="noopener">TNERC</a> · <a href="https://www.rksolars.com/blog/tneb-tariff-2026-slab-rates-free-units" rel="noopener">slab விவரத் தொகுப்பு</a></p>
+</section>
+</main>
+<footer>© 2026 FixrService <a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></footer>
+<script>
+// [upto, rate]
+const LOW=[[200,0],[400,4.7],[500,6.3]];
+const HIGH=[[100,0],[400,4.7],[500,6.3],[600,8.4],[800,9.45],[1000,10.5],[Infinity,11.55]];
+function bill(u){
+  const t=u<=500?LOW:HIGH; let prev=0,total=0,lines=[];
+  for(const [upto,rate] of t){
+    if(u<=prev)break;
+    const n=Math.min(u,upto)-prev; total+=n*rate;
+    lines.push([prev+1,prev+n,n,rate,n*rate]); prev=upto;
+  }
+  return {total,lines};
+}
+const money=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const $=id=>document.getElementById(id);
+function show(){
+  const u=Math.max(0,Math.floor(Number($('units').value)||0));
+  const b=bill(u);
+  $('amt').textContent=money(b.total);
+  $('break').innerHTML=b.lines.length?'<table><tr><th>Units</th><th>விகிதம்</th><th>தொகை</th></tr>'+
+    b.lines.map(l=>`<tr><td>${l[0]} – ${l[1]}</td><td>${l[3]?'₹'+l[3].toFixed(2):'இலவசம்'}</td><td>${money(l[4])}</td></tr>`).join('')+'</table>':'';
+  const c=$('cliff');
+  if(u>500){c.hidden=false;c.textContent=`500 units-க்குள் வைத்திருந்தால் ${money(bill(500).total)} மட்டுமே. ${u-500} units குறைத்தால் சுமார் ${money(b.total-bill(500).total)} சேமிக்கலாம்.`;}
+  else if(u>=450){c.hidden=false;c.textContent=`கவனம்: இன்னும் ${500-u} units மட்டுமே உள்ளது. 501 ஆனால் மதிப்பீடு ${money(bill(501).total)} ஆகும்.`;}
+  else c.hidden=true;
+}
+$('units').addEventListener('input',show);
+$('share').onclick=()=>{
+  const u=Math.max(0,Math.floor(Number($('units').value)||0));
+  const msg=(u?`என் 2 மாத EB மதிப்பீடு: ${u} units = ${money(bill(u).total)}.\n`:'')+'தெரியுமா? 500 units = சுமார் ₹1,570, 501 units = சுமார் ₹2,048. உங்கள் bill-ஐ பாருங்கள்:\nhttps://fixrservice.in/tneb-bill-calculator.html';
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+};
+
+const PRESETS=[['Ceiling Fan (பழையது)',75,12],['BLDC Fan',30,12],['LED Light',10,6],['TV',80,5],['Fridge (சராசரி)',60,24],['AC 1.5 ton (சராசரி)',1000,8],['Washing Machine',500,1],['Geyser',2000,0.5],['Mixie',600,0.3],['Water Motor 1 HP',750,0.5],['Iron Box',1000,0.3],['Wi-Fi Router',10,24],['வேறு பொருள்',100,1]];
+const sel=$('add');
+sel.innerHTML='<option value="">+ பொருள் சேர்க்க</option>'+PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+function appUnits(){
+  let s=0;
+  document.querySelectorAll('#rows .row').forEach(r=>{
+    const [w,h,q]=[...r.querySelectorAll('input[type=number]')].map(i=>Math.max(0,Number(i.value)||0));
+    s+=w*Math.min(h,24)*q*60/1000;
+  });
+  $('appUnits').textContent=Math.round(s); return Math.round(s);
+}
+function addRow(i){
+  const [n,w,h]=PRESETS[i];
+  const d=document.createElement('div'); d.className='row';
+  d.innerHTML=`<b class="nm">${n}</b><label>Watt<input type="number" min="0" value="${w}"></label><label>மணி/நாள்<input type="number" min="0" max="24" step="0.1" value="${h}"></label><label>எண்ணிக்கை<input type="number" min="0" value="1"></label><button type="button" class="del" aria-label="நீக்கு">✕</button>`;
+  d.querySelector('.del').onclick=()=>{d.remove();appUnits();};
+  d.addEventListener('input',appUnits);
+  $('rows').appendChild(d); appUnits();
+}
+sel.onchange=()=>{if(sel.value!=='')addRow(+sel.value);sel.value='';};
+$('use').onclick=()=>{$('units').value=appUnits();show();$('amt').scrollIntoView({behavior:'smooth',block:'center'});};
+[0,4,3].forEach(addRow);
+show();
+</script>
+</body>
+</html>
