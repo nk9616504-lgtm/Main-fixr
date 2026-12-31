@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>புத்தாண்டு, பொங்கல் வாழ்த்து Poster Maker – பெயர் & Photo</title>
+<meta name="description" content="உங்கள் பெயர், photo சேர்த்து தமிழில் புத்தாண்டு 2027, பொங்கல், பிறந்தநாள் வாழ்த்து poster இலவசமாக உருவாக்கி WhatsApp-ல் பகிருங்கள்.">
+<link rel="canonical" href="https://fixrservice.in/wishes.html">
+<meta property="og:title" content="உங்கள் பெயரில் வாழ்த்து poster செய்யுங்கள்">
+<meta property="og:image" content="https://fixrservice.in/og-fixrservice.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f1f5f9;line-height:1.6}
+main{max-width:480px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;margin-bottom:10px}
+canvas{width:100%;height:auto;border-radius:14px;display:block}
+label{display:block;font-size:.85rem;color:#cbd5e1;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:1rem}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+button{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:1rem;background:#22c55e;color:#052e16}
+button+button{background:#38bdf8;color:#082f49}
+p{font-size:.85rem;color:#94a3b8;margin-top:12px}
+a{color:#6ee7b7}
+</style>
+</head>
+<body>
+<main>
+<h1>வாழ்த்து Poster Maker 🎉</h1>
+<canvas id="c" width="1080" height="1350" role="img" aria-label="உங்கள் வாழ்த்து poster"></canvas>
+<label for="type">எந்த நாள்?</label>
+<select id="type">
+<option value="newyear">புத்தாண்டு 2027</option>
+<option value="pongal">பொங்கல் (ஜனவரி 15)</option>
+<option value="republic">குடியரசு தினம் (ஜனவரி 26)</option>
+<option value="birthday">பிறந்தநாள்</option>
+</select>
+<label for="name">உங்கள் பெயர் / கடை பெயர்</label>
+<input id="name" maxlength="40" placeholder="எ.கா: முருகேசன் குடும்பத்தினர்">
+<label for="photo">Photo (விருப்பம்)</label>
+<input id="photo" type="file" accept="image/*">
+<div class="btns"><button type="button" id="share">பகிர்</button><button type="button" id="save">Download</button></div>
+<p>உங்கள் photo உங்கள் phone-லேயே இருக்கும்; எங்கும் upload ஆகாது. பெயரை எழுதி, நாளைத் தேர்ந்தெடுத்து, "பகிர்" அழுத்தினால் WhatsApp-ல் அனுப்பலாம்.</p>
+<p><a href="index.html">FixrService</a> · <a href="tneb-bill-calculator.html">TNEB Bill Calculator</a> · <a href="privacy.html">Privacy</a></p>
+</main>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),$=id=>document.getElementById(id);
+const T={
+ newyear:{bg:['#1e1b4b','#581c87'],ink:'#fde68a',title:['இனிய புத்தாண்டு','நல்வாழ்த்துக்கள்'],big:'2027',msg:'புதிய ஆண்டு மகிழ்ச்சியும் நலமும் தரட்டும்'},
+ pongal:{bg:['#fde68a','#f97316'],ink:'#7c2d12',title:['இனிய பொங்கல்','நல்வாழ்த்துக்கள்'],big:'',msg:'உங்கள் இல்லத்தில் இன்பமும் வளமும் பொங்கட்டும்'},
+ republic:{bg:['#f8fafc','#e2e8f0'],ink:'#1e3a8a',title:['இனிய குடியரசு தின','நல்வாழ்த்துக்கள்'],big:'ஜனவரி 26',msg:'ஒற்றுமையே நம் வலிமை'},
+ birthday:{bg:['#831843','#be185d'],ink:'#fef9c3',title:['இனிய பிறந்தநாள்','வாழ்த்துக்கள்'],big:'',msg:'நீண்ட ஆயுளும் நிறைந்த மகிழ்ச்சியும் பெறுக'}
+};
+let photo=null;
+function circle(cx,cy,r,c){x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+function fit(t,y,size,weight,maxW=980){
+  do{x.font=`${weight} ${size}px system-ui,sans-serif`;size-=2;}while(x.measureText(t).width>maxW&&size>20);
+  x.fillText(t,540,y);
+}
+function deco(k){
+  if(k==='newyear'){
+    [[180,170,'#f472b6',1],[900,140,'#38bdf8',1],[890,900,'#facc15',.65],[190,900,'#4ade80',.65]].forEach(([cx,cy,c,k])=>{
+      x.strokeStyle=c;x.lineWidth=7;x.lineCap='round';
+      for(let i=0;i<14;i++){const a=i*Math.PI/7;x.beginPath();x.moveTo(cx+40*k*Math.cos(a),cy+40*k*Math.sin(a));x.lineTo(cx+110*k*Math.cos(a),cy+110*k*Math.sin(a));x.stroke();circle(cx+135*k*Math.cos(a),cy+135*k*Math.sin(a),6,c);}
+    });
+  }else if(k==='pongal'){
+    circle(540,0,190,'#facc15');
+    [70,130,950,1010].forEach((px,i)=>{
+      x.fillStyle='#4d7c0f';x.fillRect(px-13,260,26,900);
+      x.fillStyle='#365314';for(let y=330;y<1160;y+=95)x.fillRect(px-16,y,32,9);
+      x.strokeStyle='#65a30d';x.lineWidth=10;x.beginPath();x.moveTo(px,270);x.quadraticCurveTo(px+(i<2?110:-110),180,px+(i<2?150:-150),290);x.stroke();
+    });
+  }else if(k==='republic'){
+    x.fillStyle='#f97316';x.fillRect(0,0,1080,90);x.fillStyle='#15803d';x.fillRect(0,1260,1080,90);
+  }else{
+    ['#facc15','#38bdf8','#4ade80','#fb923c','#c084fc','#f87171'].forEach((c,i)=>{
+      const bx=[110,240,120,970,850,965][i],by=[180,110,400,180,110,400][i];
+      x.strokeStyle='#fbcfe8';x.lineWidth=3;x.beginPath();x.moveTo(bx,by+75);x.lineTo(bx,by+190);x.stroke();
+      x.fillStyle=c;x.beginPath();x.ellipse(bx,by,55,75,0,0,7);x.fill();
+    });
+  }
+}
+function pot(){
+  x.fillStyle='#9a3412';x.beginPath();x.ellipse(540,720,190,150,0,0,7);x.fill();
+  x.fillRect(420,560,240,60);
+  x.fillStyle='#fff7ed';[[450,555,45],[515,525,60],[590,540,55],[640,565,35]].forEach(a=>circle(...a,'#fff7ed'));
+  x.fillStyle='#fde047';x.fillRect(360,690,360,16);
+  for(let i=0;i<7;i++)circle(400+i*47,750,11,'#fef3c7');
+}
+function draw(){
+  const k=$('type').value,t=T[k];
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  deco(k);
+  x.fillStyle=t.ink;x.textAlign='center';x.textBaseline='alphabetic';
+  fit(t.title[0],310,82,800,760);fit(t.title[1],420,82,800,760);
+  if(photo){
+    const s=Math.min(photo.width,photo.height);
+    x.save();x.beginPath();x.arc(540,720,230,0,7);x.clip();
+    x.drawImage(photo,(photo.width-s)/2,(photo.height-s)/2,s,s,310,490,460,460);x.restore();
+    x.strokeStyle=t.ink;x.lineWidth=12;x.beginPath();x.arc(540,720,236,0,7);x.stroke();
+  }else if(k==='pongal')pot();
+  else fit(t.big||(k==='birthday'?'🎂':''),790,k==='birthday'?250:k==='republic'?130:230,900,760);
+  x.fillStyle=t.ink;
+  fit(t.msg,1050,46,600,800);
+  const n=$('name').value.trim();
+  if(n)fit('அன்புடன், '+n,1145,56,800,800);
+  x.globalAlpha=.75;fit(site.replace(/^https?:\/\//,''),1235,30,600);x.globalAlpha=1;
+}
+const site=location.protocol.startsWith('http')?location.origin+location.pathname:'https://fixrservice.in/wishes.html';
+const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+async function save(){
+  const u=URL.createObjectURL(await blob()),a=document.createElement('a');
+  a.href=u;a.download='vazhthu.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+$('save').onclick=save;
+$('share').onclick=async()=>{
+  const file=new File([await blob()],'vazhthu.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],text:'நீங்களும் உங்கள் பெயரில் செய்யுங்கள்: '+site});}catch(e){if(e.name!=='AbortError')save();}
+  }else save();
+};
+$('photo').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const i=new Image(),u=URL.createObjectURL(f);
+  i.onload=()=>{photo=i;draw();URL.revokeObjectURL(u);};i.src=u;
+};
+$('name').oninput=draw;$('type').onchange=draw;
+const now=new Date();
+if(now.getFullYear()===2027&&now.getMonth()===0&&now.getDate()>2)$('type').value=now.getDate()<=17?'pongal':now.getDate()<=26?'republic':'birthday';
+draw();
+</script>
+</body>
+</html>
